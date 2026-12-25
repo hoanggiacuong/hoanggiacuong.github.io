@@ -114,14 +114,14 @@ article time,.who{font-size:16px;color:var(--dim)}
 .act{display:flex}
 .act button{min-height:44px;padding:0 11px;font-size:16px;font-weight:500;color:var(--dim);border-radius:10px}
 .act button:hover{background:var(--field);color:var(--ink)}
-.song{display:flex;align-items:center;gap:9px;max-width:calc(100% - 40px);margin:4px 20px 14px;min-height:44px;padding:4px 18px 4px 6px;border-radius:99px;background:linear-gradient(100deg,#2a2358,#4a2b5c);box-shadow:inset 0 0 0 1px #dfe4ff40;font-size:16px;text-align:left;transition:box-shadow .4s,background .4s}
+.song{display:flex;align-items:center;gap:9px;flex:none;min-width:46px;min-height:46px;padding:6px;border-radius:99px;background:linear-gradient(100deg,#2a2358,#4a2b5c);box-shadow:inset 0 0 0 1px #dfe4ff40;font-size:16px;text-align:left;transition:box-shadow .4s,background .4s}
 .song svg{width:34px;height:34px;padding:8px;flex:none;border-radius:50%;background:#ffffff1a;transition:background .3s,color .3s}
-.song span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song span{padding-right:10px}.song span:empty{display:none}
 .song:hover{box-shadow:inset 0 0 0 1px #ffd9b0a0}
 .song i{width:3px;height:14px;border-radius:3px;background:var(--fire);flex:none;display:none;margin-right:-5px}
 .song[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffb27ab0,0 0 26px #ffb27a40}
 .song[aria-pressed=true] svg{background:var(--fire);color:#1c0b18}
-.song[aria-pressed=true] i{display:block;animation:eq .8s ease-in-out infinite alternate}.song i:nth-of-type(2){animation-duration:.55s!important}.song i:nth-of-type(3){animation-duration:.7s!important;margin-right:0}
+.song[aria-pressed=true] i{display:block;animation:eq .8s ease-in-out infinite alternate}.song i:nth-of-type(2){animation-duration:.55s!important}.song i:nth-of-type(3){animation-duration:.7s!important;margin-right:9px}
 #c-songs button{max-width:100%;padding-left:9px}#c-songs svg{width:22px;height:22px;flex:none}#c-songs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 article h3{padding:2px 22px 10px}
 .body{padding:0 22px 22px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -693,7 +693,7 @@ function tune(){
 const quiet=()=>{nOn=false;pick=nTry=null;tune()};
 nhac.hong=(k,e)=>{urls.delete(k);if(e.name==='NotAllowedError'){pick=null;nOn=false}else bad.add(k);
  if($('cd').open){nTry=null;bad.delete(k);$('c-msg').textContent='Chưa phát được bản nhạc này. Hãy thử lại hoặc chọn bản khác.';drawC()}
- else document.querySelectorAll('.song').forEach(b=>{const p=posts.find(v=>v.id===b.closest('article').dataset.id);if(p?.song?.id===k&&bad.has(k))b.querySelector('span').textContent='Chưa mở được nhạc, bấm để thử lại'});
+ else document.querySelectorAll('.song').forEach(b=>{const p=posts.find(v=>v.id===b.closest('article').dataset.id);if(p?.song?.id===k&&bad.has(k))b.querySelector('span').textContent='Chưa mở được, thử lại'});
  tune()};
 $('mus').onclick=()=>{nhac.init();nOn=!nOn;pick=null;if(nOn){offs.clear();bad.clear()}tune()};
 let tT=0;const later=()=>{clearTimeout(tT);tT=setTimeout(tune,280)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
@@ -719,8 +719,8 @@ const rich=t=>t.split(/(https?:\/\/[^\s<>"']+)/).map((v,i)=>i%2?`<a href="${esc(
 function card(p){
  const k=M[p.mood]?p.mood:'',m=M[k]||['','','',0,'#17153f,#5b4391'],raw=p.text||'',yt=[...new Set([...raw.matchAll(YT)].map(v=>v[1]))],t=raw.replace(YT,'').replace(/\n{3,}/g,'\n\n').trim(),pics=p.pics||[],smp=SAMPLE.includes(p);
  const big=!pics.length&&!yt.length&&!/https?:/.test(t)&&!p.title&&t.length<=130&&t.split('\n').length<5,long=!big&&(t.length>260||t.split('\n').length>4),o=open.has(p.id),ph=pics.filter(i=>!isV(i)),shown=o||ph.length<5?ph:ph.slice(0,4),rest=ph.length-shown.length;
- return `<article data-id="${esc(p.id)}"><header>${k||!prof?.pic?orb(k||'nho'):`<img class="ava" data-i="${esc(prof.pic)}" alt="">`}<div><strong>${esc(prof?.name||DEF.name)}</strong>${k?` <span class="who">đang thấy ${m[0].toLowerCase()}</span>`:''}<br><time>${smp?'Bài mẫu':esc(when(p.at))}${p.priv?', chỉ mình tôi':''}</time></div>${edit&&!smp?'<div class="act"><button data-do="edit">Sửa</button><button data-do="del">Xoá</button></div>':''}</header>${
- p.title?`<h3>${esc(p.title)}</h3>`:''}${p.song?`<button class="song" data-do="song" aria-pressed="${nowP===p.id}">${NOT}<span>${esc(nameS(p.song))}</span><i></i><i></i><i></i></button>`:''}${big?`<p class="big" style="background:linear-gradient(150deg,${m[4]})">${esc(t)}</p>`:t?`<p class="body${long&&!o?' cut':''}">${rich(t)}</p>`:''}${
+ return `<article data-id="${esc(p.id)}"><header>${k||!prof?.pic?orb(k||'nho'):`<img class="ava" data-i="${esc(prof.pic)}" alt="">`}<div><strong>${esc(prof?.name||DEF.name)}</strong>${k?` <span class="who">đang thấy ${m[0].toLowerCase()}</span>`:''}<br><time>${smp?'Bài mẫu':esc(when(p.at))}${p.priv?', chỉ mình tôi':''}</time></div>${p.song?`<button class="song" data-do="song" aria-label="Nhạc của bài này" aria-pressed="${nowP===p.id}">${NOT}<span></span><i></i><i></i><i></i></button>`:''}${edit&&!smp?'<div class="act"><button data-do="edit">Sửa</button><button data-do="del">Xoá</button></div>':''}</header>${
+ p.title?`<h3>${esc(p.title)}</h3>`:''}${big?`<p class="big" style="background:linear-gradient(150deg,${m[4]})">${esc(t)}</p>`:t?`<p class="body${long&&!o?' cut':''}">${rich(t)}</p>`:''}${
  long?`<button class="more" data-do="more">${o?'Thu gọn':'Xem thêm'}</button>`:''}${
  yt.map(i=>`<button class="yt" data-yt="${i}" aria-label="Phát video YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${i}/hqdefault.jpg" alt=""><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#ffb27a"/><path d="M29 22l24 14-24 14z" fill="#1c0b18"/></svg></button>`).join('')}${
  pics.filter(isV).map(i=>`<video class="vid" data-i="${esc(i)}" controls playsinline preload="metadata"></video>`).join('')}${
@@ -815,7 +815,7 @@ $('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){page=1;mood=mo
 $('posts').onclick=e=>{const y=e.target.closest('[data-yt]');if(y){quiet();const f=document.createElement('iframe');f.className='yt';f.title='Video YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`;y.replaceWith(f);return}
  const c=e.target.closest('[data-pic]');if(c&&!c.dataset.do){$('view').querySelector('img').src=c.querySelector('img').src;$('view').showModal();return}
  const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,id=b.closest('article')?.dataset.id,p=posts.find(v=>v.id===id);
- if(a==='song'){if(!p?.song)return;nhac.init();if(nowP===id){offs.add(id);pick=null}else{if(bad.delete(p.song.id))b.querySelector('span').textContent=nameS(p.song);offs.delete(id);pick=id;pickN=near()}tune();return}
+ if(a==='song'){if(!p?.song)return;nhac.init();if(nowP===id){offs.add(id);pick=null}else{if(bad.delete(p.song.id))b.querySelector('span').textContent='';offs.delete(id);pick=id;pickN=near()}tune();return}
  if(a==='new')compose();if(a==='retry')load();if(a==='clear'){mood='';q=$('q').value='';draw()}if(a==='more'){open.has(id)?open.delete(id):open.add(id);draw()}
  if(a==='edit'&&p)compose(p);if(a==='del'&&p){delP=p;$('d-msg').textContent='';$('dd').showModal()}};
 document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;quiet();document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause())},true);
