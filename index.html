@@ -506,6 +506,8 @@ function music(){
  play=!play;ac.resume();mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setTargetAtTime(play?.55:0,ac.currentTime,play?.5:.3);
  clearInterval(timer);if(play){nx=ac.currentTime+.08;timer=setInterval(sched,60)}
  $('mus').title=play?'Tắt nhạc':'Bật nhạc';$('mus').setAttribute('aria-pressed',play)}
+// rời tab thì nhạc tạm ngừng, quay lại thì phát tiếp
+document.addEventListener('visibilitychange',()=>{if(ac&&play)document.hidden?ac.suspend():ac.resume()});
 function note(m,t,d,v,ty,cut){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=ty;o.frequency.value=hz(m);o.detune.value=(Math.random()-.5)*9;f.type='lowpass';f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(cut*.4,t+d);const at=d>2?1.1:.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(f);f.connect(g);g.connect(music.in);o.start(t);o.stop(t+d+.1)}
 function sched(){while(nx<ac.currentTime+.3){const s=stp%16,c=CH[(stp>>4)%4];if(!s){c.forEach((m,i)=>note(m+(i?0:-12)+(i>1?0:0),nx,5.6,i?.050:.16,i?'sawtooth':'sine',i?760:400))}
  const a=[0,2,3,4,3,2,4,1,0,3,2,4,3,4,2,3][s];if(s%2===0||Math.random()<.42)note(c[a]+12,nx,1.5,.15,'triangle',2600);if(Math.random()<.10)note(c[2+(s%3)]+24,nx,2,.045,'sine',4200);nx+=.31;stp++}}
@@ -554,7 +556,7 @@ function frame(now){
   else if(q<1&&fast>900&&!up1){up1=1;q=1;tried=0;fast=0;skyRes()}}
  if(!still)requestAnimationFrame(frame)}
 let rz=0;const redo=()=>{if(still)requestAnimationFrame(frame)};addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.documentElement.clientWidth!==W||fg.clientHeight!==H)size();redo()},120)});
-new ResizeObserver(()=>{docH=document.documentElement.scrollHeight;redo()}).observe(document.body);if(still)addEventListener('scroll',redo,{passive:true});window.scene={bands,get g(){return{G,gal,q}}};
+new ResizeObserver(()=>{docH=document.documentElement.scrollHeight;redo()}).observe(document.body);if(still)addEventListener('scroll',redo,{passive:true});window.scene={bands,get g(){return{G,gal,q,nhac:ac?.state}}};
 const DC=['255,240,215','255,190,130','190,215,255','255,160,200'];
 function ripple(X,Y,s){const y=.5-Y/H+cam;if(still||y>-.23||Y>gy(X)+cam*H*1.36)return;rip.push({x:(X-W/2)/H,y,a:0,s});if(rip.length>6)rip.shift()}
 function sprinkle(X,Y,n,v){if(still)return;for(let i=0;i<n&&dust.length<110;i++){const a=Math.random()*6.28,k=Math.random()*v;dust.push({x:X,y:Y,vx:Math.cos(a)*k,vy:Math.sin(a)*k-.15,l:.5+Math.random()*.7,r:3+Math.random()*7,p:Math.random()*9,c:DC[Math.random()*4|0]})}}
