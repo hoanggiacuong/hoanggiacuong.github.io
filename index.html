@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gia Cường</title>
 <meta name="description" content="Trang cá nhân của Gia Cường, nơi giới thiệu bản thân và ghi lại những câu chuyện của mình.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f7ecdf;--dim:#c9bccb;--fire:#ffb27a;--night:#05060f;--card:#120e22e8;--field:#221a38}
 *{box-sizing:border-box;min-width:0}
@@ -15,7 +15,7 @@ body{margin:0;color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif;overfl
 #sky,#fg{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
 h1,h2,h3,.big{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.25;margin:0;overflow-wrap:anywhere;text-wrap:balance}
 h1{font-size:clamp(52px,9vw,128px);line-height:1.12;letter-spacing:-.015em;text-shadow:0 0 60px #05060f99}
-h1.sao{color:transparent;text-shadow:none}
+h1.sao{color:transparent;text-shadow:none;overflow:hidden}
 h2{font-size:clamp(34px,4.8vw,60px);letter-spacing:-.01em}
 h3{font-size:27px}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%}
@@ -62,7 +62,12 @@ main{position:relative;z-index:1}
 .hero,footer{min-height:100vh;min-height:100svh;pointer-events:none;display:flex}
 .hero a,footer a{pointer-events:auto}
 .hero .in{margin-block:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:26vh;padding-top:90px}
-.tag{margin:12px 0 26px;font-size:clamp(17px,1.500vw,21px);max-width:24em;text-shadow:0 0 18px #05060f}
+.tag{margin:14px 0 30px;font:italic 500 clamp(20px,1.9vw,27px)/1.5 "Playfair Display",Georgia,serif;color:#e9e4ff;max-width:21em;text-wrap:balance;text-shadow:0 0 22px #8fa4ff66,0 1px 10px #05060f,0 0 34px #05060f}
+.sky{position:relative;color:#fff6e6;background:linear-gradient(100deg,#2a2358b0,#4a2b5ca6 60%,#7a3f4e99);box-shadow:inset 0 0 0 1.300px #dfe4ff9e,0 0 24px #9db0ff3d;padding:10px 30px;font-size:17px;min-height:52px;text-shadow:0 1px 8px #05060f99;transition:transform .35s,box-shadow .45s}
+.sky:hover{background:linear-gradient(100deg,#5a3d74d9,#9a4a50e6 60%,#c4693fe6);box-shadow:inset 0 0 0 1.300px #fff1d6,0 0 38px #ffb27a80;transform:translateY(-2px)}
+.sky i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(#fffaf0 0 11%,#e4eaff80 16%,#a9bcff33 34%,#a9bcff00 68%);animation:lap 3.4s ease-in-out infinite;pointer-events:none}
+.sky i:nth-child(1){left:17%;top:1px}.sky i:nth-child(2){right:9%;top:15%;animation-delay:-1.2s}.sky i:nth-child(3){left:62%;bottom:1px;animation-delay:-2.3s}
+@keyframes lap{50%{transform:scale(1.7)}}
 h1 span{display:inline-block;animation:in 1.6s cubic-bezier(.2,.7,.2,1) backwards}
 .tag,.go{animation:in 1.6s .7s backwards}
 @keyframes in{from{opacity:0;filter:blur(16px);transform:translateY(24px)}}
@@ -171,9 +176,9 @@ legend{font-weight:500;font-size:15px;padding:0;margin-bottom:8px}
 <nav id="nav" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lg"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#ffb27a"/><stop offset="1" stop-color="#ffb27a00"/></radialGradient></defs><g transform="translate(20 20) rotate(-22) scale(1 .62)" fill="none" stroke-linecap="round"><path d="M3-2C10-6 15 2 9 9 3 15-9 14-15 6" stroke="#ffc08c" stroke-width="2.4"/><path d="M-3 2C-10 6-15-2-9-9-3-15 9-14 15-6" stroke="#c9b6ff" stroke-width="2.4"/><circle r="8" fill="url(#lg)"/></g><g fill="#fff"><circle cx="4" cy="12" r="1"/><circle cx="36" cy="27" r="1.200"/><circle cx="31" cy="6" r=".8"/></g></svg><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
 <main>
 <section class="hero" id="dau-trang"><div class="in">
-<h1 id="h1">Gia Cường</h1>
-<p class="tag" data-p="tag">Đây là nơi mình ghi lại những câu chuyện của chính mình.</p>
-<p class="go"><a class="btn" href="#cau-chuyen">Đọc câu chuyện</a></p>
+<h1 id="h1">Cường xin chào!</h1>
+<p class="tag" data-p="tag">Ngồi xuống bên đống lửa nhé, mình kể bạn nghe vài câu chuyện.</p>
+<p class="go"><a class="btn sky" href="#cau-chuyen"><i></i><i></i><i></i>Đọc câu chuyện</a></p>
 </div></section>
 
 <section class="me" id="gioi-thieu"><div class="in">
@@ -197,7 +202,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div><button class="write" id="write"></button><div id="posts"></div><nav id="pager" aria-label="Chuyển trang" hidden></nav></div>
 </div></section>
 </main>
-<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn" id="fgo" href="#cau-chuyen">Đọc câu chuyện</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
+<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Đọc câu chuyện</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
 
 <div id="adm" role="toolbar" aria-label="Công cụ chủ trang" hidden><button id="a-post">Viết bài</button><button id="a-prof">Sửa giới thiệu</button><button id="guest"></button></div>
 
@@ -370,10 +375,10 @@ function size(){
 function skyRes(){const s=Math.min(D,1.5)*q;sk.width=W*s;sk.height=H*s;gl?.viewport(0,0,sk.width,sk.height)}
 // tên nối bằng sao: mỗi chữ là các nét đi qua vài ngôi sao, dấu tiếng Việt ghép riêng
 const BW='4.2,3.9 3,4.9 1.3,4.8 .1,3.4 .1,1.6 1.3,.2 3,.1 4.2,1.1',BR='0,3.9 1.2,4.9 2.9,4.8 4.1,3.4 4.1,1.6 2.9,.2 1.2,.1 0,1.1',OO='2.2,5 .6,4.1 0,2.5 .6,.9 2.2,0 3.8,.9 4.4,2.5 3.8,4.1 2.2,5',NN='0,3.6 1.3,4.9 2.9,4.8 3.8,3.5 3.8,0',CC='6.2,6.6 4.9,7.7 3.2,8 1.3,7 .1,4.9 .1,3.1 1.3,1 3.2,0 4.9,.3 6.2,1.4',UU='0,8 0,2.6 1,.7 2.900,0 4.8,.7 5.8,2.6 5.8,8',QO='3.4,8 1.2,7 0,4 1.2,1 3.4,0 5.6,1 6.8,4 5.6,7 3.4,8';
-const FT={a:BW+'|4.2,5 4.2,0',b:'0,8 0,0|'+BR,c:'3.9,4.1 2.5,5 1,4.5 0,2.5 1,.5 2.5,0 3.9,.9',d:BW+'|4.2,8 4.2,0','đ':BW+'|4.2,8 4.2,0|2.7,6.6 5.4,6.6',e:'.1,2.6 4.2,2.6 3.7,4.2 2.2,5 .7,4.3 0,2.5 .8,.7 2.3,0 3.9,.8',f:'2.900,7.700 1.700,8 1,6.900 1,0|0,5 2.500,5',g:BW+'|4.2,5 4.2,-1.2 3,-2.500 1.2,-2.500 .2,-1.6',h:'0,8 0,0|'+NN,i:'0,5 0,0',j:'1.200,5 1.200,-1.500 0,-2.500',k:'0,8 0,0|3.4,5 0,2.1|1.2,3.1 3.6,0',l:'0,8 0,.8 .9,0',m:'0,5 0,0|0,3.7 1.1,4.9 2.3,4.7 3,3.6 3,0|3,3.6 4.1,4.9 5.3,4.7 6,3.6 6,0',n:'0,5 0,0|'+NN,o:OO,p:'0,5 0,-2.6|'+BR,q:BW+'|4.2,5 4.2,-2.6',r:'0,5 0,0|0,3.4 1.1,4.7 2.5,4.9',s:'3.3,4.3 1.9,5 .5,4.4 .4,3.2 1.8,2.6 3.2,1.9 3.2,.7 1.7,0 .1,.7',t:'1.1,7 1.1,1.1 2,0 3.1,.3|0,5 2.9,5',u:'0,5 0,1.5 .9,.2 2.5,.1 3.8,1.4|3.8,5 3.8,0',v:'0,5 2,0 4,5',w:'0,5 1.500,0 3,4 4.500,0 6,5',x:'0,5 3.6,0|3.6,5 0,0',y:'0,5 2,.4|4,5 1.1,-2.5',z:'0,5 3.500,5 0,0 3.600,0',
+const FT={'!':'0,8 0,5.2 0,2.7|0,0',a:BW+'|4.2,5 4.2,0',b:'0,8 0,0|'+BR,c:'3.9,4.1 2.5,5 1,4.5 0,2.5 1,.5 2.5,0 3.9,.9',d:BW+'|4.2,8 4.2,0','đ':BW+'|4.2,8 4.2,0|2.7,6.6 5.4,6.6',e:'.1,2.6 4.2,2.6 3.7,4.2 2.2,5 .7,4.3 0,2.5 .8,.7 2.3,0 3.9,.8',f:'2.900,7.700 1.700,8 1,6.900 1,0|0,5 2.500,5',g:BW+'|4.2,5 4.2,-1.2 3,-2.500 1.2,-2.500 .2,-1.6',h:'0,8 0,0|'+NN,i:'0,5 0,0',j:'1.200,5 1.200,-1.500 0,-2.500',k:'0,8 0,0|3.4,5 0,2.1|1.2,3.1 3.6,0',l:'0,8 0,.8 .9,0',m:'0,5 0,0|0,3.7 1.1,4.9 2.3,4.7 3,3.6 3,0|3,3.6 4.1,4.9 5.3,4.7 6,3.6 6,0',n:'0,5 0,0|'+NN,o:OO,p:'0,5 0,-2.6|'+BR,q:BW+'|4.2,5 4.2,-2.6',r:'0,5 0,0|0,3.4 1.1,4.7 2.5,4.9',s:'3.3,4.3 1.9,5 .5,4.4 .4,3.2 1.8,2.6 3.2,1.9 3.2,.7 1.7,0 .1,.7',t:'1.1,7 1.1,1.1 2,0 3.1,.3|0,5 2.9,5',u:'0,5 0,1.5 .9,.2 2.5,.1 3.8,1.4|3.8,5 3.8,0',v:'0,5 2,0 4,5',w:'0,5 1.500,0 3,4 4.500,0 6,5',x:'0,5 3.6,0|3.6,5 0,0',y:'0,5 2,.4|4,5 1.1,-2.5',z:'0,5 3.500,5 0,0 3.600,0',
 A:'0,0 3.2,8 6.4,0|1.2,2.9 5.2,2.9',B:'0,0 0,8 3,8 4.500,7 4.500,5.200 3,4.200 0,4.200|3,4.200 5,3.200 5,1.200 3.200,0 0,0',C:CC,D:'0,0 0,8 2.6,8 5,6.7 5.9,4 5,1.3 2.6,0 0,0','Đ':'0,0 0,8 2.6,8 5,6.7 5.9,4 5,1.3 2.6,0 0,0|-1,4 2.2,4',E:'4.6,8 0,8 0,4.1 0,0 4.7,0|0,4.1 3.9,4.1',F:'4.6,8 0,8 0,4.1 0,0|0,4.1 3.8,4.1',G:CC+' 6.300,3.8 4,3.8',H:'0,8 0,4 0,0|5.6,8 5.6,4 5.6,0|0,4 5.6,4',I:'0,8 0,0',J:'3,8 3,1.500 2,.2 0,.6',K:'0,8 0,0|5,8 0,3.2|1.7,4.8 5.3,0',L:'0,8 0,0 4.4,0',M:'0,0 .5,8 3.6,2 6.700,8 7.200,0',N:'0,0 0,8 5.6,0 5.6,8',O:QO,P:'0,0 0,8 3,8 4.8,6.900 4.8,4.900 3,3.8 0,3.8',Q:QO+'|4.4,2 7,-.6',R:'0,0 0,8 3,8 4.8,6.900 4.8,4.900 3,3.8 0,3.8|2.600,3.8 5.200,0',S:'4.8,6.900 3.100,8 1,7.400 .4,5.700 2,4.400 3.900,3.600 5,2.200 4.200,.600 2.400,0 .2,1',T:'0,8 3,8 6,8|3,8 3,0',U:UU,V:'0,8 3,0 6,8',W:'0,8 2,0 4,6 6,0 8,8',X:'0,8 5.4,0|5.4,8 0,0',Y:'0,8 2.900,4 5.800,8|2.900,4 2.900,0',Z:'0,8 5,8 0,0 5.2,0'};
 const pts=s=>s.split('|').map(k=>k.split(' ').map(p=>p.split(',').map(Number)));
-function letters(word){const L=[];let X=0;for(const ch of word.normalize('NFD').match(/\P{M}\p{M}*/gu)||[]){const b=ch[0],m=[...ch.slice(1)],g=FT[b];if(!g)return null;const S=pts(g);let w=Math.max(...S.flat().map(p=>p[0])),T=/[A-ZĐbdđhklft]/.test(b)?8:5,cx=w/2;
+function letters(word){const L=[];let X=0;for(const ch of word.normalize('NFD').match(/\P{M}\p{M}*/gu)||[]){const b=ch[0],m=[...ch.slice(1)],g=FT[b];if(!g)return null;const S=pts(g);let w=Math.max(...S.flat().map(p=>p[0])),T=/[A-ZĐbdđhklft!]/.test(b)?8:5,cx=w/2;
   if(m.includes('\u031b')){const y=T;S.push([[w-(b==='o'||b==='O'?.6:0),y-.8],[w+1,y-.1],[w+1.300,y+1.1]]);w+=1.300}
   if(b==='i'&&!m.some(v=>v!=='\u0323'))S.push([[0,6.9]]);
   let up=0;if(m.includes('\u0302')){S.push([[cx-1.300,T+1],[cx,T+2.200],[cx+1.300,T+1]]);up=1.500}if(m.includes('\u0306')){S.push([[cx-1.300,T+2.100],[cx,T+1.100],[cx+1.300,T+2.100]]);up=1.500}
@@ -388,12 +393,12 @@ const lgt=document.querySelector('.logo span');function logoName(){const L=lgt.t
 new MutationObserver(logoName).observe(lgt,{childList:true,characterData:true,subtree:true});logoName();
 let nm={s:null},n0=0;const h1e=document.querySelector('.hero h1'),tge=document.querySelector('.hero .tag');
 const star=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,252,240,1)');q.addColorStop(.12,'rgba(255,246,226,.95)');q.addColorStop(.3,'rgba(214,222,255,.34)');q.addColorStop(1,'rgba(180,200,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c})();
-function layName(s,bw,fs){const W1=s.split(/\s+/).filter(Boolean).map(letters);nm={s,bw,fs,ok:W1.length>0&&W1.every(Boolean)};h1e.classList.toggle('sao',nm.ok);if(!nm.ok)return;
+function layName(s,bw,fs){const W1=s.split(/\s+/).filter(Boolean).map(letters);nm={s,bw,fs,W,ok:W1.length>0&&W1.every(Boolean)};h1e.classList.toggle('sao',nm.ok);h1e.style.height='';if(!nm.ok)return;
  const max=Math.min(bw*.96,W<700?bw:W*.42);let best=null;for(let n=1;n<=Math.min(3,W1.length);n++){const lines=[];let i=0;const tot=W1.reduce((a,v)=>a+v.w+4,0)/n;for(let k=0;k<n;k++){const l=[];let w=0;while(i<W1.length&&(W1.length-i>n-k-1)&&(k===n-1||!l.length||w+W1[i].w/2<tot)){l.push([W1[i],w]);w+=W1[i].w+4;i++}lines.push({l,w:w-4})}
-  const u=Math.min(max/Math.max(...lines.map(l=>l.w)),fs*.1,fs*1.500/(n*13));if(!best||u>best.u*1.12)best={u,lines}}
- nm.u=best.u;nm.n=best.lines.length;nm.S=[];let len=0;best.lines.forEach((ln,k)=>ln.l.forEach(([wd,dx])=>wd.L.forEach(st=>{nm.S.push({p:st.map((p,i)=>({x:(p[0]+dx)*best.u,y:-p[1]*best.u+k*13*best.u,r:(i*7+st.length*3)%5,f:Math.random()*6.283})),at:len});len+=Math.max(1,st.length-1)})));nm.len=len;nm.wd=Math.max(...nm.S.flatMap(k=>k.p.map(p=>p.x)))}
+  const u=Math.min(max/Math.max(...lines.map(l=>l.w)),fs*.092);if(!best||u>best.u*1.3)best={u,lines}}
+ nm.u=best.u;nm.n=best.lines.length;nm.S=[];let len=0;best.lines.forEach((ln,k)=>ln.l.forEach(([wd,dx])=>wd.L.forEach(st=>{nm.S.push({p:st.map((p,i)=>({x:(p[0]+dx)*best.u,y:-p[1]*best.u+k*13*best.u,r:(i*7+st.length*3)%5,f:Math.random()*6.283})),at:len});len+=Math.max(1,st.length-1)})));nm.len=len;h1e.style.height=Math.round((nm.n*13+1)*nm.u)+'px';nm.wd=Math.max(...nm.S.flatMap(k=>k.p.map(p=>p.x)))}
 function nameSky(t){const s=h1e.textContent.trim(),b=h1e.getBoundingClientRect(),bw=h1e.parentElement.clientWidth-parseFloat(getComputedStyle(h1e.parentElement).paddingLeft)*2;const fs=parseFloat(getComputedStyle(h1e).fontSize);
- if(s!==nm.s||bw!==nm.bw||fs!==nm.fs){const old=nm.s;layName(s,bw,fs);if(old!==s)n0=t}
+ if(s!==nm.s||bw!==nm.bw||fs!==nm.fs||W!==nm.W){const old=nm.s;layName(s,bw,fs);if(old!==s)n0=t}
  if(!nm.ok||b.bottom<-80||!b.width)return;
  const al=Math.max(0,1-Math.min(1,scrollY/innerHeight)*1.35)*(1-F),X0=b.left+2-sx*5,Y0=(b.top+b.bottom)/2+nm.u*(4-(nm.n-1)*6.500)-sy*4,seg=still?1e9:(t-n0)*nm.len/3.6,run=(t*9)%(nm.len+60);if(al<=0)return;
  x.save();x.lineCap=x.lineJoin='round';const near=(X,Y)=>{const d=(X-px)**2+(Y-py)**2;return Math.exp(-d/9000)};
@@ -619,7 +624,8 @@ const drop=ids=>ids.forEach(i=>{store.delPic(i).catch(()=>{});urls.delete(i)});
 function drawP(){
  const p={...DEF,...prof};document.title=(window.trang==='chuyen'?'Câu chuyện của ':'')+p.name;
  document.querySelectorAll('[data-p]:not(#pager *)').forEach(e=>e.textContent=p[e.dataset.p]||'');
- if($('h1').dataset.n!==p.name){$('h1').dataset.n=p.name;$('h1').setAttribute('aria-label',p.name);let n=0;$('h1').innerHTML=p.name.split(' ').map(w=>`<span aria-hidden="true" style="animation:none">${[...w].map(c=>`<span style="animation-delay:${n++*.09}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}
+ const chao=(p.name.trim().split(/\s+/).pop()||'Mình')+' xin chào!';
+ if($('h1').dataset.n!==chao){$('h1').dataset.n=chao;$('h1').setAttribute('aria-label',chao);let n=0;$('h1').innerHTML=chao.split(' ').map(w=>`<span aria-hidden="true" style="animation:none">${[...w].map(c=>`<span style="animation-delay:${n++*.09}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}
  $('face').innerHTML=p.pic?`<img data-i="${esc(p.pic)}" alt="Ảnh chân dung">`:`<svg viewBox="0 0 100 100" role="img" aria-label="Phi hành gia đeo tai nghe"><rect width="100" height="100" fill="#1b1436"/><g fill="#fff"><circle cx="16" cy="26" r="1"/><circle cx="82" cy="18" r="1.300"/><circle cx="88" cy="46" r=".8"/><circle cx="30" cy="12" r=".8"/></g><path d="M14 104Q16 74 50 74T86 104z" fill="#d9d3e6"/><path d="M58 75q26 3 28 29H64z" fill="#9b8fb8"/><circle cx="50" cy="48" r="30" fill="#efeaf5"/><path d="M58 19a30 30 0 0 1 0 58q14-28 0-58z" fill="#b3a8cc"/><rect x="27" y="33" width="46" height="33" rx="16" fill="#17254f"/><path d="M27 55q12-14 24-6t22-4v5a16 16 0 0 1-16 16H43a16 16 0 0 1-16-11z" fill="#d85f78"/><circle cx="60" cy="42" r="4.500" fill="#ffd9a0"/><path d="M33 45q2-7 9-8" stroke="#fff" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M18 48C16 6 84 6 82 48" fill="none" stroke="#ffb27a" stroke-width="5"/><rect x="12" y="40" width="11" height="21" rx="5" fill="#ff8a5c"/><rect x="77" y="40" width="11" height="21" rx="5" fill="#ff8a5c"/></svg>`;
  hyd($('face'));
  $('facts').innerHTML=FACTS.filter(f=>p[f[0]]||edit).map(f=>`<div><dt>${f[1]}</dt><dd class="${p[f[0]]?'':'none'}">${esc(p[f[0]]||'Chưa điền')}</dd></div>`).join('');
@@ -729,7 +735,7 @@ function route(){
  const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';
  $('trang-chuyen').hidden=!log;$('dau-trang').hidden=$('gioi-thieu').hidden=log;
  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#cau-chuyen'&&log?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').textContent=log?'Về trang chủ':'Đọc câu chuyện';
+ $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':'Đọc câu chuyện');
  if(was||h)scrollTo({top:h==='gioi-thieu'?$('gioi-thieu').offsetTop:0,behavior:was===window.trang&&!log?'auto':'instant'});
  drawP();bar();ys=scrollY;$('nav').classList.remove('an')}
 history.scrollRestoration='manual';addEventListener('hashchange',route);
