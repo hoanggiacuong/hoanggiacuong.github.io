@@ -114,6 +114,15 @@ article time,.who{font-size:16px;color:var(--dim)}
 .act{display:flex}
 .act button{min-height:44px;padding:0 11px;font-size:16px;font-weight:500;color:var(--dim);border-radius:10px}
 .act button:hover{background:var(--field);color:var(--ink)}
+.song{display:flex;align-items:center;gap:9px;max-width:calc(100% - 40px);margin:4px 20px 14px;min-height:44px;padding:4px 18px 4px 6px;border-radius:99px;background:linear-gradient(100deg,#2a2358,#4a2b5c);box-shadow:inset 0 0 0 1px #dfe4ff40;font-size:16px;text-align:left;transition:box-shadow .4s,background .4s}
+.song svg{width:34px;height:34px;padding:8px;flex:none;border-radius:50%;background:#ffffff1a;transition:background .3s,color .3s}
+.song span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song:hover{box-shadow:inset 0 0 0 1px #ffd9b0a0}
+.song i{width:3px;height:14px;border-radius:3px;background:var(--fire);flex:none;display:none;margin-right:-5px}
+.song[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffb27ab0,0 0 26px #ffb27a40}
+.song[aria-pressed=true] svg{background:var(--fire);color:#1c0b18}
+.song[aria-pressed=true] i{display:block;animation:eq .8s ease-in-out infinite alternate}.song i:nth-of-type(2){animation-duration:.55s!important}.song i:nth-of-type(3){animation-duration:.7s!important;margin-right:0}
+#c-songs button{max-width:100%;padding-left:9px}#c-songs svg{width:22px;height:22px;flex:none}#c-songs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 article h3{padding:2px 22px 10px}
 .body{padding:0 22px 22px;white-space:pre-wrap;overflow-wrap:anywhere}
 .cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0}
@@ -177,8 +186,8 @@ legend{font-weight:500;font-size:16px;padding:0;margin-bottom:8px}
 <main>
 <section class="hero" id="dau-trang"><div class="in">
 <h1 id="h1">Cường xin chào!</h1>
-<p class="tag" data-p="tag">Ngồi xuống bên đống lửa nhé, mình kể bạn nghe vài câu chuyện.</p>
-<p class="go"><a class="btn sky" href="#cau-chuyen"><i></i><i></i><i></i>Đọc câu chuyện</a></p>
+<p class="tag" data-p="tag">Tổng hợp chuyện tản mạn về cuộc sống của mình khi làm người</p>
+<p class="go"><a class="btn sky" href="#cau-chuyen"><i></i><i></i><i></i>Zô đọc luôn</a></p>
 </div></section>
 
 <section class="me" id="gioi-thieu"><div class="in">
@@ -202,7 +211,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div><button class="write" id="write"></button><div id="posts"></div><nav id="pager" aria-label="Chuyển trang" hidden></nav></div>
 </div></section>
 </main>
-<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Đọc câu chuyện</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
+<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Zô đọc luôn</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
 
 <div id="adm" role="toolbar" aria-label="Công cụ chủ trang" hidden><button id="a-post">Viết bài</button><button id="a-prof">Sửa giới thiệu</button><button id="guest"></button></div>
 
@@ -214,6 +223,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div class="two"><fieldset><legend>Ai xem được</legend><div class="chips" id="c-aud"><button type="button" class="t" data-a="0">Mọi người</button><button type="button" class="t" data-a="1">Chỉ mình tôi</button></div></fieldset>
 <label>Ngày xảy ra (để trống là hôm nay)<input class="f" type="date" id="c-date"></label></div>
 <div><div class="th" id="c-th"></div><p style="margin-top:8px"><button type="button" class="btn line" id="c-add">Thêm ảnh hoặc video</button><input type="file" id="c-file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></p><p class="who" style="font-size:14px;color:var(--dim);margin-top:8px">Mỗi video tối đa 50 MB. Video dài hơn thì dán link YouTube vào câu chuyện, video sẽ phát ngay trong bài.</p></div>
+<details id="c-nd"><summary id="c-ns">Thêm nhạc cho bài</summary><div class="chips" id="c-songs"></div><p style="margin-top:12px"><button type="button" class="btn line" id="c-sadd">Tải nhạc của mình lên</button><input type="file" id="c-sfile" accept="audio/*,.mp3,.m4a,.ogg,.wav" hidden></p><p class="who" style="font-size:15px;margin-top:8px">Bấm vào tên để chọn và nghe thử, bấm lại để bỏ. Nhận MP3, M4A, OGG, WAV, tối đa 20 MB.</p></details>
 <p class="msg" id="c-msg" role="alert"></p>
 <div class="end"><button type="button" class="btn line" id="c-x">Đóng</button><button class="btn" id="c-ok">Đăng bài</button></div>
 </form></dialog>
@@ -496,21 +506,64 @@ function front(t){
 }
 function tree(r,t){const w=r.h*.56,k=wind(t-r.x/W*1.6)*.026+Math.sin(t*1.9+r.ph)*.007,b=gy(Math.max(0,Math.min(W,r.x)))+14;x.save();x.translate(r.x,b);x.transform(1,0,-k,1,0,0);x.drawImage(r.img,-w/2,-r.h,w,r.h);x.restore()}
 // nhạc tự sinh
-let ac=null,an=null,mg=null,play=false,timer=0,nx=0,stp=0,fq=null;
+let ac=null,an=null,mg=null,fg2=null,el=null,play=false,timer=0,nx=0,stp=0,fq=null,now=null,out=null,stopF=0;
 const CH=[[45,52,60,64,71],[41,48,57,64,67],[48,55,62,64,71],[43,50,59,62,69]],hz=m=>440*2**((m-69)/12);
-function music(){
- if(!ac){ac=new(window.AudioContext||webkitAudioContext);mg=ac.createGain();mg.gain.value=0;an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.82;fq=new Uint8Array(256);
-  const dl=ac.createDelay(2),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.46;fb.gain.value=.46;wet.gain.value=.5;
-  const cv=ac.createConvolver(),b=ac.createBuffer(2,ac.sampleRate*3.2,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2.6}cv.buffer=b;const rv=ac.createGain();rv.gain.value=.34;
-  music.in=ac.createGain();music.in.connect(mg);music.in.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(mg);music.in.connect(cv);cv.connect(rv);rv.connect(mg);mg.connect(an);an.connect(ac.destination)}
- play=!play;ac.resume();mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setTargetAtTime(play?.55:0,ac.currentTime,play?.5:.3);
- clearInterval(timer);if(play){nx=ac.currentTime+.08;timer=setInterval(sched,60)}
- $('mus').title=play?'Tắt nhạc':'Bật nhạc';$('mus').setAttribute('aria-pressed',play)}
+function initN(){if(ac)return;
+ ac=new(window.AudioContext||webkitAudioContext);mg=ac.createGain();mg.gain.value=.55;an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.82;fq=new Uint8Array(256);
+ const dl=ac.createDelay(2),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.46;fb.gain.value=.46;wet.gain.value=.5;
+ const cv=ac.createConvolver(),b=ac.createBuffer(2,ac.sampleRate*3.2,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2.6}cv.buffer=b;const rv=ac.createGain();rv.gain.value=.34;
+ initN.in=ac.createGain();initN.in.connect(mg);initN.in.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(mg);initN.in.connect(cv);cv.connect(rv);rv.connect(mg);mg.connect(an);an.connect(ac.destination);
+ // một thẻ audio dùng chung cho mọi bài tải lên, mở khoá ngay ở lần bấm đầu để điện thoại cho phép tự chuyển bài
+ el=new Audio();el.crossOrigin='anonymous';el.preload='auto';fg2=ac.createGain();fg2.gain.value=0;ac.createMediaElementSource(el).connect(fg2);fg2.connect(an);
+ el.src='data:audio/wav;base64,'+btoa('RIFF\x88\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x64\0\0\0'+'\x80'.repeat(100));el.play().catch(()=>{})}
+function note(m,t,d,v,ty,cut){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=ty;o.frequency.value=hz(m);o.detune.value=(Math.random()-.5)*9;f.type='lowpass';f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(cut*.4,t+d);const at=d>2?1.1:.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)}
+// dây đàn guitar (Karplus–Strong), dựng một lần cho mỗi nốt
+const KS={};function pluck(m,t,v){const f=hz(m),sr=ac.sampleRate,N=Math.max(2,Math.round(sr/f-.5));if(!KS[m]){const b=KS[m]=ac.createBuffer(1,sr*2.6|0,sr),d=b.getChannelData(0);let p=0;for(let i=0;i<=N;i++){p=p*.55+(Math.random()*2-1)*.45;d[i]=p}for(let i=N+1;i<d.length;i++)d[i]=.9965*.5*(d[i-N]+d[i-N-1]);for(let i=0;i<2000;i++)d[d.length-1-i]*=i/2000}
+ const o=ac.createBufferSource(),g=ac.createGain();o.buffer=KS[m];o.playbackRate.value=f*(N+.5)/sr;g.gain.value=v*2.2;o.connect(g);g.connect(out);o.start(t)}
+const tone=(f,t,d,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0003,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
+const bell=(m,t,v)=>{const f=hz(m);tone(f,t,2.2,v);tone(f*3.01,t,.9,v*.22);tone(f*5.4,t,.3,v*.08)};
+const piano=(m,t,v,d=2.6)=>{const f=hz(m);tone(f,t,d,v);tone(f*2.002,t,d*.6,v*.34);tone(f*3.005,t,d*.35,v*.13);tone(f*4.01,t,d*.2,v*.05)};
+const pad=(c,t,d,v)=>c.forEach(m=>{note(m,t,d,v,'sawtooth',620);note(m,t,d,v*.9,'triangle',1100)});
+// tiếng mưa, tiếng sóng
+function noise(type,freq,vol,lfo){const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();o.buffer=b;o.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=.5;g.gain.value=vol;o.connect(f);f.connect(g);g.connect(now.dry);o.start();const all=[o];if(lfo){const l=ac.createOscillator(),k=ac.createGain();l.frequency.value=lfo;k.gain.value=vol*.8;l.connect(k);k.connect(g.gain);l.start();all.push(l)}now.src.push(...all)}
+// kho nhạc có sẵn: st là độ dài một bước, mel là giai điệu từng ô nhịp ghi theo [bước, nốt]
+const mel=(M,b,k,f)=>{for(const [i,m] of M[b%M.length])if(i===k)f(m)};
+const PC={
+ nen:{n:'Nhạc nền của trang',v:1.300,st:.31,f(k,t){const s=k%16,c=CH[(k>>4)%4];if(!s)c.forEach((m,i)=>note(m+(i?0:-12),t,5.6,i?.050:.16,i?'sawtooth':'sine',i?760:400));
+  const a=[0,2,3,4,3,2,4,1,0,3,2,4,3,4,2,3][s];if(s%2===0||Math.random()<.42)note(c[a]+12,t,1.5,.15,'triangle',2600);if(Math.random()<.10)note(c[2+(s%3)]+24,t,2,.045,'sine',4200)}},
+ guitar:{n:'Guitar bên lửa',st:.25,f(k,t){const s=k%8,b=k>>3,c=[[48,55,60,64],[43,55,59,62],[45,52,60,64],[41,53,57,60],[48,55,60,64],[43,55,59,62],[41,53,57,60],[43,55,59,65]][b%8],h=Math.random()*.012;
+  pluck(c[[0,2,1,3,0,2,1,2][s]]-(s===0?0:0),t+h,s%4?.15:.24);
+  if((b>>3)%2||b<8&&b>3)mel([[[0,76],[3,74],[4,72]],[[0,74],[4,71]],[[0,72],[3,71],[4,69]],[[0,69],[4,72],[6,74]],[[0,76],[3,79],[4,76]],[[0,74],[6,72]],[[0,69],[3,72],[4,77],[6,76]],[[0,74]]],b,s,m=>pluck(m,t+h,.23))}},
+ mua:{n:'Mưa bên hiên',st:.42,s(){noise('bandpass',2600,.040);noise('lowpass',420,.050,.07)},f(k,t){const s=k%8,b=k>>3,c=[[45,60,64,71],[41,60,64,69],[48,59,64,67],[40,59,62,67]][b%4],h=Math.random()*.02;
+  if(!s)piano(c[0]-(c[0]>43?12:0),t,.15,4.5);if([1,3,5].includes(s))piano(c[1+(s>>1)],t+h,.070,3);
+  mel([[[0,76],[4,72],[7,71]],[[0,69]],[[0,71],[3,72],[4,67]],[[2,66+1],[4,71]],[[0,76],[4,79],[6,76]],[[0,72],[5,69]],[[0,71],[3,74],[4,76]],[[0,71]]],b,s,m=>piano(m,t+h,.12,3.6))}},
+ song:{n:'Biển đêm',v:1.7,st:.5,s(){noise('lowpass',520,.14,.085);noise('bandpass',1500,.018,.085)},f(k,t){const s=k%16,b=k>>4,c=[[38,57,62,66],[43,55,59,66],[35,54,59,62],[45,55,61,64]][b%4];
+  if(!s){pad(c.slice(1),t,8.6,.030);note(c[0],t,8,.17,'sine',300)}
+  mel([[[2,78],[6,81],[10,76]],[[2,74],[8,78]],[[2,73],[6,74],[10,69]],[[4,76],[10,73]]],b,s,m=>bell(m,t,.075))}},
+ hop:{n:'Hộp nhạc',v:2,st:.30,f(k,t){const s=k%6,b=k/6|0,c=[[53,60,69],[48,58,64],[50,57,65],[46,58,65],[53,60,69],[48,58,64],[46,58,62],[53,57,60]][b%8];
+  if(!s)bell(c[0]+12,t,.085);else if(s===2||s===4)bell(c[s/2]+12,t,.045);
+  mel([[[0,84],[2,81],[4,84]],[[0,82],[4,79]],[[0,81],[2,77],[4,81]],[[0,79],[2,77],[4,74]],[[0,84],[2,86],[4,89]],[[0,88],[2,86],[4,82]],[[0,81],[2,79],[4,82]],[[0,77]]],b,s,m=>bell(m,t+Math.random()*.012,.095))}},
+ nang:{n:'Sớm mai',st:.22,f(k,t){const s=k%8,b=k>>3,c=[[43,59,62,67],[50,57,62,66],[52,59,64,67],[48,55,64,67]][b%4];
+  if(!s)note(c[0]-(c[0]>47?12:0),t,1.8,.20,'sine',500);pluck(c[[1,3,2,3,1,3,2,3][s]]+12,t,s%2?.065:.11);
+  mel([[[0,83],[3,81],[4,79]],[[0,81],[6,78]],[[0,79],[3,81],[4,83],[6,86]],[[0,84],[4,83]],[[0,83],[4,86]],[[0,85],[3,83],[4,81]],[[0,79],[4,76]],[[0,79],[3,78],[4,79]]],b,s,m=>note(m,t,1.5,.13,'triangle',3000))}},
+ sao:{n:'Ngắm sao',v:1.7,st:.55,f(k,t){const s=k%12,b=k/12|0,c=[[40,59,63,66,71],[37,56,59,64,68],[33,57,61,64,71],[35,57,61,66,69]][b%4];
+  if(!s){pad(c.slice(1,4),t,7.4,.028);note(c[0],t,7,.16,'sine',320)}
+  if(s%3===0)piano(c[1+(s/3+b)%4]+12,t,.075,4);mel([[[1,83],[4,87],[8,85]],[[1,80],[7,83]],[[1,85],[5,83],[8,80]],[[2,78],[7,81]]],b,s,m=>bell(m,t,.050))}}};
+function sched(){if(!now?.p)return;out=now.bus;while(nx<ac.currentTime+.3){now.p.f(stp,nx);nx+=now.p.st;stp++}}
+// phát: key là tên bài trong kho, hoặc mã tệp kèm url; không có key thì im. Bài cũ nhỏ dần rồi tắt, bài mới lớn dần
+function go(key,url){
+ if((now?.key||null)===(key||null))return;if(!key&&!ac)return;initN();if(!document.hidden)ac.resume();
+ const old=now,t=ac.currentTime,fade=(g,v,k)=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(v,t,k)};now=null;clearInterval(timer);
+ if(old?.p){fade(old.bus,0,.4);fade(old.dry,0,.4);setTimeout(()=>{old.src.forEach(x=>x.stop());old.bus.disconnect();old.dry.disconnect()},2600)}
+ if(old?.file){fade(fg2,0,.18);clearTimeout(stopF);stopF=setTimeout(()=>{if(!now?.file)el.pause()},700)}
+ play=!!key;if(!key)return;
+ if(PC[key]){now={key,p:PC[key],bus:ac.createGain(),dry:ac.createGain(),src:[]};now.bus.gain.value=now.dry.gain.value=0;now.bus.connect(initN.in);now.dry.connect(mg);fade(now.bus,PC[key].v||1.2,.5);fade(now.dry,1,.9);now.p.s?.();stp=0;nx=t+.1;timer=setInterval(sched,60);return}
+ const me=now={key,file:true};el.volume=1;
+ Promise.all([url,old?.file?new Promise(a=>setTimeout(a,600)):0]).then(([u])=>{if(now!==me)return;if(!u)throw Error('không có tệp');el.src=u;el.loop=true;return el.play()}).then(()=>{if(now===me){fg2.gain.cancelScheduledValues(ac.currentTime);fg2.gain.setTargetAtTime(.5,ac.currentTime,.5)}})
+ .catch(e=>{if(now===me&&e.name!=='AbortError'){now=null;play=false;window.nhac.hong?.(key,e)}})}
+window.nhac={go,PC,init:initN,get key(){return now?.key||null}};
 // rời tab thì nhạc tạm ngừng, quay lại thì phát tiếp
-document.addEventListener('visibilitychange',()=>{if(ac&&play)document.hidden?ac.suspend():ac.resume()});
-function note(m,t,d,v,ty,cut){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=ty;o.frequency.value=hz(m);o.detune.value=(Math.random()-.5)*9;f.type='lowpass';f.frequency.setValueAtTime(cut,t);f.frequency.exponentialRampToValueAtTime(cut*.4,t+d);const at=d>2?1.1:.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(f);f.connect(g);g.connect(music.in);o.start(t);o.stop(t+d+.1)}
-function sched(){while(nx<ac.currentTime+.3){const s=stp%16,c=CH[(stp>>4)%4];if(!s){c.forEach((m,i)=>note(m+(i?0:-12)+(i>1?0:0),nx,5.6,i?.050:.16,i?'sawtooth':'sine',i?760:400))}
- const a=[0,2,3,4,3,2,4,1,0,3,2,4,3,4,2,3][s];if(s%2===0||Math.random()<.42)note(c[a]+12,nx,1.5,.15,'triangle',2600);if(Math.random()<.10)note(c[2+(s%3)]+24,nx,2,.045,'sine',4200);nx+=.31;stp++}}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();if(now?.file)el.pause()}else if(now){ac.resume();if(now.file&&el.currentTime>0)el.play().catch(()=>{})}});
 function spec(t){if(play&&an)an.getByteFrequencyData(fq);for(let i=0;i<16;i++){const idle=.20+.15*Math.sin(t*.55+i*.9)+.09*Math.sin(t*1.3+i*2.1),a=Math.floor(1.6**(i*.62)),v=play&&fq?idle*.35+(fq[Math.min(255,a+1)]/255)**1.6*(.95+i*.03):idle;bands[i]+=(Math.min(1.1,v)-bands[i])*.16}}
 function galaxy(t,dt){
  const real=px>-900,qx=(px-gal[0])/gal[2]-sx*.045*H/gal[2],qy=-(py-gal[1])/gal[2]+sy*.045*H/gal[2],dc=Math.hypot(qx,qy*1.35),held=performance.now()<hold;
@@ -556,7 +609,7 @@ function frame(now){
   else if(q<1&&fast>900&&!up1){up1=1;q=1;tried=0;fast=0;skyRes()}}
  if(!still)requestAnimationFrame(frame)}
 let rz=0;const redo=()=>{if(still)requestAnimationFrame(frame)};addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.documentElement.clientWidth!==W||fg.clientHeight!==H)size();redo()},120)});
-new ResizeObserver(()=>{docH=document.documentElement.scrollHeight;redo()}).observe(document.body);if(still)addEventListener('scroll',redo,{passive:true});window.scene={bands,get g(){return{G,gal,q,nhac:ac?.state}}};
+new ResizeObserver(()=>{docH=document.documentElement.scrollHeight;redo()}).observe(document.body);if(still)addEventListener('scroll',redo,{passive:true});window.scene={bands,get g(){return{G,gal,q,nhac:ac?.state,to:fq?Math.max(...fq):0,file:el&&!el.paused&&el.currentTime}}};
 const DC=['255,240,215','255,190,130','190,215,255','255,160,200'];
 function ripple(X,Y,s){const y=.5-Y/H+cam;if(still||y>-.23||Y>gy(X)+cam*H*1.36)return;rip.push({x:(X-W/2)/H,y,a:0,s});if(rip.length>6)rip.shift()}
 function sprinkle(X,Y,n,v){if(still)return;for(let i=0;i<n&&dust.length<110;i++){const a=Math.random()*6.28,k=Math.random()*v;dust.push({x:X,y:Y,vx:Math.cos(a)*k,vy:Math.sin(a)*k-.15,l:.5+Math.random()*.7,r:3+Math.random()*7,p:Math.random()*9,c:DC[Math.random()*4|0]})}}
@@ -566,8 +619,7 @@ addEventListener('pointermove',e=>{const far=Math.hypot(e.clientX-px,e.clientY-p
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&Math.hypot(e.clientX-gal[0],(e.clientY-gal[1])*1.4)<gal[2]*1.7){hold=performance.now()+7000;hx=(e.clientX-gal[0])/gal[2];hy=-(e.clientY-gal[1])/gal[2]}},{passive:true});
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')px=py=-999});
 document.documentElement.addEventListener('pointerleave',()=>{px=py=-999;mx=my=0});
-$('mus').onclick=music;
-fg.onclick=e=>{px=e.clientX;py=e.clientY;sprinkle(px,py,26,3.4);if(.5-py/H+cam<-.23)ripple(px,py,1.5);else shoot();if(play){const c=CH[(stp>>4)%4];note(c[1+(Math.random()*4|0)]+24,ac.currentTime,2.2,.13,'triangle',4200)}};if(!still)setInterval(()=>{if(!document.hidden)shoot()},6500);
+fg.onclick=e=>{px=e.clientX;py=e.clientY;sprinkle(px,py,26,3.4);if(.5-py/H+cam<-.23)ripple(px,py,1.5);else shoot();if(now?.key==='nen'){out=now.bus;const c=CH[(stp>>4)%4];note(c[1+(Math.random()*4|0)]+24,ac.currentTime,2.2,.13,'triangle',4200)}};if(!still)setInterval(()=>{if(!document.hidden)shoot()},6500);
 size();requestAnimationFrame(frame);
 }
 </script>
@@ -585,12 +637,12 @@ const cloudStore=()=>{
   async owner(){const s=ok(await c.auth.getSession()).session;return s?ok(await c.rpc('is_owner'))===true:false},
   async login(email,password){ok(await c.auth.signInWithPassword({email,password}));if(await this.owner())return true;await this.logout();return false},
   async logout(){await c.auth.signOut({scope:'local'})},
-  async posts(){const all=[];for(let i=0;;i+=1000){const d=ok(await c.from('posts').select('*').order('at',{ascending:false}).order('id').range(i,i+999));all.push(...d);if(d.length<1000)break}return all.map(({body,...p})=>({...p,text:body}))},
-  async savePost({text,...p}){hit(await c.from('posts').upsert({...p,body:text}).select('id'))},
+  async posts(){const all=[];for(let i=0;;i+=1000){const d=ok(await c.from('posts').select('*').order('at',{ascending:false}).order('id').range(i,i+999));all.push(...d);if(d.length<1000)break}return all.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:'));return{...p,text:body,pics:a.filter(i=>!/^(nhac:|s|ten:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
+  async savePost({text,song,...p}){hit(await c.from('posts').upsert({...p,body:text,pics:[...p.pics,...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]}).select('id'))},
   async delPost(id){hit(await c.from('posts').delete().eq('id',id).select('id'))},
   async profile(){return ok(await c.from('profile').select('data').eq('id',1).maybeSingle())?.data||null},
   async saveProfile(data){hit(await c.from('profile').upsert({id:1,data}).select('id'))},
-  async addPic(b){const t=b.type||'image/jpeg',id=t.startsWith('video/')?'v'+crypto.randomUUID()+({'video/webm':'.webm','video/quicktime':'.mov'}[t]||'.mp4'):'a'+crypto.randomUUID()+'.jpg';ok(await c.storage.from('anh').upload(id,b,{contentType:t,cacheControl:'31536000'}));return id},
+  async addPic(b){const t=b.type||'image/jpeg',id=t.startsWith('audio/')?'s'+crypto.randomUUID()+({'audio/mp4':'.m4a','audio/ogg':'.ogg','audio/wav':'.wav'}[t]||'.mp3'):t.startsWith('video/')?'v'+crypto.randomUUID()+({'video/webm':'.webm','video/quicktime':'.mov'}[t]||'.mp4'):'a'+crypto.randomUUID()+'.jpg';ok(await c.storage.from('anh').upload(id,b,{contentType:t,cacheControl:'31536000'}));return id},
   async picUrl(id){return ok(await c.storage.from('anh').createSignedUrl(id,86400)).signedUrl},
   async delPic(id){ok(await c.storage.from('anh').remove([id]))}}};
 const store=CLOUD?cloudStore():(()=>{
@@ -604,7 +656,7 @@ const store=CLOUD?cloudStore():(()=>{
   posts:async()=>db?rq(db.transaction('posts').objectStore('posts').getAll()):[...mem.posts.values()],
   savePost:async p=>put('posts',p.id,p),delPost:async id=>del('posts',id),
   profile:async()=>(await get('kv','profile'))||null,saveProfile:async p=>put('kv','profile',p),
-  async addPic(b){const id=(b.type.startsWith('video/')?'v':'a')+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await put('pics',id,b);return id},
+  async addPic(b){const id=(b.type.startsWith('audio/')?'s':b.type.startsWith('video/')?'v':'a')+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await put('pics',id,b);return id},
   picUrl:async id=>{const b=await get('pics',id);return b?URL.createObjectURL(b):''},delPic:async id=>del('pics',id)};
 })();
 {
@@ -617,9 +669,36 @@ const FACTS=[['live','Đang sống ở'],['music','Hay nghe'],['love','Đang mê
 const DEF={name:'Gia Cường',tag:document.querySelector('.tag').textContent,bio:document.querySelector('.bio').textContent};
 const SAMPLE=[{id:'m1',mood:'yen',title:'',text:'Có những đêm chẳng cần làm gì cả, chỉ cần ngồi yên và nghe hết một bài hát.',at:1},{id:'m2',mood:'nho',title:'Chuyện kể bên lửa trại',text:'Đây là bài mẫu để bạn xem một bài dài trông thế nào. Bài thật đầu tiên bạn đăng sẽ thay chỗ những bài mẫu này.\n\nBài viết có thể có tiêu đề, xuống dòng thoải mái, kèm nhiều ảnh và chọn ngày xảy ra để kể lại chuyện cũ.',at:0}];
 const PER=6;let page=1,own=!CLOUD,edit=own,state=CLOUD?'load':'ok',prof=null,posts=[],mood='',q='',open=new Set,orig=null,delP=null,upN=0,pPic=null,extra=[],draft=null;
-const blank=()=>({title:'',text:'',mood:'',priv:false,date:'',pics:[]});let cur=blank();
+const blank=()=>({title:'',text:'',mood:'',priv:false,date:'',pics:[],song:null});let cur=blank();
 try{draft=JSON.parse(localStorage.getItem('nhap')||'null')}catch{}
 const isV=i=>String(i)[0]==='v',urls=new Map,fill=async m=>{const i=m.dataset.i;if(!urls.has(i))urls.set(i,store.picUrl(i));try{const u=await urls.get(i);if(u)m.src=isV(i)?u+'#t=0.1':u}catch{urls.delete(i)}},io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:'700px'}),hyd=root=>root.querySelectorAll('[data-i]').forEach(m=>io.observe(m));
+// nhạc của từng bài
+const NOT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.2V5.6L20 3v12.400" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.200" cy="18.300" rx="3.100" ry="2.500" fill="currentColor"/><ellipse cx="17.200" cy="15.600" rx="3.100" ry="2.500" fill="currentColor"/></svg>';
+const PCS=nhac.PC,keyS=s=>s?s.id.replace(/^nhac:/,''):null,nameS=s=>s.id.startsWith('nhac:')?PCS[keyS(s)]?.n||'Bản nhạc':s.name||'Bản nhạc';
+const urlS=id=>{if(!urls.has(id))urls.set(id,store.picUrl(id));return urls.get(id).catch(e=>{urls.delete(id);throw e})};
+let nOn=false,pick=null,pickN=null,nTry=null,offs=new Set,bad=new Set,ups=[],nowP=null;
+const near=()=>{if(window.trang!=='chuyen')return null;let b=null,bd=1e9;const y=innerHeight*.42;for(const a of $('posts').querySelectorAll('article')){const r=a.getBoundingClientRect();if(r.bottom<90||r.top>innerHeight-60)continue;const d=r.top>y?r.top-y:r.bottom<y?y-r.bottom:0;if(d<bd){bd=d;b=a.dataset.id}}return b};
+const seen=id=>[...$('posts').querySelectorAll('article')].some(a=>{if(a.dataset.id!==id)return false;const r=a.getBoundingClientRect();return r.bottom>70&&r.top<innerHeight-40});
+function tune(){
+ const n=near(),S=id=>{const s=posts.find(p=>p.id===id)?.song;return s&&!bad.has(s.id)?s:null};let id=null,s=null,k=null;
+ if(pick&&(window.trang!=='chuyen'||!seen(pick)||nOn&&n!==pickN))pick=null;
+ if($('cd').open){if(nTry){s=nTry;k=keyS(s)}}
+ else if(pick&&S(pick))id=pick;
+ else if(nOn){if(n&&S(n)){if(!offs.has(n))id=n}else k='nen'}
+ if(id){s=S(id);k=keyS(s)}
+ if(k&&k!=='nen'&&s.id.startsWith('nhac:')&&!PCS[k])k=nOn?'nen':null;
+ nowP=id;nhac.go(k,k&&!PCS[k]&&nhac.key!==k?urlS(s.id):0);
+ $('mus').setAttribute('aria-pressed',nOn);$('mus').title=nOn?'Tắt nhạc':'Bật nhạc';
+ document.querySelectorAll('.song').forEach(b=>{const a=b.closest('article').dataset.id===nowP;b.setAttribute('aria-pressed',a);b.title=a?'Tắt nhạc của bài này':'Nghe nhạc của bài này'})}
+const quiet=()=>{nOn=false;pick=nTry=null;tune()};
+nhac.hong=(k,e)=>{urls.delete(k);if(e.name==='NotAllowedError'){pick=null;nOn=false}else bad.add(k);
+ if($('cd').open){nTry=null;bad.delete(k);$('c-msg').textContent='Chưa phát được bản nhạc này. Hãy thử lại hoặc chọn bản khác.';drawC()}
+ else document.querySelectorAll('.song').forEach(b=>{const p=posts.find(v=>v.id===b.closest('article').dataset.id);if(p?.song?.id===k&&bad.has(k))b.querySelector('span').textContent='Chưa mở được nhạc, bấm để thử lại'});
+ tune()};
+$('mus').onclick=()=>{nhac.init();nOn=!nOn;pick=null;if(nOn){offs.clear();bad.clear()}tune()};
+let tT=0;const later=()=>{clearTimeout(tT);tT=setTimeout(tune,280)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
+const usedS=id=>posts.some(p=>p.song?.id===id)||draft?.song?.id===id;
+const sweep=()=>{ups=ups.filter(s=>{if(s.id.startsWith('nhac:'))return false;if(!usedS(s.id)){drop([s.id]);return false}return true})};
 const why=(e,t)=>e?.status===401||e?.status===403||/JWT|row-level|PGRST30|42501/.test((e?.code||'')+(e?.message||''))?'Phiên đăng nhập đã hết hoặc không có quyền. Hãy mở tab mới đăng nhập lại, rồi thử lưu tiếp ở đây.':t;
 const drop=ids=>ids.forEach(i=>{store.delPic(i).catch(()=>{});urls.delete(i)});
 
@@ -641,12 +720,13 @@ function card(p){
  const k=M[p.mood]?p.mood:'',m=M[k]||['','','',0,'#17153f,#5b4391'],raw=p.text||'',yt=[...new Set([...raw.matchAll(YT)].map(v=>v[1]))],t=raw.replace(YT,'').replace(/\n{3,}/g,'\n\n').trim(),pics=p.pics||[],smp=SAMPLE.includes(p);
  const big=!pics.length&&!yt.length&&!/https?:/.test(t)&&!p.title&&t.length<=130&&t.split('\n').length<5,long=!big&&(t.length>260||t.split('\n').length>4),o=open.has(p.id),ph=pics.filter(i=>!isV(i)),shown=o||ph.length<5?ph:ph.slice(0,4),rest=ph.length-shown.length;
  return `<article data-id="${esc(p.id)}"><header>${k||!prof?.pic?orb(k||'nho'):`<img class="ava" data-i="${esc(prof.pic)}" alt="">`}<div><strong>${esc(prof?.name||DEF.name)}</strong>${k?` <span class="who">đang thấy ${m[0].toLowerCase()}</span>`:''}<br><time>${smp?'Bài mẫu':esc(when(p.at))}${p.priv?', chỉ mình tôi':''}</time></div>${edit&&!smp?'<div class="act"><button data-do="edit">Sửa</button><button data-do="del">Xoá</button></div>':''}</header>${
- p.title?`<h3>${esc(p.title)}</h3>`:''}${big?`<p class="big" style="background:linear-gradient(150deg,${m[4]})">${esc(t)}</p>`:t?`<p class="body${long&&!o?' cut':''}">${rich(t)}</p>`:''}${
+ p.title?`<h3>${esc(p.title)}</h3>`:''}${p.song?`<button class="song" data-do="song" aria-pressed="${nowP===p.id}">${NOT}<span>${esc(nameS(p.song))}</span><i></i><i></i><i></i></button>`:''}${big?`<p class="big" style="background:linear-gradient(150deg,${m[4]})">${esc(t)}</p>`:t?`<p class="body${long&&!o?' cut':''}">${rich(t)}</p>`:''}${
  long?`<button class="more" data-do="more">${o?'Thu gọn':'Xem thêm'}</button>`:''}${
  yt.map(i=>`<button class="yt" data-yt="${i}" aria-label="Phát video YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${i}/hqdefault.jpg" alt=""><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#ffb27a"/><path d="M29 22l24 14-24 14z" fill="#1c0b18"/></svg></button>`).join('')}${
  pics.filter(isV).map(i=>`<video class="vid" data-i="${esc(i)}" controls playsinline preload="metadata"></video>`).join('')}${
  pics.some(i=>!isV(i))?`<div class="pics">${shown.map((i,k)=>`<button data-pic="${esc(i)}" aria-label="${rest&&k===3?`Xem thêm ${rest} ảnh`:'Xem ảnh lớn'}"${rest&&k===3?' data-do="more"':''}><img data-i="${esc(i)}" alt="">${rest&&k===3?`<span>+${rest}</span>`:''}</button>`).join('')}</div>`:''}</article>`}
-function draw(){
+function draw(){draw0();tune()}
+function draw0(){
  const mine=posts.filter(p=>edit||!p.priv).sort((a,b)=>b.at-a.at),A=mine.length||CLOUD?mine:SAMPLE,n={};A.forEach(p=>n[p.mood]=(n[p.mood]||0)+1);
  if(mood&&!n[mood])mood='';
  $('moods').innerHTML=Object.keys(M).filter(k=>n[k]).map(k=>`<button data-m="${k}" aria-pressed="${mood===k}">${orb(k)}${M[k][0]} (${n[k]})</button>`).join('');
@@ -660,10 +740,14 @@ function draw(){
 }
 // soạn bài
 const read=()=>Object.assign(cur,{title:$('c-title').value,text:$('c-text').value,date:$('c-date').value});
-const keep=()=>{if(orig)return;read();draft=cur.text||cur.title||cur.pics.length?{...cur}:null;try{draft?localStorage.setItem('nhap',JSON.stringify(draft)):localStorage.removeItem('nhap')}catch{}};
+const keep=()=>{if(orig)return;read();draft=cur.text||cur.title||cur.pics.length||cur.song?{...cur}:null;try{draft?localStorage.setItem('nhap',JSON.stringify(draft)):localStorage.removeItem('nhap')}catch{}};
 function drawC(){
  $('c-ms').textContent=M[cur.mood]?'Cảm xúc: '+M[cur.mood][0]+' (bấm lại để bỏ)':'Thêm cảm xúc';
  $('c-moods').innerHTML=Object.keys(M).map(k=>`<button type="button" data-m="${k}" aria-pressed="${cur.mood===k}">${orb(k)}${M[k][0]}</button>`).join('');
+ $('c-ns').textContent=cur.song?'Nhạc: '+nameS(cur.song):'Thêm nhạc cho bài';
+ const lib=[...Object.keys(PCS).filter(k=>k!=='nen').map(k=>({id:'nhac:'+k})),...posts.map(p=>p.song),...ups,cur.song].filter((s,i,a)=>s&&a.findIndex(v=>v?.id===s.id)===i);
+ $('c-songs').innerHTML=lib.map(s=>`<button type="button" class="t" data-s="${esc(s.id)}" data-n="${esc(s.name||'')}" aria-pressed="${cur.song?.id===s.id}">${NOT}<span>${esc(nameS(s))}</span></button>`).join('');
+ $('c-sadd').textContent=upN?'Đang tải lên, đừng đóng trang':'Tải nhạc của mình lên';$('c-sadd').disabled=upN>0;
  $('c-aud').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.a===!!cur.priv));
  $('c-th').innerHTML=cur.pics.map(i=>`<button type="button" data-rm="${esc(i)}">${isV(i)?`<video data-i="${esc(i)}" muted playsinline preload="metadata"></video><span>Bỏ video</span>`:`<img data-i="${esc(i)}" alt="Ảnh đã chọn"><span>Bỏ ảnh</span>`}</button>`).join('');hyd($('c-th'));
  $('c-add').textContent=upN?'Đang tải lên, đừng đóng trang':'Thêm ảnh hoặc video';$('c-add').disabled=$('c-ok').disabled=$('c-x').disabled=upN>0}
@@ -672,8 +756,8 @@ function compose(p){
  $('ct').textContent=p?'Sửa bài viết':'Viết bài mới';$('c-ok').textContent=p?'Lưu bài':'Đăng bài';
  $('c-title').value=cur.title;$('c-text').value=cur.text;$('c-date').value=cur.date;$('c-msg').textContent='';
  const d=new Date;$('c-date').max=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
- $('c-md').open=!!cur.mood;drawC();$('cd').showModal();$('c-text').focus()}
-function closeC(){if(orig)drop(extra);else keep();$('cd').close();orig=null;draw()}
+ if(cur.song)ups.push(cur.song);nTry=null;$('c-md').open=!!cur.mood;$('c-nd').open=false;drawC();$('cd').showModal();tune();$('c-text').focus()}
+function closeC(){if(orig)drop(extra);else keep();nTry=null;$('cd').close();orig=null;sweep();draw()}
 async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*s);c.height=Math.max(1,b.height*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('ảnh')),'image/jpeg',.86))}
 // video giữ nguyên bản gốc, chỉ nhận khi trình duyệt đọc được hình
 const MAXV=50;
@@ -690,16 +774,29 @@ $('c-file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';$(
  $('c-msg').textContent=errs.join(' ');
  upN--;drawC();keep()};
 $('c-th').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=b.dataset.rm;cur.pics=cur.pics.filter(v=>v!==i);if(!orig)drop([i]);drawC();keep()};
+$('c-songs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;nhac.init();$('c-msg').textContent='';cur.song=cur.song?.id===id?null:{id,name:b.dataset.n};nTry=cur.song;drawC();keep();tune()};
+const MAXS=20;
+const sound=f=>new Promise((a,b)=>{const x={mp3:'mpeg',m4a:'mp4',ogg:'ogg',oga:'ogg',wav:'wav'}[f.name.split('.').pop().toLowerCase()];
+ if(!x)return b(Error(`"${f.name}" chưa đúng loại. Hãy dùng MP3, M4A, OGG hoặc WAV.`));
+ if(f.size>MAXS*1048576)return b(Error(`"${f.name}" nặng ${Math.ceil(f.size/1048576)} MB, tối đa là ${MAXS} MB. Hãy đổi sang MP3 rồi thử lại.`));
+ const v=new Audio(),u=URL.createObjectURL(f),end=(g,r)=>{clearTimeout(t);v.onloadedmetadata=v.onerror=null;v.removeAttribute('src');URL.revokeObjectURL(u);g(r)},no=()=>end(b,Error(`Trình duyệt không phát được "${f.name}". Hãy đổi sang MP3 rồi thử lại.`)),t=setTimeout(()=>no(),15000);
+ v.onloadedmetadata=()=>end(a,new Blob([f],{type:'audio/'+x}));v.onerror=()=>no();v.src=u});
+$('c-sadd').onclick=()=>{nhac.init();$('c-sfile').click()};
+$('c-sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('c-msg').textContent='';read();upN++;drawC();
+ try{const b=await sound(f);try{const id=await store.addPic(b),s={id,name:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim().slice(0,80)};ups.push(s);cur.song=nTry=s}
+  catch(x){throw Error(/mime/i.test((x?.message||'')+(x?.error||''))?'Kho Supabase chưa được mở cho tệp nhạc. Chạy đoạn SQL mở kho nhạc một lần rồi thử lại.':why(x,`Chưa tải lên được "${f.name}". Kiểm tra mạng rồi thử lại.`))}}
+ catch(x){$('c-msg').textContent=x.message}
+ upN--;drawC();keep();tune()};
 $('c-moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){cur.mood=cur.mood===b.dataset.m?'':b.dataset.m;drawC();keep()}};
 $('c-aud').onclick=e=>{const b=e.target.closest('[data-a]');if(b){cur.priv=b.dataset.a==='1';drawC();keep()}};
 $('cf').oninput=keep;$('c-x').onclick=closeC;$('cd').oncancel=e=>{e.preventDefault();if(!upN)closeC()};
 $('cf').onsubmit=async e=>{e.preventDefault();if(upN)return;read();
  if(!cur.text.trim()&&!cur.title.trim()&&!cur.pics.length){$('c-msg').textContent='Viết vài chữ hoặc thêm ảnh, video đã nhé.';return}
  const at=orig&&(orig.date||'')===cur.date?orig.at:cur.date?new Date(cur.date+'T12:00').getTime():Date.now();
- const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,date:cur.date,pics:[...cur.pics],at};
+ const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,date:cur.date,pics:[...cur.pics],song:cur.song,at};
  $('c-ok').disabled=true;$('c-msg').textContent='';
  try{await store.savePost(d);posts=[...posts.filter(p=>p.id!==d.id),d];if(orig)drop([...new Set([...(orig.pics||[]),...extra])].filter(i=>!d.pics.includes(i)));else{draft=null;try{localStorage.removeItem('nhap')}catch{}}
-  if(!orig)page=1;orig=null;cur=blank();$('cd').close();mood='';q=$('q').value='';draw()}
+  if(!orig)page=1;orig=null;cur=blank();nTry=null;sweep();$('cd').close();mood='';q=$('q').value='';draw()}
  catch(e){$('c-msg').textContent=why(e,'Chưa lưu được. Bài vẫn còn ở đây, hãy thử lại.')}
  $('c-ok').disabled=false};
 // giới thiệu
@@ -715,14 +812,15 @@ $('guest').onclick=()=>{edit=!edit;drawP();draw()};
 $('write').onclick=()=>compose();$('pager').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;page=+b.dataset.p;draw();const y=$('posts').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'instant'})};
 $('q').oninput=e=>{page=1;q=e.target.value;draw()};
 $('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){page=1;mood=mood===b.dataset.m?'':b.dataset.m;draw()}};
-$('posts').onclick=e=>{const y=e.target.closest('[data-yt]');if(y){if($('mus').getAttribute('aria-pressed')==='true')$('mus').click();const f=document.createElement('iframe');f.className='yt';f.title='Video YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`;y.replaceWith(f);return}
+$('posts').onclick=e=>{const y=e.target.closest('[data-yt]');if(y){quiet();const f=document.createElement('iframe');f.className='yt';f.title='Video YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`;y.replaceWith(f);return}
  const c=e.target.closest('[data-pic]');if(c&&!c.dataset.do){$('view').querySelector('img').src=c.querySelector('img').src;$('view').showModal();return}
  const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,id=b.closest('article')?.dataset.id,p=posts.find(v=>v.id===id);
+ if(a==='song'){if(!p?.song)return;nhac.init();if(nowP===id){offs.add(id);pick=null}else{if(bad.delete(p.song.id))b.querySelector('span').textContent=nameS(p.song);offs.delete(id);pick=id;pickN=near()}tune();return}
  if(a==='new')compose();if(a==='retry')load();if(a==='clear'){mood='';q=$('q').value='';draw()}if(a==='more'){open.has(id)?open.delete(id):open.add(id);draw()}
  if(a==='edit'&&p)compose(p);if(a==='del'&&p){delP=p;$('d-msg').textContent='';$('dd').showModal()}};
-document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;if($('mus').getAttribute('aria-pressed')==='true')$('mus').click();document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause())},true);
+document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;quiet();document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause())},true);
 $('view').onclick=()=>$('view').close();
-$('d-ok').onclick=async()=>{const p=delP;try{await store.delPost(p.id);drop(p.pics||[]);posts=posts.filter(v=>v.id!==p.id);$('dd').close();draw()}catch(e){$('d-msg').textContent=why(e,'Chưa xoá được, hãy thử lại.')}};
+$('d-ok').onclick=async()=>{const p=delP;try{await store.delPost(p.id);drop(p.pics||[]);posts=posts.filter(v=>v.id!==p.id);if(p.song){ups.push(p.song);sweep()}$('dd').close();draw()}catch(e){$('d-msg').textContent=why(e,'Chưa xoá được, hãy thử lại.')}};
 // vòng sóng nhạc quanh ảnh chân dung
 {const c=$('eq'),g=c.getContext('2d');let on=true;const paint=t=>{const s=c.clientWidth*Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(s))c.width=c.height=Math.round(s);const B=scene.bands,R=s/2;g.clearRect(0,0,s,s);g.lineCap='round';g.lineWidth=s*.008;
  for(let i=0;i<120;i++){const a=i/120*Math.PI*2+t*.00006,b=B[Math.round(Math.abs((i/120*4)%2-1)*15)]||0,l=R*(.025+.30*b*(.55+.45*Math.sin(i*2.3+t*.0012))),r=R*.655;g.strokeStyle=`hsl(${28-(i<60?i:120-i)*1.7} 95% 72% / .9)`;g.beginPath();g.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.lineTo(R+Math.cos(a)*(r+l),R+Math.sin(a)*(r+l));g.stroke()}};
@@ -737,9 +835,9 @@ function route(){
  const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';
  $('trang-chuyen').hidden=!log;$('dau-trang').hidden=$('gioi-thieu').hidden=log;
  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#cau-chuyen'&&log?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':'Đọc câu chuyện');
+ $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':'Zô đọc luôn');
  if(was||h)scrollTo({top:h==='gioi-thieu'?$('gioi-thieu').offsetTop:0,behavior:was===window.trang&&!log?'auto':'instant'});
- drawP();bar();ys=scrollY;$('nav').classList.remove('an')}
+ drawP();bar();tune();ys=scrollY;$('nav').classList.remove('an')}
 history.scrollRestoration='manual';addEventListener('hashchange',route);
 async function load(){
  state='load';draw();
