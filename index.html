@@ -105,7 +105,7 @@ dd.none{font-weight:500;color:var(--dim)}
 .write:hover{background:#231a40}
 .write svg{width:50px;height:50px;flex:none}
 article{background:var(--card);border-radius:26px;margin-bottom:24px;overflow:hidden}
-article,.none1,.write{position:relative}
+article,.none1,.write{position:relative}#posts .cho{opacity:0}
 @media(hover:hover){article::after,.none1::after,.write::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),#ffb27a30,transparent 70%)}article:hover::after,.none1:hover::after,.write:hover::after{opacity:1}}
 article header{display:flex;gap:12px;align-items:center;padding:18px 20px 12px;flex-wrap:wrap}
 article header>svg{width:54px;height:54px;flex:none}
@@ -141,7 +141,7 @@ article h3{padding:0;font-size:clamp(23px,2.4vw,28px)}
 .none1 .btn{margin-top:16px}
 .try{font-size:16px;color:var(--dim);margin-top:22px}
 .try button{color:var(--fire);font-weight:600;min-height:44px}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){article,.port,.txt{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.port,.txt{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
 @keyframes up{from{opacity:.15;transform:translateY(60px) scale(.97)}}
 
 footer .in{padding-top:16vh;text-align:center}
@@ -181,8 +181,10 @@ legend{font-weight:500;font-size:16px;padding:0;margin-bottom:8px}
 .msg{font-size:16px;color:#ffa094;font-weight:500}.msg:empty{display:none}
 html:has(#rd[open]){overflow:hidden;scrollbar-gutter:stable}
 #rd{width:min(720px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 48px);overflow:hidden;background:linear-gradient(180deg,#17164a 0%,#2b1c55 38%,#4a2352 72%,#6e2f4a 100%);box-shadow:0 0 0 1px #dfe4ff2e,0 24px 80px #000c}
-#rd[open]{display:flex;flex-direction:column;animation:noi .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes noi{from{opacity:0;transform:translateY(26px) scale(.98)}}
+#rd{flex-direction:column;opacity:0;transform:translateY(22px) scale(.97);pointer-events:none;transition:opacity .24s ease,transform .24s ease,overlay .24s allow-discrete,display .24s allow-discrete}
+#rd[open]{display:flex;opacity:1;transform:none;pointer-events:auto;transition-duration:.42s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+#rd::backdrop{opacity:0;transition:opacity .24s,overlay .24s allow-discrete,display .24s allow-discrete}#rd[open]::backdrop{opacity:1;transition-duration:.42s}
+@starting-style{#rd[open]{opacity:0;transform:translateY(46px) scale(.95)}#rd[open]::backdrop{opacity:0}}
 .rh{flex:none;display:flex;align-items:center;justify-content:center;min-height:62px;padding:8px 64px;border-bottom:1px solid #ffffff1f;position:relative}
 #rt{font-size:clamp(21px,2.4vw,25px);text-align:center;text-wrap:balance}
 #r-x{position:absolute;right:10px;top:9px;width:44px;height:44px;border-radius:50%;background:var(--field);display:grid;place-items:center}#r-x:hover{background:#35295a}#r-x svg{width:22px}
@@ -744,6 +746,10 @@ function card(p,o){
  yt.map(i=>`<button class="yt" data-yt="${i}" aria-label="Phát video YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${i}/hqdefault.jpg" alt=""><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#ffb27a"/><path d="M29 22l24 14-24 14z" fill="#1c0b18"/></svg></button>`).join('')}${
  pics.filter(isV).map(i=>`<video class="vid" data-i="${esc(i)}" controls playsinline preload="metadata"></video>`).join('')}${
  pics.some(i=>!isV(i))?`<div class="pics">${shown.map((i,k)=>`<button data-pic="${esc(i)}" aria-label="${rest&&k===3?`Xem thêm ${rest} ảnh`:'Xem ảnh lớn'}"${rest&&k===3?' data-do="more"':''}><img data-i="${esc(i)}" alt="">${rest&&k===3?`<span>+${rest}</span>`:''}</button>`).join('')}</div>`:''}</article>`}
+// bài hiện dần khi cuộn tới, mỗi bài một lần; vẽ lại danh sách thì bài đang hiện đứng yên
+const itDong=matchMedia('(prefers-reduced-motion:reduce)').matches,daHien=new Set,hienIO=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const a=e.target;hienIO.unobserve(a);daHien.add(a.dataset.id);a.classList.remove('cho');
+ a.animate([{opacity:0,transform:'translateY(44px) scale(.975)'},{opacity:1,transform:'none'}],{duration:850,delay:i*110,easing:'cubic-bezier(.16,.8,.24,1)',fill:'backwards'})}),{rootMargin:'0px 0px -7% 0px'});
+const hien=lai=>{if(itDong)return;hienIO.disconnect();const L=[...$('posts').querySelectorAll('article')],co=new Set(L.map(a=>a.dataset.id));daHien.forEach(i=>{if(lai||!co.has(i))daHien.delete(i)});L.forEach(a=>{if(!daHien.has(a.dataset.id)){a.classList.add('cho');hienIO.observe(a)}})};
 function draw(){draw0();tune()}
 function draw0(){
  const mine=posts.filter(p=>edit||!p.priv).sort((a,b)=>b.at-a.at),A=mine.length||CLOUD?mine:SAMPLE,n={};A.forEach(p=>n[p.mood]=(n[p.mood]||0)+1);
@@ -755,7 +761,7 @@ function draw0(){
  $('pager').hidden=N<2;$('pager').innerHTML=N<2?'':`<button data-p="${page-1}"${page<2?' disabled':''}>Mới hơn</button>${[...Array(N)].map((_,i)=>i+1).filter(i=>i===1||i===N||Math.abs(i-page)<2).map((i,k,a)=>`${k&&i-a[k-1]>1?'<span>…</span>':''}<button data-p="${i}" aria-label="Trang ${i}"${i===page?' aria-current="page"':''}>${i}</button>`).join('')}<button data-p="${page+1}"${page===N?' disabled':''}>Cũ hơn</button>`;
  const box=(h,p,a,b)=>`<div class="none1"><h3>${h}</h3><p>${p}</p>${a?`<button class="btn" data-do="${a}">${b}</button>`:''}</div>`;
  $('q').hidden=!A.length;
- $('posts').innerHTML=L.length?cut.map(p=>card(p)).join(''):!A.length?(state==='load'?box('Đang mở những câu chuyện','Chờ một chút nhé.'):state==='secret'?box('Sai loại khoá trong config.js','Đây là khoá bí mật, ai mở web cũng đọc được. Hãy đổi khoá đó trong Supabase rồi dùng khoá publishable hoặc anon.'):state==='fail'?box('Chưa mở được câu chuyện','Có thể mạng đang chập chờn. Thử lại sau ít phút nhé.','retry','Thử lại'):edit?box('Chưa có câu chuyện nào','Kể một chuyện bạn nhớ mãi, hay chỉ một câu ngắn thôi.','new','Viết bài đầu tiên'):box('Chưa có câu chuyện nào','Ghé lại sau nhé, sẽ có chuyện để kể.')):'<div class="none1"><h3>Không có bài nào khớp</h3><p>Thử từ khác hoặc bỏ chọn hành tinh.</p><button class="btn" data-do="clear">Xem tất cả bài</button></div>';hyd($('posts'));
+ $('posts').innerHTML=L.length?cut.map(p=>card(p)).join(''):!A.length?(state==='load'?box('Đang mở những câu chuyện','Chờ một chút nhé.'):state==='secret'?box('Sai loại khoá trong config.js','Đây là khoá bí mật, ai mở web cũng đọc được. Hãy đổi khoá đó trong Supabase rồi dùng khoá publishable hoặc anon.'):state==='fail'?box('Chưa mở được câu chuyện','Có thể mạng đang chập chờn. Thử lại sau ít phút nhé.','retry','Thử lại'):edit?box('Chưa có câu chuyện nào','Kể một chuyện bạn nhớ mãi, hay chỉ một câu ngắn thôi.','new','Viết bài đầu tiên'):box('Chưa có câu chuyện nào','Ghé lại sau nhé, sẽ có chuyện để kể.')):'<div class="none1"><h3>Không có bài nào khớp</h3><p>Thử từ khác hoặc bỏ chọn hành tinh.</p><button class="btn" data-do="clear">Xem tất cả bài</button></div>';hyd($('posts'));hien();
 }
 // soạn bài
 const read=()=>Object.assign(cur,{title:$('c-title').value,note:$('c-note').value,text:$('c-text').value,date:$('c-date').value});
@@ -844,7 +850,7 @@ document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;quiet(
 const openR=id=>{const p=[...posts,...SAMPLE].find(v=>v.id===id);if(!p||p.priv&&!edit)return false;
  document.querySelectorAll('#posts video').forEach(v=>v.pause());if($('posts').querySelector('iframe'))draw0();
  $('rd').dataset.id=id;$('rn').textContent=p.note||'';$('rt').textContent=p.title||'Bài viết của '+(prof?.name||DEF.name);$('rb').innerHTML=card(p,true);const at=$('rb').firstElementChild,rs=document.createElement('div');rs.className='rs';rs.tabIndex=-1;rs.append(...[...at.childNodes].filter(n=>n.nodeName!=='HEADER'));at.append(rs);$('rb').querySelectorAll('[data-i]').forEach(fill);if(!$('rd').open)$('rd').showModal();rs.scrollTop=0;rs.focus({preventScroll:true});tune();return true};
-const hideR=()=>{if(!$('rd').open)return;$('rd').close();$('rb').innerHTML='';tune()};
+const hideR=()=>{if(!$('rd').open)return;$('rd').close();$('rb').querySelectorAll('video').forEach(v=>v.pause());$('rb').querySelectorAll('iframe').forEach(f=>f.remove());setTimeout(()=>{if(!$('rd').open)$('rb').innerHTML=''},300);tune()};
 const readP=id=>{offs.delete(id);if(openR(id))history.pushState({bai:id},'')};
 const shutR=()=>{if(!$('rd').open)return;hideR();if(history.state?.bai)history.back()};
 addEventListener('popstate',()=>{const id=history.state?.bai;if(!id||$('cd').open||!openR(id))hideR()});
@@ -864,7 +870,7 @@ addEventListener('scroll',bar,{passive:true});addEventListener('scroll',hideNav,
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const h=document.querySelector('.hero .in'),k=Math.min(1,scrollY/innerHeight);if(window.trang==='chu'&&scrollY<innerHeight*1.2){h.style.transform=`translateY(${scrollY*.32}px)`;h.style.opacity=1-k*1.35}},{passive:true});
 function route(){
  hideR();
- const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';
+ const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';if(log&&was&&was!=='chuyen')hien(true);
  $('trang-chuyen').hidden=!log;$('dau-trang').hidden=$('gioi-thieu').hidden=log;
  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#cau-chuyen'&&log?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':'Zô đọc luôn');
