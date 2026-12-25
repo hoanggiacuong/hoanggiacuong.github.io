@@ -573,7 +573,7 @@ function go(key,url){
  play=!!key;if(!key)return;
  if(PC[key]){now={key,p:PC[key],bus:ac.createGain(),dry:ac.createGain(),src:[]};now.bus.gain.value=now.dry.gain.value=0;now.bus.connect(initN.in);now.dry.connect(mg);fade(now.bus,PC[key].v||1.2,.5);fade(now.dry,1,.9);now.p.s?.();stp=0;nx=t+.1;timer=setInterval(sched,60);return}
  const me=now={key,file:true};el.volume=1;
- Promise.all([url,old?.file?new Promise(a=>setTimeout(a,600)):0]).then(([u])=>{if(now!==me)return;if(!u)throw Error('không có tệp');el.src=u;el.loop=true;if(key==='nen')el.currentTime=nenT;return el.play()}).then(()=>{if(now===me){me.ok=true;fg2.gain.cancelScheduledValues(ac.currentTime);fg2.gain.setTargetAtTime(key==='nen'?.38:.5,ac.currentTime,.5)}})
+ Promise.all([url,old?.file?new Promise(a=>setTimeout(a,600)):0]).then(([u])=>{if(now!==me)return;if(!u)throw Error('không có tệp');el.src=u;el.loop=true;if(key==='nen')el.currentTime=nenT;return el.play()}).then(()=>{if(now===me){me.ok=true;fg2.gain.cancelScheduledValues(ac.currentTime);fg2.gain.setTargetAtTime(key==='nen'?.75:.5,ac.currentTime,.5)}})
  .catch(e=>{if(now===me&&e.name!=='AbortError'){now=null;play=false;window.nhac.hong?.(key,e)}})}
 window.nhac={go,PC,init:initN,get key(){return now?.key||null}};
 // rời tab thì nhạc tạm ngừng, quay lại thì phát tiếp
@@ -693,7 +693,7 @@ const urlS=id=>{if(!urls.has(id))urls.set(id,store.picUrl(id));return urls.get(i
 let nOn=false,pick=null,nTry=null,offs=new Set,bad=new Set,ups=[],nowP=null;
 const seen=id=>$('rd').open?$('rd').dataset.id===id:[...$('posts').querySelectorAll('article')].some(a=>{if(a.dataset.id!==id)return false;const r=a.getBoundingClientRect();return r.bottom>70&&r.top<innerHeight-40});
 // nhạc nền mặc định là tệp nhac-nen.mp3, không mở được thì dùng bản trình duyệt tự chơi
-const NEN='nhac-nen.mp3',nen=()=>bad.has('nen')?'nen0':'nen';
+const NEN='nhac-nen.mp3?v=2',nen=()=>bad.has('nen')?'nen0':'nen';
 function tune(){
  const S=id=>{const s=posts.find(p=>p.id===id)?.song;return s&&!bad.has(s.id)?s:null};let id=null,s=null,k=null;
  if(pick&&(window.trang!=='chuyen'||!seen(pick)))pick=null;const rd=$('rd').open?$('rd').dataset.id:null;
