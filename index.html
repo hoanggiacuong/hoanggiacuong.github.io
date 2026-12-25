@@ -41,6 +41,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 #nav a:hover,#nav a[aria-current]{color:var(--fire)}
 #nav .logo{margin-right:auto;gap:11px;font:600 25px/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
 .logo span{overflow:hidden;text-overflow:ellipsis;padding-block:3px}
+#nav .logo .an2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#nav .logo .tsao{height:42px;width:calc(42px*var(--w));flex:0 1 auto;max-width:46vw;display:block;transform:none;filter:drop-shadow(0 0 2.5px #a9bcff80)}
+.tsao path{fill:none;stroke:#e9edff;stroke-width:.4;stroke-linecap:round;stroke-linejoin:round}.tsao circle{fill:#fffaf0}
+.tsao .nh{animation:nh 3.2s ease-in-out infinite}@keyframes nh{50%{r:.95px}}
 .logo svg{width:38px;height:38px;flex:none;overflow:visible;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}.logo:hover svg{transform:rotate(-160deg)}
 #mus{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,box-shadow .3s}
 #mus:hover{background:#35295a}
@@ -51,7 +55,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 #mus[aria-pressed=true] i:nth-child(2){animation-duration:.6s}#mus[aria-pressed=true] i:nth-child(3){animation-duration:.75s}#mus[aria-pressed=true] i:nth-child(4){animation-duration:.5s}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){#mus i{animation:none!important}}
-@media(max-width:560px){#nav .in{min-height:70px;gap:15px}#nav a{font-size:16px}#nav .logo{font-size:20px}.logo svg{display:none}#mus{width:44px;height:44px}}
+@media(max-width:560px){#nav .in{min-height:70px;gap:15px}#nav a{font-size:16px}#nav .logo{font-size:20px}.logo svg:not(.tsao){display:none}#nav .logo .tsao{height:32px;width:calc(32px*var(--w));max-width:29vw}#mus{width:44px;height:44px}}
 @media(max-width:374px){#nav .in{gap:10px;padding-inline:14px}#nav a{font-size:15px}#nav .logo{font-size:18px}}
 
 main{position:relative;z-index:1}
@@ -377,6 +381,11 @@ function letters(word){const L=[];let X=0;for(const ch of word.normalize('NFD').
   if(m.includes('\u0300'))S.push(up?[[c+.1,t+2],[c+1.500,t+.8]]:[[c-1.200,t+2.700],[c+.4,t+1.200]]);if(m.includes('\u0301'))S.push(up?[[c+1.500,t+2],[c+.1,t+.8]]:[[c+1.200,t+2.700],[c-.4,t+1.200]]);
   if(m.includes('\u0309'))S.push([[c-.6,t+2.500],[c+.3,t+2.900],[c+.7,t+2.100],[c,t+1.500],[c,t+1]]);if(m.includes('\u0303'))S.push([[c-1.500,t+1.300],[c-.6,t+2.100],[c+.5,t+1.400],[c+1.500,t+2.200]]);if(m.includes('\u0323'))S.push([[cx,-1.400]]);
   S.forEach(k=>L.push(k.map(p=>[p[0]+X,p[1]])));X+=w+1.900}return{L,w:X-1.900}}
+// bản nhỏ cạnh logo
+const lgt=document.querySelector('.logo span');function logoName(){const L=lgt.textContent.trim().split(/\s+/).filter(Boolean).map(letters),ok=L.length>0&&L.every(Boolean);document.querySelector('.logo .tsao')?.remove();lgt.classList.toggle('an2',ok);if(!ok)return;
+ let X=0,d='',c='',n=0;L.forEach(w=>{w.L.forEach(st=>{d+=st.map((p,i)=>(i?'L':'M')+(p[0]+X).toFixed(1)+' '+(-p[1]).toFixed(1)).join('');st.forEach((p,i)=>{const end=!i||i===st.length-1;if(end||(i%3===0&&i<st.length-2))c+=`<circle cx="${(p[0]+X).toFixed(1)}" cy="${(-p[1]).toFixed(1)}" r="${end?.62:.5}"${n++%4?'':` class="nh" style="animation-delay:-${n%7*.5}s"`}/>`})});X+=w.w+3.6});
+ X-=3.6;lgt.insertAdjacentHTML('afterend',`<svg class="tsao" aria-hidden="true" viewBox="-1.5 -11.6 ${(X+3).toFixed(1)} 15.6" style="--w:${((X+3)/15.6).toFixed(3)}"><path d="${d}"/>${c}</svg>`)}
+new MutationObserver(logoName).observe(lgt,{childList:true,characterData:true,subtree:true});logoName();
 let nm={s:null},n0=0;const h1e=document.querySelector('.hero h1'),tge=document.querySelector('.hero .tag');
 const star=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,252,240,1)');q.addColorStop(.12,'rgba(255,246,226,.95)');q.addColorStop(.3,'rgba(214,222,255,.34)');q.addColorStop(1,'rgba(180,200,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c})();
 function layName(s,bw,fs){const W1=s.split(/\s+/).filter(Boolean).map(letters);nm={s,bw,fs,ok:W1.length>0&&W1.every(Boolean)};h1e.classList.toggle('sao',nm.ok);if(!nm.ok)return;
