@@ -241,7 +241,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <details id="c-md"><summary id="c-ms">Chọn cảm xúc có sẵn</summary><div class="chips" id="c-moods"></div></details>
 <div class="two"><fieldset><legend>Ai xem được</legend><div class="chips" id="c-aud"><button type="button" class="t" data-a="0">Mọi người</button><button type="button" class="t" data-a="1">Chỉ mình tôi</button></div></fieldset>
 <label>Ngày xảy ra (để trống là hôm nay)<input class="f" type="date" id="c-date"></label></div>
-<div><div class="th" id="c-th"></div><p style="margin-top:8px"><button type="button" class="btn line" id="c-add">Thêm ảnh hoặc video</button><input type="file" id="c-file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></p><p class="who" style="font-size:14px;color:var(--dim);margin-top:8px">Mỗi video tối đa 50 MB. Video dài hơn thì dán link YouTube vào câu chuyện, video sẽ phát ngay trong bài.</p></div>
+<div><div class="th" id="c-th"></div><p style="margin-top:8px"><button type="button" class="btn line" id="c-add">Thêm ảnh hoặc video</button><input type="file" id="c-file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></p><p class="who" style="font-size:14px;color:var(--dim);margin-top:8px">Mỗi video tối đa 25 MB. Video dài hơn thì dán link YouTube vào câu chuyện, video sẽ phát ngay trong bài.</p></div>
 <details id="c-nd"><summary id="c-ns">Thêm nhạc cho bài</summary><div class="chips" id="c-songs"></div><p style="margin-top:12px"><button type="button" class="btn line" id="c-sadd">Tải nhạc của mình lên</button><input type="file" id="c-sfile" accept="audio/*,.mp3,.m4a,.ogg,.wav" hidden></p><p class="who" style="font-size:15px;margin-top:8px">Bấm vào tên để chọn và nghe thử, bấm lại để bỏ. Nhận MP3, M4A, OGG, WAV, tối đa 20 MB.</p></details>
 <div class="end"><p class="msg" id="c-msg" role="alert"></p><button type="button" class="btn line" id="c-x">Đóng</button><button class="btn" id="c-ok">Đăng bài</button></div>
 </form></dialog>
@@ -257,7 +257,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 </form></dialog>
 <dialog id="ld" aria-labelledby="lt"><form id="lf">
 <h2 id="lt">Đăng nhập chủ trang</h2>
-<label>Email<input class="f" id="l-mail" type="email" autocomplete="username" required></label>
+<input type="text" name="username" value="chu-trang" autocomplete="username" hidden>
 <label>Mật khẩu<input class="f" id="l-pass" type="password" autocomplete="current-password" required></label>
 <p class="msg" id="l-msg" role="alert"></p>
 <div class="end"><button type="button" class="btn line" id="l-x">Đóng</button><button class="btn" id="l-ok">Đăng nhập</button></div>
@@ -644,26 +644,27 @@ size();requestAnimationFrame(frame);
 </script>
 <script src="config.js"></script>
 <script>
-// KHO DỮ LIỆU. Có địa chỉ trong config.js thì dùng Supabase, chưa có thì lưu tạm trong trình duyệt (IndexedDB).
-const CFG={url:String(window.SUPABASE?.url||'').trim().replace(/\/+$/,''),key:String(window.SUPABASE?.key||'').trim()},CLOUD=!!(CFG.url&&CFG.key);
+// KHO DỮ LIỆU. Có địa chỉ máy chủ trong config.js thì lưu trên Cloudflare, chưa có thì lưu tạm trong trình duyệt (IndexedDB).
+const KHO=String(window.KHO||'').trim().replace(/\/+$/,''),CLOUD=!!KHO;
 const cloudStore=()=>{
- let c;const ok=r=>{if(r.error)throw r.error;return r.data},hit=r=>{if(!ok(r)?.length)throw Object.assign(Error('không có quyền'),{status:403});return r.data};
- const secret=()=>{if(CFG.key.startsWith('sb_secret_'))return true;try{return JSON.parse(atob(CFG.key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{return false}};
+ let xem='',tai=null,phien='';try{phien=localStorage.getItem('phien')||''}catch{}
+ const goi=async(p,method='GET',body,type)=>{const r=await fetch(KHO+p,{method,body,headers:{...(phien?{authorization:'Bearer '+phien}:{}),...(type?{'content-type':type}:{})}}),d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(d.code||'loi'),{status:r.status,code:d.code||''});return d};
+ const gui=(p,m,d)=>goi(p,m,JSON.stringify(d),'application/json'),quen=()=>{phien=xem='';try{localStorage.removeItem('phien')}catch{}};
+ // một lần gọi lấy cả bài, phần giới thiệu và cho biết có phải chủ trang không
+ const lay=()=>tai||(tai=goi('/bai').then(d=>{xem=d.xem;if(phien&&!d.chu)quen();return d}).catch(e=>{tai=null;throw e}));
  return{
-  async open(){if(c)return true;if(secret())throw Object.assign(Error('khoá bí mật'),{secret:true});
-   if(!window.supabase)await new Promise((a,b)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';e.integrity='sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';e.crossOrigin='anonymous';e.onload=a;e.onerror=()=>{e.remove();b(Error('mạng'))};document.head.append(e)});
-   c=supabase.createClient(CFG.url,CFG.key,{auth:{detectSessionInUrl:false}});return true},
-  async owner(){const s=ok(await c.auth.getSession()).session;return s?ok(await c.rpc('is_owner'))===true:false},
-  async login(email,password){ok(await c.auth.signInWithPassword({email,password}));if(await this.owner())return true;await this.logout();return false},
-  async logout(){await c.auth.signOut({scope:'local'})},
-  async posts(){const all=[];for(let i=0;;i+=1000){const d=ok(await c.from('posts').select('*').order('at',{ascending:false}).order('id').range(i,i+999));all.push(...d);if(d.length<1000)break}return all.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:'));return{...p,text:body,note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
-  async savePost({text,song,note,...p}){hit(await c.from('posts').upsert({...p,body:text,pics:[...p.pics,...(note?['ta:'+note]:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]}).select('id'))},
-  async delPost(id){hit(await c.from('posts').delete().eq('id',id).select('id'))},
-  async profile(){return ok(await c.from('profile').select('data').eq('id',1).maybeSingle())?.data||null},
-  async saveProfile(data){hit(await c.from('profile').upsert({id:1,data}).select('id'))},
-  async addPic(b){const t=b.type||'image/jpeg',id=t.startsWith('audio/')?'s'+crypto.randomUUID()+({'audio/mp4':'.m4a','audio/ogg':'.ogg','audio/wav':'.wav'}[t]||'.mp3'):t.startsWith('video/')?'v'+crypto.randomUUID()+({'video/webm':'.webm','video/quicktime':'.mov'}[t]||'.mp4'):'a'+crypto.randomUUID()+'.jpg';ok(await c.storage.from('anh').upload(id,b,{contentType:t,cacheControl:'31536000'}));return id},
-  async picUrl(id){return ok(await c.storage.from('anh').createSignedUrl(id,86400)).signedUrl},
-  async delPic(id){ok(await c.storage.from('anh').remove([id]))}}};
+  async open(){tai=null;return true},
+  async owner(){return(await lay()).chu},
+  async login(matkhau){const d=await gui('/dang-nhap','POST',{matkhau});phien=d.phien;try{localStorage.setItem('phien',phien)}catch{}return true},
+  async logout(){quen()},
+  async posts(){return(await lay()).bai.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:'));return{...p,text:body,note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
+  async savePost({text,song,note,...p}){await gui('/bai','PUT',{...p,body:text,pics:[...p.pics,...(note?['ta:'+note]:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]})},
+  async delPost(id){await goi('/bai/'+encodeURIComponent(id),'DELETE')},
+  async profile(){return(await lay()).gioithieu},
+  async saveProfile(d){await gui('/gioi-thieu','PUT',d)},
+  async addPic(b){const t=b.type||'image/jpeg',id=t.startsWith('audio/')?'s'+crypto.randomUUID()+({'audio/mp4':'.m4a','audio/ogg':'.ogg','audio/wav':'.wav'}[t]||'.mp3'):t.startsWith('video/')?'v'+crypto.randomUUID()+({'video/webm':'.webm','video/quicktime':'.mov'}[t]||'.mp4'):'a'+crypto.randomUUID()+'.jpg';await goi('/f/'+id,'PUT',b,t);return id},
+  async picUrl(id){return KHO+'/f/'+id+(xem?'?k='+xem:'')},
+  async delPic(id){await goi('/f/'+id,'DELETE')}}};
 const store=CLOUD?cloudStore():(()=>{
  let db;const mem={posts:new Map,pics:new Map,kv:new Map};
  const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
@@ -698,7 +699,7 @@ const urlS=id=>{if(!urls.has(id))urls.set(id,store.picUrl(id));return urls.get(i
 let nOn=false,pick=null,nTry=null,offs=new Set,bad=new Set,ups=[],nowP=null;
 const seen=id=>$('rd').open?$('rd').dataset.id===id:[...$('posts').querySelectorAll('article')].some(a=>{if(a.dataset.id!==id)return false;const r=a.getBoundingClientRect();return r.bottom>70&&r.top<innerHeight-40});
 // nhạc nền mặc định là tệp nhac-nen.mp3, không mở được thì dùng bản trình duyệt tự chơi
-const NEN='nhac-nen.mp3?v=2',nen=()=>bad.has('nen')?'nen0':'nen';
+const NEN='https://hoanggiacuong.github.io/nhac-nen.mp3?v=2',nen=()=>bad.has('nen')?'nen0':'nen';
 function tune(){
  const S=id=>{const s=posts.find(p=>p.id===id)?.song;return s&&!bad.has(s.id)?s:null};let id=null,s=null,k=null;
  if(pick&&(window.trang!=='chuyen'||!seen(pick)))pick=null;const rd=$('rd').open?$('rd').dataset.id:null;
@@ -720,7 +721,7 @@ $('mus').onclick=()=>{nhac.init();nOn=!nOn;pick=null;if(nOn){offs.clear();bad.cl
 let tT=0;const later=()=>{clearTimeout(tT);tT=setTimeout(tune,280)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
 const usedS=id=>posts.some(p=>p.song?.id===id)||draft?.song?.id===id;
 const sweep=()=>{ups=ups.filter(s=>{if(s.id.startsWith('nhac:'))return false;if(!usedS(s.id)){drop([s.id]);return false}return true})};
-const why=(e,t)=>e?.status===401||e?.status===403||/JWT|row-level|PGRST30|42501/.test((e?.code||'')+(e?.message||''))?'Phiên đăng nhập đã hết hoặc không có quyền. Hãy mở tab mới đăng nhập lại, rồi thử lưu tiếp ở đây.':t;
+const why=(e,t)=>e?.status===401||e?.status===403?'Phiên đăng nhập đã hết hoặc không có quyền. Hãy mở tab mới đăng nhập lại, rồi thử lưu tiếp ở đây.':t;
 const drop=ids=>ids.forEach(i=>{store.delPic(i).catch(()=>{});urls.delete(i)});
 
 function drawP(){
@@ -761,7 +762,7 @@ function draw0(){
  $('pager').hidden=N<2;$('pager').innerHTML=N<2?'':`<button data-p="${page-1}"${page<2?' disabled':''}>Mới hơn</button>${[...Array(N)].map((_,i)=>i+1).filter(i=>i===1||i===N||Math.abs(i-page)<2).map((i,k,a)=>`${k&&i-a[k-1]>1?'<span>…</span>':''}<button data-p="${i}" aria-label="Trang ${i}"${i===page?' aria-current="page"':''}>${i}</button>`).join('')}<button data-p="${page+1}"${page===N?' disabled':''}>Cũ hơn</button>`;
  const box=(h,p,a,b)=>`<div class="none1"><h3>${h}</h3><p>${p}</p>${a?`<button class="btn" data-do="${a}">${b}</button>`:''}</div>`;
  $('q').hidden=!A.length;
- $('posts').innerHTML=L.length?cut.map(p=>card(p)).join(''):!A.length?(state==='load'?box('Đang mở những câu chuyện','Chờ một chút nhé.'):state==='secret'?box('Sai loại khoá trong config.js','Đây là khoá bí mật, ai mở web cũng đọc được. Hãy đổi khoá đó trong Supabase rồi dùng khoá publishable hoặc anon.'):state==='fail'?box('Chưa mở được câu chuyện','Có thể mạng đang chập chờn. Thử lại sau ít phút nhé.','retry','Thử lại'):edit?box('Chưa có câu chuyện nào','Kể một chuyện bạn nhớ mãi, hay chỉ một câu ngắn thôi.','new','Viết bài đầu tiên'):box('Chưa có câu chuyện nào','Ghé lại sau nhé, sẽ có chuyện để kể.')):'<div class="none1"><h3>Không có bài nào khớp</h3><p>Thử từ khác hoặc bỏ chọn hành tinh.</p><button class="btn" data-do="clear">Xem tất cả bài</button></div>';hyd($('posts'));hien();
+ $('posts').innerHTML=L.length?cut.map(p=>card(p)).join(''):!A.length?(state==='load'?box('Đang mở những câu chuyện','Chờ một chút nhé.'):state==='fail'?box('Chưa mở được câu chuyện','Có thể mạng đang chập chờn. Thử lại sau ít phút nhé.','retry','Thử lại'):edit?box('Chưa có câu chuyện nào','Kể một chuyện bạn nhớ mãi, hay chỉ một câu ngắn thôi.','new','Viết bài đầu tiên'):box('Chưa có câu chuyện nào','Ghé lại sau nhé, sẽ có chuyện để kể.')):'<div class="none1"><h3>Không có bài nào khớp</h3><p>Thử từ khác hoặc bỏ chọn hành tinh.</p><button class="btn" data-do="clear">Xem tất cả bài</button></div>';hyd($('posts'));hien();
 }
 // soạn bài
 const read=()=>Object.assign(cur,{title:$('c-title').value,note:$('c-note').value,text:$('c-text').value,date:$('c-date').value});
@@ -785,7 +786,7 @@ function compose(p){
 function closeC(){if(orig)drop(extra);else keep();nTry=null;$('cd').close();orig=null;sweep();draw()}
 async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*s);c.height=Math.max(1,b.height*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(Error('ảnh')),'image/jpeg',.86))}
 // video giữ nguyên bản gốc, chỉ nhận khi trình duyệt đọc được hình
-const MAXV=50;
+const MAXV=25;
 const film=f=>new Promise((a,b)=>{
  if(f.size>MAXV*1048576)return b(Error(`Video "${f.name}" nặng ${Math.ceil(f.size/1048576)} MB, tối đa là ${MAXV} MB. Hãy cắt ngắn hoặc giảm độ phân giải rồi thử lại.`));
  const bad=()=>end(b,Error(`Trình duyệt không phát được video "${f.name}". Hãy đổi sang MP4 (H.264) rồi thử lại.`)),v=document.createElement('video'),u=URL.createObjectURL(f),t=setTimeout(()=>bad(),15000);
@@ -809,7 +810,7 @@ const sound=f=>new Promise((a,b)=>{const x={mp3:'mpeg',m4a:'mp4',ogg:'ogg',oga:'
 $('c-sadd').onclick=()=>{nhac.init();$('c-sfile').click()};
 $('c-sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('c-msg').textContent='';read();upN++;drawC();
  try{const b=await sound(f);try{const id=await store.addPic(b),s={id,name:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim().slice(0,80)};ups.push(s);cur.song=nTry=s}
-  catch(x){throw Error(/mime/i.test((x?.message||'')+(x?.error||''))?'Kho Supabase chưa được mở cho tệp nhạc. Chạy đoạn SQL mở kho nhạc một lần rồi thử lại.':why(x,`Chưa tải lên được "${f.name}". Kiểm tra mạng rồi thử lại.`))}}
+  catch(x){throw Error(why(x,`Chưa tải lên được "${f.name}". Kiểm tra mạng rồi thử lại.`))}}
  catch(x){$('c-msg').textContent=x.message}
  upN--;drawC();keep();tune()};
 $('c-moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){cur.mood=cur.mood===b.dataset.m?'':b.dataset.m;drawC();keep()}};
@@ -882,13 +883,13 @@ async function load(){
  try{const ok=await store.open();if(!CLOUD&&!ok)$('try').firstChild.textContent='Trình duyệt này chặn lưu dữ liệu, bài viết sẽ mất khi đóng trang.';
   if(CLOUD){own=edit=await store.owner().catch(()=>false)}
   [posts,prof]=await Promise.all([store.posts(),store.profile()]);state='ok'}
- catch(e){console.error(e);state=CLOUD?(e.secret?'secret':'fail'):'ok'}
+ catch(e){console.error(e);state=CLOUD?'fail':'ok'}
  drawP();draw()}
 $('login').onclick=async()=>{if(own){await store.logout();own=edit=false;posts=[];urls.clear();load()}else{$('l-msg').textContent='';$('ld').showModal()}};
 $('l-x').onclick=()=>$('ld').close();$('ld').onclose=()=>{$('l-pass').value=''};
 $('lf').onsubmit=async e=>{e.preventDefault();$('l-ok').disabled=true;$('l-msg').textContent='';
- try{await store.open();if(await store.login($('l-mail').value.trim(),$('l-pass').value)){$('ld').close();await load();location.hash='#cau-chuyen'}else $('l-msg').textContent='Tài khoản này không phải chủ trang.'}
- catch(x){$('l-msg').textContent=x?.code==='invalid_credentials'||x?.status===400?'Email hoặc mật khẩu chưa đúng.':'Chưa đăng nhập được, hãy thử lại sau ít phút.'}
+ try{await store.open();if(await store.login($('l-pass').value)){$('ld').close();await load();location.hash='#cau-chuyen'}else $('l-msg').textContent='Tài khoản này không phải chủ trang.'}
+ catch(x){$('l-msg').textContent=x?.code==='sai_mat_khau'?'Mật khẩu chưa đúng.':x?.code==='thu_qua_nhieu'?'Gõ sai nhiều lần quá. Đợi 15 phút rồi thử lại nhé.':x?.code==='chua_dat_mat_khau'?'Máy chủ chưa đặt mật khẩu, hoặc mật khẩu ngắn hơn 10 ký tự.':'Chưa đăng nhập được, hãy thử lại sau ít phút.'}
  $('l-ok').disabled=false};
 route();load();
 }
