@@ -251,7 +251,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div><button class="write" id="write"></button><div id="posts"></div><nav id="pager" aria-label="Chuyển trang" hidden></nav></div>
 </div></section>
 </main>
-<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Zô đọc luôn</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
+<footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Zô đọc luôn</a><br><button id="login" hidden>Admin</button></div></footer>
 
 <div id="adm" role="toolbar" aria-label="Công cụ chủ trang" hidden><button id="a-post">Viết bài</button><button id="a-prof">Sửa giới thiệu</button><button id="guest"></button><button id="a-nhan" hidden></button></div>
 
@@ -280,7 +280,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div class="end"><button type="button" class="btn line" id="p-x">Đóng</button><button class="btn" id="p-ok">Lưu</button></div>
 </form></dialog>
 <dialog id="ld" aria-labelledby="lt"><form id="lf">
-<h2 id="lt">Đăng nhập chủ trang</h2>
+<h2 id="lt">Admin</h2>
 <input type="text" name="username" value="chu-trang" autocomplete="username" hidden>
 <label>Mật khẩu<input class="f" id="l-pass" type="password" autocomplete="current-password" required></label>
 <button type="button" id="l-xem" aria-pressed="false">Hiện mật khẩu</button>
@@ -774,7 +774,7 @@ function drawP(){
  hyd($('face'));
  $('facts').innerHTML=FACTS.filter(f=>p[f[0]]||edit).map(f=>`<div><dt>${f[1]}</dt><dd class="${p[f[0]]?'':'none'}">${esc(p[f[0]]||'Chưa điền')}</dd></div>`).join('');
  $('links').innerHTML=[['fb','Facebook'],['web','Trang khác']].filter(l=>/^https?:\/\//.test(p[l[0]]||'')).map(l=>`<a class="btn" href="${esc(p[l[0]])}" target="_blank" rel="noopener">${l[1]}</a>`).join('');
- $('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);chuong();$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Đăng nhập';
+ $('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);chuong();$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Admin';
 }
 const when=t=>{const d=new Date(+t),s=(Date.now()-d)/6e4;return s>=0&&s<1?'Vừa xong':s>0&&s<60?Math.floor(s)+' phút trước':s>0&&s<1440&&d.getDate()===new Date().getDate()?Math.floor(s/60)+' giờ trước':d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const YT=/https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})\S*/g;
