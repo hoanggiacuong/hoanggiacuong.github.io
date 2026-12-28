@@ -154,6 +154,7 @@ footer p{margin:12px auto 24px;max-width:28em;text-shadow:0 0 18px #05060f}
 #adm button:hover{background:#35295a}
 #adm #a-post{background:var(--fire);color:#1c0b18}
 @media(max-width:480px){#adm button{padding:0 13px;font-size:15px}}
+#l-xem{justify-self:start;min-height:44px;color:var(--fire);font-weight:600;font-size:16px;margin-top:-8px}
 #adm #a-nhan{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#efe6ff;color:#1a1030;box-shadow:0 8px 28px #0009}
 .nn{display:block}.nhan{margin-top:10px;padding:20px 22px 26px;border-top:1px solid #ffffff1f}.nhan h3{font-size:21px;margin-bottom:10px}.nhan form{padding:0;margin-top:18px;display:grid;gap:10px}.nhan textarea.f{min-height:96px;font-size:17px}
 .nhan .f{background:#0d0a2466}.nhan .f::placeholder{color:#cfc3e6}.nhan .who,.ln span{color:#cfc3e6}.nhan .who button,.tt button{color:var(--fire);font-weight:600;min-height:44px;padding:0 8px}
@@ -268,6 +269,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <h2 id="lt">Đăng nhập chủ trang</h2>
 <input type="text" name="username" value="chu-trang" autocomplete="username" hidden>
 <label>Mật khẩu<input class="f" id="l-pass" type="password" autocomplete="current-password" required></label>
+<button type="button" id="l-xem" aria-pressed="false">Hiện mật khẩu</button>
 <p class="msg" id="l-msg" role="alert"></p>
 <div class="end"><button type="button" class="btn line" id="l-x">Đóng</button><button class="btn" id="l-ok">Đăng nhập</button></div>
 </form></dialog>
@@ -658,7 +660,7 @@ size();requestAnimationFrame(frame);
 const KHO=String(window.KHO||'').trim().replace(/\/+$/,''),CLOUD=!!KHO;
 const cloudStore=()=>{
  let xem='',tai=null,phien='';try{phien=localStorage.getItem('phien')||''}catch{}
- const goi=async(p,method='GET',body,type)=>{const r=await fetch(KHO+p,{method,body,headers:{...(phien?{authorization:'Bearer '+phien}:{}),...(type?{'content-type':type}:{})}}),d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(d.code||'loi'),{status:r.status,code:d.code||''});return d};
+ const goi=async(p,method='GET',body,type)=>{const r=await fetch(KHO+p,{method,body,headers:{...(phien?{authorization:'Bearer '+phien}:{}),...(type?{'content-type':type}:{})}}),d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(d.code||'loi'),{status:r.status,code:d.code||'',con:d.con});return d};
  const gui=(p,m,d)=>goi(p,m,JSON.stringify(d),'application/json'),quen=()=>{phien=xem='';try{localStorage.removeItem('phien')}catch{}};
  // một lần gọi lấy cả bài, phần giới thiệu và cho biết có phải chủ trang không
  const lay=()=>tai||(tai=goi('/bai').then(d=>{xem=d.xem;if(phien&&!d.chu)quen();return d}).catch(e=>{tai=null;throw e}));
@@ -943,10 +945,13 @@ async function load(){
  catch(e){console.error(e);state=CLOUD?'fail':'ok'}
  drawP();draw()}
 $('login').onclick=async()=>{if(own){await store.logout();own=edit=false;posts=[];urls.clear();load()}else{$('l-msg').textContent='';$('ld').showModal()}};
-$('l-x').onclick=()=>$('ld').close();$('ld').onclose=()=>{$('l-pass').value=''};
+$('l-x').onclick=()=>$('ld').close();$('ld').onclose=()=>{$('l-pass').value='';xemMk(false)};
+const xemMk=v=>{$('l-pass').type=v?'text':'password';$('l-xem').textContent=v?'Ẩn mật khẩu':'Hiện mật khẩu';$('l-xem').setAttribute('aria-pressed',v)};$('l-xem').onclick=()=>{xemMk($('l-pass').type==='password');$('l-pass').focus()};
 $('lf').onsubmit=async e=>{e.preventDefault();$('l-ok').disabled=true;$('l-msg').textContent='';
  try{await store.open();if(await store.login($('l-pass').value)){$('ld').close();await load();location.hash='#cau-chuyen'}else $('l-msg').textContent='Tài khoản này không phải chủ trang.'}
- catch(x){$('l-msg').textContent=x?.code==='sai_mat_khau'?'Mật khẩu chưa đúng.':x?.code==='thu_qua_nhieu'?'Gõ sai nhiều lần quá. Đợi 15 phút rồi thử lại nhé.':x?.code==='chua_dat_mat_khau'?'Máy chủ chưa đặt mật khẩu, hoặc mật khẩu ngắn hơn 10 ký tự.':'Chưa đăng nhập được, hãy thử lại sau ít phút.'}
+ catch(x){$('l-msg').textContent=x?.code==='sai_mat_khau'?'Mật khẩu chưa đúng, hãy gõ lại từ đầu.'+(x.con>0&&x.con<=5?` Còn ${x.con} lần thử.`:x.con===0?' Đã hết lượt thử, đợi 15 phút nhé.':''):x?.code==='thu_qua_nhieu'?'Gõ sai nhiều lần quá. Đợi 15 phút rồi thử lại nhé.':x?.code==='chua_dat_mat_khau'?'Máy chủ chưa đặt mật khẩu, hoặc mật khẩu ngắn hơn 10 ký tự.':'Chưa đăng nhập được, hãy thử lại sau ít phút.';
+  // gõ sai thì xoá ô, không để lần gõ sau nối vào mật khẩu cũ
+  if(x?.code==='sai_mat_khau')$('l-pass').value='';$('l-pass').focus()}
  $('l-ok').disabled=false};
 route();load();
 }
