@@ -2,6 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>
+// địa chỉ cũ tự chuyển sang địa chỉ mới; đang có bản nháp ở địa chỉ cũ thì ở lại để viết nốt
+if(['giacuong.pages.dev','hoanggiacuong.github.io'].includes(location.hostname)){let nhap=null;try{nhap=localStorage.getItem('nhap')}catch{}if(!nhap)location.replace('https://giacuongblog.pages.dev/'+location.search+location.hash)}
+</script>
+<link rel="canonical" href="https://giacuongblog.pages.dev/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gia Cường</title>
 <meta name="description" content="Trang cá nhân của Gia Cường, nơi giới thiệu bản thân và ghi lại những câu chuyện của mình.">
