@@ -154,6 +154,12 @@ footer p{margin:12px auto 24px;max-width:28em;text-shadow:0 0 18px #05060f}
 #adm button:hover{background:#35295a}
 #adm #a-post{background:var(--fire);color:#1c0b18}
 @media(max-width:480px){#adm button{padding:0 13px;font-size:15px}}
+#adm #a-nhan{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#efe6ff;color:#1a1030;box-shadow:0 8px 28px #0009}
+.nn{display:block}.nhan{margin-top:10px;padding:20px 22px 26px;border-top:1px solid #ffffff1f}.nhan h3{font-size:21px;margin-bottom:10px}.nhan form{padding:0;margin-top:18px;display:grid;gap:10px}.nhan textarea.f{min-height:96px;font-size:17px}
+.nhan .f{background:#0d0a2466}.nhan .f::placeholder{color:#cfc3e6}.nhan .who,.ln span{color:#cfc3e6}.nhan .who button,.tt button{color:var(--fire);font-weight:600;min-height:44px;padding:0 8px}
+.ln{padding:12px 0}.ln+.ln{border-top:1px solid #ffffff17}.ln.tl{margin-left:20px;padding-left:14px;border-top:0;border-left:2px solid #ffb27a80;margin-bottom:10px;padding-block:4px}.ln.cd{border-radius:14px;background:#ffffff12;padding-inline:14px;margin-block:6px}
+.ld{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.ln span{font-size:15px}.ld em{font-style:normal;font-size:13px;font-weight:600;background:var(--fire);color:#1c0b18;border-radius:99px;padding:2px 9px;margin-left:7px}.lc{font-size:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ln .act{margin-left:-11px}.ln .act button{color:var(--ink)}.ln .act [data-v=ok]{color:var(--fire);font-weight:600}
+.bay{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.bao{flex:1 1 200px;font-size:16px;align-self:center}.bao.loi{color:#ffb3a8}.tt{display:flex;align-items:center;justify-content:space-between;font-size:16px}.tt[hidden]{display:none}
 #face.ed{cursor:pointer}
 
 dialog{border:0;padding:0;border-radius:26px;background:#150f29;color:var(--ink);width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px)}
@@ -233,7 +239,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 </main>
 <footer style="position:relative;z-index:1"><div class="in"><h2>Cảm ơn bạn đã ngồi lại</h2><p>Lửa vẫn còn ấm, lúc nào ghé lại cũng được.</p><a class="btn sky" id="fgo" href="#cau-chuyen">Zô đọc luôn</a><br><button id="login" hidden>Đăng nhập</button></div></footer>
 
-<div id="adm" role="toolbar" aria-label="Công cụ chủ trang" hidden><button id="a-post">Viết bài</button><button id="a-prof">Sửa giới thiệu</button><button id="guest"></button></div>
+<div id="adm" role="toolbar" aria-label="Công cụ chủ trang" hidden><button id="a-post">Viết bài</button><button id="a-prof">Sửa giới thiệu</button><button id="guest"></button><button id="a-nhan" hidden></button></div>
 
 <dialog id="cd" aria-labelledby="ct"><form id="cf">
 <h2 id="ct">Viết bài mới</h2>
@@ -243,6 +249,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <details id="c-md"><summary id="c-ms">Chọn cảm xúc có sẵn</summary><div class="chips" id="c-moods"></div></details>
 <div class="two"><fieldset><legend>Ai xem được</legend><div class="chips" id="c-aud"><button type="button" class="t" data-a="0">Mọi người</button><button type="button" class="t" data-a="1">Chỉ mình tôi</button></div></fieldset>
 <label>Ngày xảy ra (để trống là hôm nay)<input class="f" type="date" id="c-date"></label></div>
+<fieldset id="c-nhan"><legend>Lời nhắn của khách</legend><div class="chips" id="c-mute"><button type="button" class="t" data-u="0">Cho gửi</button><button type="button" class="t" data-u="1">Tắt ở bài này</button></div></fieldset>
 <div><div class="th" id="c-th"></div><p style="margin-top:8px"><button type="button" class="btn line" id="c-add">Thêm ảnh hoặc video</button><input type="file" id="c-file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden></p><p class="who" style="font-size:14px;color:var(--dim);margin-top:8px">Mỗi video tối đa 25 MB. Video dài hơn thì dán link YouTube vào câu chuyện, video sẽ phát ngay trong bài.</p><div id="c-kho" hidden><p></p><i><b></b></i></div></div>
 <details id="c-nd"><summary id="c-ns">Thêm nhạc cho bài</summary><div class="chips" id="c-songs"></div><p style="margin-top:12px"><button type="button" class="btn line" id="c-sadd">Tải nhạc của mình lên</button><input type="file" id="c-sfile" accept="audio/*,.mp3,.m4a,.ogg,.wav" hidden></p><p class="who" style="font-size:15px;margin-top:8px">Bấm vào tên để chọn và nghe thử, bấm lại để bỏ. Nhận MP3, M4A, OGG, WAV, tối đa 20 MB.</p></details>
 <div class="end"><p class="msg" id="c-msg" role="alert"></p><button type="button" class="btn line" id="c-x">Đóng</button><button class="btn" id="c-ok">Đăng bài</button></div>
@@ -265,6 +272,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <div class="end"><button type="button" class="btn line" id="l-x">Đóng</button><button class="btn" id="l-ok">Đăng nhập</button></div>
 </form></dialog>
 <dialog id="dd" aria-labelledby="dt"><form method="dialog"><h2 id="dt">Xoá bài này?</h2><p>Bài viết cùng ảnh, video trong bài sẽ mất hẳn, không lấy lại được.</p><p class="msg" id="d-msg" role="alert"></p><div class="end"><button class="btn line">Giữ lại</button><button type="button" class="btn" id="d-ok">Xoá bài</button></div></form></dialog>
+<dialog id="nd" aria-labelledby="nt"><form method="dialog"><h2 id="nt">Lời nhắn chờ duyệt</h2><p class="who">Duyệt rồi thì mọi người mới thấy.</p><div id="n-ds"></div><p class="msg" id="n-msg" role="alert"></p><div class="end"><button class="btn line">Đóng</button></div></form></dialog>
 <dialog id="rd" aria-labelledby="rt"><div class="rh"><div><h2 id="rt"></h2><p class="note" id="rn"></p></div><button id="r-x" aria-label="Đóng bài viết" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="rb" id="rb"></div></dialog>
 <dialog id="view" aria-label="Xem ảnh"><button aria-label="Đóng ảnh"><img alt="Ảnh trong bài viết"><p></p></button></dialog>
 
@@ -659,15 +667,20 @@ const cloudStore=()=>{
   async owner(){return(await lay()).chu},
   async login(matkhau){const d=await gui('/dang-nhap','POST',{matkhau});phien=d.phien;try{localStorage.setItem('phien',phien)}catch{}return true},
   async logout(){quen()},
-  async posts(){return(await lay()).bai.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:')),caps={};a.forEach(i=>{const m=/^cap:([^|]+)\|([^]*)$/.exec(i);if(m)caps[m[1]]=m[2]});return{...p,text:body,caps,note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:|cap:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
-  async savePost({text,song,note,caps,...p}){await gui('/bai','PUT',{...p,body:text,pics:[...p.pics,...p.pics.filter(i=>caps?.[i]).map(i=>'cap:'+i+'|'+caps[i]),...(note?['ta:'+note]:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]})},
+  async posts(){return(await lay()).bai.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:')),caps={};a.forEach(i=>{const m=/^cap:([^|]+)\|([^]*)$/.exec(i);if(m)caps[m[1]]=m[2]});return{...p,text:body,caps,mute:a.includes('tat:nhan'),note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:|cap:|tat:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
+  async savePost({text,song,note,caps,mute,...p}){await gui('/bai','PUT',{...p,body:text,pics:[...p.pics,...p.pics.filter(i=>caps?.[i]).map(i=>'cap:'+i+'|'+caps[i]),...(note?['ta:'+note]:[]),...(mute?['tat:nhan']:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]})},
   async delPost(id){await goi('/bai/'+encodeURIComponent(id),'DELETE')},
   async profile(){return(await lay()).gioithieu},
   async saveProfile(d){await gui('/gioi-thieu','PUT',d)},
   async addPic(b){const t=b.type||'image/jpeg',id=t.startsWith('audio/')?'s'+crypto.randomUUID()+({'audio/mp4':'.m4a','audio/ogg':'.ogg','audio/wav':'.wav'}[t]||'.mp3'):t.startsWith('video/')?'v'+crypto.randomUUID()+({'video/webm':'.webm','video/quicktime':'.mov'}[t]||'.mp4'):'a'+crypto.randomUUID()+'.jpg';await goi('/f/'+id,'PUT',b,t);return id},
   async picUrl(id){return KHO+'/f/'+id+(xem?'?k='+xem:'')},
   async delPic(id){await goi('/f/'+id,'DELETE')},
-  async room(){return goi('/dung-luong')}}};
+  async room(){return goi('/dung-luong')},
+  async counts(){return(await lay()).nhan||{}},
+  async notes(bai){return(await goi('/loi-nhan'+(bai?'/'+encodeURIComponent(bai):''))).nhan},
+  async addNote(bai,d){return gui('/loi-nhan/'+encodeURIComponent(bai),'POST',d)},
+  async okNote(id){await goi('/loi-nhan/'+id,'PUT')},
+  async delNote(id){await goi('/loi-nhan/'+id,'DELETE')}}};
 const store=CLOUD?cloudStore():(()=>{
  let db;const mem={posts:new Map,pics:new Map,kv:new Map};
  const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
@@ -691,8 +704,9 @@ const orb=k=>{const m=M[k]||M.yen,i='o'+gid++,r=m[3]?14:18;return `<svg viewBox=
 const FACTS=[['live','Đang sống ở'],['music','Hay nghe'],['love','Đang mê']];
 const DEF={name:'Gia Cường',tag:document.querySelector('.tag').textContent,bio:document.querySelector('.bio').textContent};
 const SAMPLE=[{id:'m1',mood:'yen',title:'',text:'Có những đêm chẳng cần làm gì cả, chỉ cần ngồi yên và nghe hết một bài hát.',at:1},{id:'m2',mood:'nho',title:'Chuyện kể bên lửa trại',text:'Đây là bài mẫu để bạn xem một bài dài trông thế nào. Bài thật đầu tiên bạn đăng sẽ thay chỗ những bài mẫu này.\n\nBài viết có thể có tiêu đề, xuống dòng thoải mái, kèm nhiều ảnh và chọn ngày xảy ra để kể lại chuyện cũ.',at:0}];
+let nh={};
 const PER=6;let page=1,own=!CLOUD,edit=own,state=CLOUD?'load':'ok',prof=null,posts=[],mood='',q='',orig=null,delP=null,upN=0,pPic=null,extra=[],draft=null;
-const blank=()=>({title:'',note:'',text:'',mood:'',priv:false,date:'',pics:[],caps:{},song:null});let cur=blank();
+const blank=()=>({title:'',note:'',text:'',mood:'',priv:false,mute:false,date:'',pics:[],caps:{},song:null});let cur=blank();
 try{draft=JSON.parse(localStorage.getItem('nhap')||'null')}catch{}
 const isV=i=>String(i)[0]==='v',urls=new Map,fill=async m=>{const i=m.dataset.i;if(!urls.has(i))urls.set(i,store.picUrl(i));try{const u=await urls.get(i);if(u)m.src=isV(i)?u+'#t=0.1':u}catch{urls.delete(i)}},io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:'700px'}),hyd=root=>root.querySelectorAll('[data-i]').forEach(m=>io.observe(m));
 // nhạc của từng bài
@@ -740,7 +754,7 @@ function drawP(){
  hyd($('face'));
  $('facts').innerHTML=FACTS.filter(f=>p[f[0]]||edit).map(f=>`<div><dt>${f[1]}</dt><dd class="${p[f[0]]?'':'none'}">${esc(p[f[0]]||'Chưa điền')}</dd></div>`).join('');
  $('links').innerHTML=[['fb','Facebook'],['web','Trang khác']].filter(l=>/^https?:\/\//.test(p[l[0]]||'')).map(l=>`<a class="btn" href="${esc(p[l[0]])}" target="_blank" rel="noopener">${l[1]}</a>`).join('');
- $('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Đăng nhập';
+ $('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);chuong();$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Đăng nhập';
 }
 const when=t=>{const d=new Date(+t),s=(Date.now()-d)/6e4;return s>=0&&s<1?'Vừa xong':s>0&&s<60?Math.floor(s)+' phút trước':s>0&&s<1440&&d.getDate()===new Date().getDate()?Math.floor(s/60)+' giờ trước':d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const YT=/https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})\S*/g;
@@ -753,7 +767,7 @@ function card(p,o){
  long&&!o?`<button class="more" data-do="more">Xem thêm</button>`:''}${
  yt.map(i=>`<button class="yt" data-yt="${i}" aria-label="Phát video YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${i}/hqdefault.jpg" alt=""><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#ffb27a"/><path d="M29 22l24 14-24 14z" fill="#1c0b18"/></svg></button>`).join('')}${
  pics.filter(isV).map(i=>`<figure class="vf"><video class="vid" data-i="${esc(i)}" controls playsinline preload="metadata"></video>${cap(i)}</figure>`).join('')}${
- pics.some(i=>!isV(i))?`<div class="pics">${shown.map((i,k)=>`<figure><button data-pic="${esc(i)}" aria-label="${rest&&k===3?`Xem thêm ${rest} ảnh`:'Xem ảnh lớn'}"${rest&&k===3?' data-do="more"':''}><img data-i="${esc(i)}" alt="${esc(p.caps?.[i]||'')}">${rest&&k===3?`<span>+${rest}</span>`:''}</button>${rest&&k===3?'':cap(i)}</figure>`).join('')}</div>`:''}</article>`}
+ pics.some(i=>!isV(i))?`<div class="pics">${shown.map((i,k)=>`<figure><button data-pic="${esc(i)}" aria-label="${rest&&k===3?`Xem thêm ${rest} ảnh`:'Xem ảnh lớn'}"${rest&&k===3?' data-do="more"':''}><img data-i="${esc(i)}" alt="${esc(p.caps?.[i]||'')}">${rest&&k===3?`<span>+${rest}</span>`:''}</button>${rest&&k===3?'':cap(i)}</figure>`).join('')}</div>`:''}${!o&&nh[p.id]?.[0]?`<button class="more nn" data-do="more">${nh[p.id][0]} lời nhắn</button>`:''}</article>`}
 // bài hiện dần khi cuộn tới, mỗi bài một lần; vẽ lại danh sách thì bài đang hiện đứng yên
 const itDong=matchMedia('(prefers-reduced-motion:reduce)').matches,daHien=new Set,hienIO=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const a=e.target;hienIO.unobserve(a);daHien.add(a.dataset.id);a.classList.remove('cho');
  a.animate([{opacity:0,transform:'translateY(44px) scale(.975)'},{opacity:1,transform:'none'}],{duration:850,delay:i*110,easing:'cubic-bezier(.16,.8,.24,1)',fill:'backwards'})}),{rootMargin:'0px 0px -7% 0px'});
@@ -782,6 +796,7 @@ function drawC(){
  $('c-songs').innerHTML=lib.map(s=>`<button type="button" class="t" data-s="${esc(s.id)}" data-n="${esc(s.name||'')}" aria-pressed="${cur.song?.id===s.id}">${NOT}<span>${esc(nameS(s))}</span></button>`).join('');
  $('c-sadd').textContent=upN?'Đang tải lên, đừng đóng trang':'Tải nhạc của mình lên';$('c-sadd').disabled=upN>0;
  $('c-aud').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.a===!!cur.priv));
+ $('c-nhan').hidden=!store.notes;$('c-mute').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.u===!!cur.mute));
  const dang=document.activeElement?.dataset?.cap;$('c-th').innerHTML=cur.pics.map(i=>`<div><button type="button" data-rm="${esc(i)}">${isV(i)?`<video data-i="${esc(i)}" muted playsinline preload="metadata"></video><span>Bỏ video</span>`:`<img data-i="${esc(i)}" alt="Ảnh đã chọn"><span>Bỏ ảnh</span>`}</button><input class="f" data-cap="${esc(i)}" maxlength="140" autocomplete="off" spellcheck="false" aria-label="Chú thích ${isV(i)?'video':'ảnh'}" placeholder="Chú thích nhỏ (không bắt buộc)" value="${esc(cur.caps[i]||'')}"></div>`).join('');hyd($('c-th'));if(dang)[...$('c-th').querySelectorAll('[data-cap]')].find(i=>i.dataset.cap===dang)?.focus();
  $('c-add').textContent=upN?'Đang tải lên, đừng đóng trang':'Thêm ảnh hoặc video';$('c-add').disabled=$('c-ok').disabled=$('c-x').disabled=upN>0}
 function compose(p){
@@ -823,13 +838,14 @@ $('c-sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
  upN--;drawC();keep();tune();dem()};
 $('c-moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){cur.mood=cur.mood===b.dataset.m?'':b.dataset.m;drawC();keep()}};
 $('c-aud').onclick=e=>{const b=e.target.closest('[data-a]');if(b){cur.priv=b.dataset.a==='1';drawC();keep()}};
+$('c-mute').onclick=e=>{const b=e.target.closest('[data-u]');if(b){cur.mute=b.dataset.u==='1';drawC();keep()}};
 // trình duyệt chưa biết tự giãn khung thì giãn bằng tay
 const grow=CSS.supports('field-sizing','content')?()=>{}:()=>{const t=$('c-text'),d=$('cd'),y=d.scrollTop;t.style.height='auto';t.style.height=t.scrollHeight+2+'px';d.scrollTop=y};
 $('cf').oninput=()=>{grow();keep()};$('c-x').onclick=closeC;$('cd').oncancel=e=>{e.preventDefault();if(!upN)closeC()};
 $('cf').onsubmit=async e=>{e.preventDefault();if(upN)return;read();
  if(!cur.text.trim()&&!cur.title.trim()&&!cur.pics.length){$('c-msg').textContent='Viết vài chữ hoặc thêm ảnh, video đã nhé.';return}
  const at=orig&&(orig.date||'')===cur.date?orig.at:cur.date?new Date(cur.date+'T12:00').getTime():Date.now();
- const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),note:cur.note.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,date:cur.date,pics:[...cur.pics],caps:Object.fromEntries(cur.pics.map(i=>[i,(cur.caps[i]||'').trim()]).filter(c=>c[1])),song:cur.song,at};
+ const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),note:cur.note.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,mute:!!cur.mute,date:cur.date,pics:[...cur.pics],caps:Object.fromEntries(cur.pics.map(i=>[i,(cur.caps[i]||'').trim()]).filter(c=>c[1])),song:cur.song,at};
  $('c-ok').disabled=true;$('c-msg').textContent='';
  try{await store.savePost(d);posts=[...posts.filter(p=>p.id!==d.id),d];if(orig)drop([...new Set([...(orig.pics||[]),...extra])].filter(i=>!d.pics.includes(i)));else{draft=null;try{localStorage.removeItem('nhap')}catch{}}
   if(!orig)page=1;orig=null;cur=blank();nTry=null;sweep();$('cd').close();mood='';q=$('q').value='';draw()}
@@ -858,7 +874,7 @@ document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;quiet(
 // đọc cả bài trong một trang nổi, trang phía sau đứng yên; nút quay lại của điện thoại cũng đóng được
 const openR=id=>{const p=[...posts,...SAMPLE].find(v=>v.id===id);if(!p||p.priv&&!edit)return false;
  document.querySelectorAll('#posts video').forEach(v=>v.pause());if($('posts').querySelector('iframe'))draw0();
- $('rd').dataset.id=id;$('rn').textContent=p.note||'';$('rt').textContent=p.title||'Bài viết của '+(prof?.name||DEF.name);$('rb').innerHTML=card(p,true);const at=$('rb').firstElementChild,rs=document.createElement('div');rs.className='rs';rs.tabIndex=-1;rs.append(...[...at.childNodes].filter(n=>n.nodeName!=='HEADER'));at.append(rs);$('rb').querySelectorAll('[data-i]').forEach(fill);if(!$('rd').open)$('rd').showModal();rs.scrollTop=0;rs.focus({preventScroll:true});tune();return true};
+ $('rd').dataset.id=id;$('rn').textContent=p.note||'';$('rt').textContent=p.title||'Bài viết của '+(prof?.name||DEF.name);$('rb').innerHTML=card(p,true);const at=$('rb').firstElementChild,rs=document.createElement('div');rs.className='rs';rs.tabIndex=-1;rs.append(...[...at.childNodes].filter(n=>n.nodeName!=='HEADER'));at.append(rs);if(store.notes&&posts.includes(p))khungNhan(p,rs);$('rb').querySelectorAll('[data-i]').forEach(fill);if(!$('rd').open)$('rd').showModal();rs.scrollTop=0;rs.focus({preventScroll:true});tune();return true};
 const hideR=()=>{if(!$('rd').open)return;$('rd').close();$('rb').querySelectorAll('video').forEach(v=>v.pause());$('rb').querySelectorAll('iframe').forEach(f=>f.remove());setTimeout(()=>{if(!$('rd').open)$('rb').innerHTML=''},300);tune()};
 const readP=id=>{offs.delete(id);if(openR(id))history.pushState({bai:id},'')};
 const shutR=()=>{if(!$('rd').open)return;hideR();if(history.state?.bai)history.back()};
@@ -867,6 +883,39 @@ $('r-x').onclick=shutR;$('rd').oncancel=e=>{e.preventDefault();shutR()};$('rd').
 $('posts').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='ARTICLE')readP(e.target.dataset.id)};
 $('view').onclick=()=>$('view').close();
 $('d-ok').onclick=async()=>{const p=delP;try{await store.delPost(p.id);drop(p.pics||[]);posts=posts.filter(v=>v.id!==p.id);if(p.song){ups.push(p.song);sweep()}$('dd').close();draw()}catch(e){$('d-msg').textContent=why(e,'Chưa xoá được, hãy thử lại.')}};
+// lời nhắn cuối bài: khách gửi vào hàng chờ, chủ trang duyệt mới hiện
+const cho=()=>Object.values(nh).reduce((s,c)=>s+c[1],0);
+function chuong(){const n=cho();$('a-nhan').hidden=!edit||!n;$('a-nhan').textContent=n+' lời nhắn chờ duyệt'}
+const doiSo=(bai,a,b)=>{const c=nh[bai]||[0,0];nh[bai]=[Math.max(0,c[0]+a),Math.max(0,c[1]+b)];chuong();draw0()};
+const loiNhan=e=>({gui_nhieu:'Bạn gửi hơi nhanh rồi, đợi khoảng 10 phút rồi gửi tiếp nhé.',hang_day:'Đang có quá nhiều lời nhắn chờ duyệt, bạn quay lại sau nhé.',da_tat:'Bài này đã tắt lời nhắn.',khong_co:'Bài này không còn nữa.',chua_dang_nhap:'Phiên đăng nhập đã hết, hãy đăng nhập lại rồi gửi.'})[e?.code]||'Chưa gửi được. Kiểm tra mạng rồi thử lại nhé.';
+const dong=(x,o)=>`<div class="ln${x.tra?' tl':''}${x.duyet===0&&o.cho?' cd':''}" data-n="${esc(x.id)}"><p class="ld"><strong>${esc(x.cua?prof?.name||DEF.name:x.ten)}</strong>${x.cua?'<em>Chủ trang</em>':''} <span>${esc(when(x.at).toLowerCase())}${x.duyet===0&&o.cho?', chờ duyệt':''}</span></p>${o.bai?`<p class="who">Ở bài: ${esc(o.bai)}</p>`:''}<p class="lc">${esc(x.chu)}</p>${o.chu?`<p class="act">${x.duyet===0?'<button type="button" data-v="ok">Duyệt</button>':x.tra||x.cua?'':'<button type="button" data-v="tra">Trả lời</button>'}<button type="button" data-v="xoa">Xoá</button></p>`:''}</div>`;
+// bấm Xoá lần đầu chỉ hỏi lại, bấm lần nữa mới xoá
+const chac=b=>{if(b.dataset.hoi)return true;b.dataset.hoi=1;b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{delete b.dataset.hoi;b.textContent='Xoá'},3500);return false};
+function khungNhan(p,rs){
+ const s=document.createElement('section');s.className='nhan';let L=null,loi=false,tra=null;
+ const kin=p.mute&&!own;s.innerHTML=`<h3></h3><div class="ds"></div>${kin?'<p class="who">Bài này không nhận thêm lời nhắn.</p>':`<form><p class="tt" hidden><span></span><button type="button" data-v="thoi">Thôi</button></p>${own?'':'<input class="f" name="ten" maxlength="40" required autocomplete="nickname" spellcheck="false" aria-label="Tên của bạn" placeholder="Tên của bạn">'}<input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="bay"><textarea class="f" name="chu" maxlength="1000" required spellcheck="false" aria-label="Lời nhắn" placeholder="Để lại đôi lời"></textarea><div class="end"><p class="bao" role="status"></p><button class="btn">Gửi</button></div></form>`}`;
+ const Q=q=>s.querySelector(q),f=Q('form');
+ const ve=()=>{const V=(L||[]).filter(x=>edit||x.duyet),n=V.filter(x=>x.duyet).length,o={chu:edit,cho:edit};Q('h3').textContent=n?`Lời nhắn (${n})`:'Lời nhắn';
+  Q('.ds').innerHTML=loi?'<p class="who">Chưa mở được lời nhắn. <button type="button" data-v="lai">Thử lại</button></p>':!L?'<p class="who">Đang mở lời nhắn</p>':V.length?V.filter(x=>!x.tra).map(x=>dong(x,o)+V.filter(t=>t.tra===x.id).map(t=>dong(t,o)).join('')).join(''):kin?'':'<p class="who">Chưa có lời nhắn nào. Bạn mở lời trước nhé.</p>';s.hidden=kin&&!!L&&!V.length};
+ const mo=async()=>{loi=false;ve();try{L=await store.notes(p.id)}catch{loi=true}ve()};
+ const traLoi=x=>{tra=x;Q('.tt').hidden=!x;if(x){Q('.tt span').textContent='Trả lời '+x.ten;f.chu.focus()}};
+ if(f){try{if(f.ten)f.ten.value=localStorage.getItem('ten-khach')||''}catch{}
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn'),m=Q('.bao'),chu=f.chu.value.trim(),ten=f.ten?.value.trim();if(!chu||f.ten&&!ten){m.className='bao loi';m.textContent='Điền tên và lời nhắn đã nhé.';return}
+  b.disabled=true;m.textContent='';
+  try{const r=await store.addNote(p.id,{ten,chu,web:f.web.value,...(tra?{tra:tra.id}:{})});f.chu.value='';m.className='bao';
+   if(r.nhan){L=[...(L||[]),r.nhan];traLoi(null);ve();doiSo(p.id,1,0)}
+   else{m.textContent='Đã gửi. Lời nhắn sẽ hiện sau khi được duyệt.';try{localStorage.setItem('ten-khach',ten)}catch{}}}
+  catch(x){m.className='bao loi';m.textContent=loiNhan(x)}b.disabled=false}}
+ s.onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if(v==='lai')return mo();if(v==='thoi')return traLoi(null);
+  const x=L.find(i=>i.id===b.closest('.ln').dataset.n);if(!x)return;if(v==='tra')return traLoi(x);if(v==='xoa'&&!chac(b))return;b.disabled=true;
+  try{if(v==='ok'){await store.okNote(x.id);x.duyet=1;doiSo(p.id,1,-1)}else{await store.delNote(x.id);const M=L.filter(i=>i.id===x.id||i.tra===x.id);L=L.filter(i=>!M.includes(i));if(tra&&M.includes(tra))traLoi(null);doiSo(p.id,-M.filter(i=>i.duyet).length,-M.filter(i=>!i.duyet).length)}ve()}
+  catch{b.disabled=false;b.textContent='Chưa được, thử lại'}};
+ rs.append(s);mo()}
+// bảng duyệt gom lời nhắn của mọi bài
+let hang=[];const veHang=()=>{$('n-ds').innerHTML=hang.length?hang.map(x=>dong({...x,duyet:0},{chu:true,bai:x.title||'không có tiêu đề'})).join(''):'<p>Đã xem hết, không còn lời nhắn nào chờ.</p>'};
+$('a-nhan').onclick=async()=>{$('n-msg').textContent='';$('n-ds').innerHTML='<p class="who">Đang mở lời nhắn</p>';$('nd').showModal();try{hang=await store.notes();veHang()}catch(e){$('n-ds').innerHTML='';$('n-msg').textContent=why(e,'Chưa mở được, hãy đóng rồi thử lại.')}};
+$('n-ds').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;const x=hang.find(i=>i.id===b.closest('.ln').dataset.n),ok=b.dataset.v==='ok';if(!x||!ok&&!chac(b))return;b.disabled=true;$('n-msg').textContent='';
+ try{ok?await store.okNote(x.id):await store.delNote(x.id);hang=hang.filter(i=>i!==x);veHang();doiSo(x.bai,ok?1:0,-1)}catch(e){b.disabled=false;$('n-msg').textContent=why(e,'Chưa làm được, hãy thử lại.')}};
 // vòng sóng nhạc quanh ảnh chân dung
 {const c=$('eq'),g=c.getContext('2d');let on=true;const paint=t=>{const s=c.clientWidth*Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(s))c.width=c.height=Math.round(s);const B=scene.bands,R=s/2;g.clearRect(0,0,s,s);g.lineCap='round';g.lineWidth=s*.008;
  for(let i=0;i<120;i++){const a=i/120*Math.PI*2+t*.00006,b=B[Math.round(Math.abs((i/120*4)%2-1)*15)]||0,l=R*(.025+.30*b*(.55+.45*Math.sin(i*2.3+t*.0012))),r=R*.655;g.strokeStyle=`hsl(${28-(i<60?i:120-i)*1.7} 95% 72% / .9)`;g.beginPath();g.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.lineTo(R+Math.cos(a)*(r+l),R+Math.sin(a)*(r+l));g.stroke()}};
@@ -890,7 +939,7 @@ async function load(){
  state='load';draw();
  try{const ok=await store.open();if(!CLOUD&&!ok)$('try').firstChild.textContent='Trình duyệt này chặn lưu dữ liệu, bài viết sẽ mất khi đóng trang.';
   if(CLOUD){own=edit=await store.owner().catch(()=>false)}
-  [posts,prof]=await Promise.all([store.posts(),store.profile()]);state='ok'}
+  [posts,prof,nh]=await Promise.all([store.posts(),store.profile(),store.counts?store.counts():{}]);state='ok'}
  catch(e){console.error(e);state=CLOUD?'fail':'ok'}
  drawP();draw()}
 $('login').onclick=async()=>{if(own){await store.logout();own=edit=false;posts=[];urls.clear();load()}else{$('l-msg').textContent='';$('ld').showModal()}};
