@@ -95,7 +95,11 @@ dd.none{font-weight:500;color:var(--dim)}
 .log .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media(min-width:900px){.side{position:sticky;top:96px}}
 @media(max-width:899px){.log .in{grid-template-columns:minmax(0,1fr)}}
-.lead{margin:10px 0 22px;color:var(--dim)}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dau h2{position:relative;display:flex;flex-wrap:wrap;column-gap:calc(var(--c)*.12);--c:clamp(62px,8.6vw,104px)}.dau h2 .an2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dau .tsao{height:var(--c);width:calc(var(--c)*var(--w));margin-bottom:calc(var(--c)*-.14);filter:drop-shadow(0 0 4px #a9bcff8c)}.dau .tsao path{stroke-width:.24}.dau .tsao circle{transform-box:fill-box;transform-origin:center;transform:scale(.72)}
+#tim{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,color .3s}#tim svg{width:22px}#tim:hover{background:#35295a}#tim[aria-expanded=true]{background:var(--fire);color:#1c0b18}
+#q{margin-top:20px;animation:mo .35s cubic-bezier(.2,.7,.2,1)}@keyframes mo{from{opacity:0;transform:translateY(-8px)}}
 #q,.f{width:100%;min-height:48px;border:1px solid #ffffff24;border-radius:16px;background:var(--field);padding:11px 16px;font-size:17px;font-weight:500}
 #q{border-radius:99px;padding-inline:20px}
 ::placeholder{color:#a99bb5;opacity:1}
@@ -239,9 +243,9 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 </div></section>
 
 <section class="log" id="trang-chuyen" hidden><div class="in">
-<div class="side"><h2>Chuyện của mình</h2>
-<p class="lead">Những chuyện đã đi qua, mình kể lại ở đây.</p>
-<input id="q" type="search" placeholder="Tìm câu chuyện" aria-label="Tìm câu chuyện">
+<div class="side"><div class="dau"><h2>Chuyện linh tinh</h2>
+<button id="tim" aria-label="Tìm câu chuyện" title="Tìm câu chuyện" aria-expanded="false" aria-controls="q" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button></div>
+<input id="q" type="search" placeholder="Tìm câu chuyện" aria-label="Tìm câu chuyện" hidden>
 <div class="chips" id="moods"></div>
 <p class="try" id="try">Bản dùng thử: bài viết chỉ lưu trong trình duyệt này.</p></div>
 <div><button class="write" id="write"></button><div id="posts"></div><nav id="pager" aria-label="Chuyển trang" hidden></nav></div>
@@ -437,10 +441,12 @@ function letters(word){const L=[];let X=0;for(const ch of word.normalize('NFD').
   if(m.includes('\u0300'))S.push(up?[[c+.1,t+2],[c+1.500,t+.8]]:[[c-1.200,t+2.700],[c+.4,t+1.200]]);if(m.includes('\u0301'))S.push(up?[[c+1.500,t+2],[c+.1,t+.8]]:[[c+1.200,t+2.700],[c-.4,t+1.200]]);
   if(m.includes('\u0309'))S.push([[c-.6,t+2.500],[c+.3,t+2.900],[c+.7,t+2.100],[c,t+1.500],[c,t+1]]);if(m.includes('\u0303'))S.push([[c-1.500,t+1.300],[c-.6,t+2.100],[c+.5,t+1.400],[c+1.500,t+2.200]]);if(m.includes('\u0323'))S.push([[cx,-1.400]]);
   S.forEach(k=>L.push(k.map(p=>[p[0]+X,p[1]])));X+=w+1.900}return{L,w:X-1.900}}
-// bản nhỏ cạnh logo
-const lgt=document.querySelector('.logo span');function logoName(){const L=lgt.textContent.trim().split(/\s+/).filter(Boolean).map(letters),ok=L.length>0&&L.every(Boolean);document.querySelector('.logo .tsao')?.remove();lgt.classList.toggle('an2',ok);if(!ok)return;
+// chữ sao dạng hình vẽ: dùng cho logo và tiêu đề trang câu chuyện
+function saoSvg(s){const L=s.trim().split(/\s+/).filter(Boolean).map(letters);if(!L.length||!L.every(Boolean))return'';
  let X=0,d='',c='',n=0;L.forEach(w=>{w.L.forEach(st=>{d+=st.map((p,i)=>(i?'L':'M')+(p[0]+X).toFixed(1)+' '+(-p[1]).toFixed(1)).join('');st.forEach((p,i)=>{const end=!i||i===st.length-1;if(end||(i%3===0&&i<st.length-2))c+=`<circle cx="${(p[0]+X).toFixed(1)}" cy="${(-p[1]).toFixed(1)}" r="${end?.62:.5}"${n++%4?'':` class="nh" style="animation-delay:-${n%7*.5}s"`}/>`})});X+=w.w+3.6});
- X-=3.6;lgt.insertAdjacentHTML('afterend',`<svg class="tsao" aria-hidden="true" viewBox="-1.5 -11.6 ${(X+3).toFixed(1)} 15.6" style="--w:${((X+3)/15.6).toFixed(3)}"><path d="${d}"/>${c}</svg>`)}
+ X-=3.6;return`<svg class="tsao" aria-hidden="true" viewBox="-1.5 -11.6 ${(X+3).toFixed(1)} 15.6" style="--w:${((X+3)/15.6).toFixed(3)}"><path d="${d}"/>${c}</svg>`}
+const lgt=document.querySelector('.logo span');function logoName(){const v=saoSvg(lgt.textContent);document.querySelector('.logo .tsao')?.remove();lgt.classList.toggle('an2',!!v);lgt.insertAdjacentHTML('afterend',v)}
+{const h=document.querySelector('.dau h2'),[a,...b]=h.textContent.split(' '),V=[a,b.join(' ')].map(saoSvg);if(V.every(Boolean))h.innerHTML=`<span class="an2">${h.textContent}</span>${V.join('')}`}
 new MutationObserver(logoName).observe(lgt,{childList:true,characterData:true,subtree:true});logoName();
 let nm={s:null},n0=0;const h1e=document.querySelector('.hero h1'),tge=document.querySelector('.hero .tag');
 const star=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,252,240,1)');q.addColorStop(.12,'rgba(255,246,226,.95)');q.addColorStop(.3,'rgba(214,222,255,.34)');q.addColorStop(1,'rgba(180,200,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c})();
@@ -803,7 +809,7 @@ function draw0(){
  const N=Math.max(1,Math.ceil(L.length/PER));page=Math.min(Math.max(1,page),N);const cut=L.slice((page-1)*PER,page*PER);
  $('pager').hidden=N<2;$('pager').innerHTML=N<2?'':`<button data-p="${page-1}"${page<2?' disabled':''}>Mới hơn</button>${[...Array(N)].map((_,i)=>i+1).filter(i=>i===1||i===N||Math.abs(i-page)<2).map((i,k,a)=>`${k&&i-a[k-1]>1?'<span>…</span>':''}<button data-p="${i}" aria-label="Trang ${i}"${i===page?' aria-current="page"':''}>${i}</button>`).join('')}<button data-p="${page+1}"${page===N?' disabled':''}>Cũ hơn</button>`;
  const box=(h,p,a,b)=>`<div class="none1"><h3>${h}</h3><p>${p}</p>${a?`<button class="btn" data-do="${a}">${b}</button>`:''}</div>`;
- $('q').hidden=!A.length;
+ $('tim').hidden=!A.length;if(!A.length)moTim(false);
  $('posts').innerHTML=L.length?cut.map(p=>card(p)).join(''):!A.length?(state==='load'?box('Đang mở những câu chuyện','Chờ một chút nhé.'):state==='fail'?box('Chưa mở được câu chuyện','Có thể mạng đang chập chờn. Thử lại sau ít phút nhé.','retry','Thử lại'):edit?box('Chưa có câu chuyện nào','Kể một chuyện bạn nhớ mãi, hay chỉ một câu ngắn thôi.','new','Viết bài đầu tiên'):box('Chưa có câu chuyện nào','Ghé lại sau nhé, sẽ có chuyện để kể.')):'<div class="none1"><h3>Không có bài nào khớp</h3><p>Thử từ khác hoặc bỏ chọn hành tinh.</p><button class="btn" data-do="clear">Xem tất cả bài</button></div>';hyd($('posts'));hien();
 }
 // soạn bài
@@ -890,6 +896,10 @@ $('pf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(PK.map(
 $('guest').onclick=()=>{edit=!edit;drawP();draw()};
 $('write').onclick=()=>compose();$('pager').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;page=+b.dataset.p;draw();const y=$('posts').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'instant'})};
 $('q').oninput=e=>{page=1;q=e.target.value;draw()};
+// kính lúp: bấm mở ô tìm, bấm lại hay Esc thì đóng và bỏ lọc
+function moTim(v){$('q').hidden=!v;$('tim').setAttribute('aria-expanded',v)}
+$('tim').onclick=()=>{const v=$('q').hidden;moTim(v);if(v)$('q').focus();else if(q){page=1;q=$('q').value='';draw()}};
+$('q').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$('tim').click();$('tim').focus()}};
 $('moods').onclick=e=>{const b=e.target.closest('[data-m]');if(b){page=1;mood=mood===b.dataset.m?'':b.dataset.m;draw()}};
 $('posts').onclick=$('rb').onclick=e=>{const y=e.target.closest('[data-yt]');if(y){quiet();const f=document.createElement('iframe');f.className='yt';f.title='Video YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`;y.replaceWith(f);return}
  const c=e.target.closest('[data-pic]');if(c&&!c.dataset.do&&c.querySelector('img').src){$('view').querySelector('img').src=c.querySelector('img').src;$('view').querySelector('p').textContent=c.querySelector('img').alt;$('view').showModal();return}
