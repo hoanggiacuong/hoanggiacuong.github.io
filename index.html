@@ -35,6 +35,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 
 #nav{position:fixed;z-index:5;inset:0 0 auto;pointer-events:none}
 #nav{transition:transform .45s cubic-bezier(.3,.7,.2,1)}#nav.an:not(:focus-within){transform:translateY(-130px)}
+/* cảnh trời sao đầu trang: thanh tiêu đề ẩn đi, chỉ còn nút nhạc mờ; cuộn xuống, đưa chuột lên mép trên hay bấm Tab thì hiện */
+#nav a{transition:opacity .6s,color .2s}#mus{opacity:1}
+#nav.ngam:not(.ro):not(:has(a:focus-visible)) a{opacity:0;pointer-events:none}#nav.ngam:not(.ro) #mus:not(:hover):not(:focus-visible){opacity:.4}
 #nav::before{content:'';position:absolute;inset:0 0 -44px;background:linear-gradient(#05060f 54%,#05060fe0 66%,#05060f70 82%,#05060f00);opacity:0;transition:opacity .5s}
 #nav.on::before{opacity:1}
 #nav .in{position:relative;display:flex;align-items:center;gap:clamp(14px,3.4vw,38px);min-height:84px}
@@ -51,7 +54,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tsao path{fill:none;stroke:#e9edff;stroke-width:.4;stroke-linecap:round;stroke-linejoin:round}.tsao circle{fill:#fffaf0}
 .tsao .nh{animation:nh 3.2s ease-in-out infinite}@keyframes nh{50%{r:.95px}}
 .logo svg{width:38px;height:38px;flex:none;overflow:visible;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}.logo:hover svg{transform:rotate(-160deg)}
-#mus{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,box-shadow .3s}
+#mus{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,box-shadow .3s,opacity .6s}
 #mus:hover{background:#35295a}
 #mus i{width:3px;height:18px;border-radius:3px;background:var(--ink);transform:scaleY(.3)}
 #mus i:nth-child(2){transform:scaleY(.75)}#mus i:nth-child(3){transform:scaleY(.5)}
@@ -228,7 +231,7 @@ html:has(#rd[open],#view[open]){overflow:hidden;scrollbar-gutter:stable}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>
-<nav id="nav" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lg"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#ffb27a"/><stop offset="1" stop-color="#ffb27a00"/></radialGradient></defs><g transform="translate(20 20) rotate(-22) scale(1 .62)" fill="none" stroke-linecap="round"><path d="M3-2C10-6 15 2 9 9 3 15-9 14-15 6" stroke="#ffc08c" stroke-width="2.4"/><path d="M-3 2C-10 6-15-2-9-9-3-15 9-14 15-6" stroke="#c9b6ff" stroke-width="2.4"/><circle r="8" fill="url(#lg)"/></g><g fill="#fff"><circle cx="4" cy="12" r="1"/><circle cx="36" cy="27" r="1.200"/><circle cx="31" cy="6" r=".8"/></g></svg><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
+<nav id="nav" class="ngam" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lg"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#ffb27a"/><stop offset="1" stop-color="#ffb27a00"/></radialGradient></defs><g transform="translate(20 20) rotate(-22) scale(1 .62)" fill="none" stroke-linecap="round"><path d="M3-2C10-6 15 2 9 9 3 15-9 14-15 6" stroke="#ffc08c" stroke-width="2.4"/><path d="M-3 2C-10 6-15-2-9-9-3-15 9-14 15-6" stroke="#c9b6ff" stroke-width="2.4"/><circle r="8" fill="url(#lg)"/></g><g fill="#fff"><circle cx="4" cy="12" r="1"/><circle cx="36" cy="27" r="1.200"/><circle cx="31" cy="6" r=".8"/></g></svg><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
 <main>
 <section class="hero" id="dau-trang"><div class="in">
 <h1 id="h1">Cường xin chào!</h1>
@@ -463,7 +466,7 @@ function layName(s,bw,fs){const W1=s.split(/\s+/).filter(Boolean).map(letters);n
 function nameSky(t){const s=h1e.textContent.trim(),b=h1e.getBoundingClientRect(),bw=h1e.parentElement.clientWidth-parseFloat(getComputedStyle(h1e.parentElement).paddingLeft)*2;const fs=parseFloat(getComputedStyle(h1e).fontSize);
  if(s!==nm.s||bw!==nm.bw||fs!==nm.fs||W!==nm.W){const old=nm.s;layName(s,bw,fs);if(old!==s)n0=t}
  if(!nm.ok||b.bottom<-80||!b.width)return;
- const al=Math.max(0,1-Math.min(1,scrollY/innerHeight)*1.35)*(1-F),X0=b.left+2-sx*5,Y0=(b.top+b.bottom)/2+nm.u*(4-(nm.n-1)*6.500)-sy*4,seg=still?1e9:(t-n0)*nm.len/3.6,run=(t*9)%(nm.len+60);if(al<=0)return;
+ const al=Math.max(0,1-Math.min(1,scrollY/innerHeight)*3.6)*(1-F),X0=b.left+2-sx*5,Y0=(b.top+b.bottom)/2+nm.u*(4-(nm.n-1)*6.500)-sy*4,seg=still?1e9:(t-n0)*nm.len/3.6,run=(t*9)%(nm.len+60);if(al<=0)return;
  x.save();x.lineCap=x.lineJoin='round';const near=(X,Y)=>{const d=(X-px)**2+(Y-py)**2;return Math.exp(-d/9000)};
  x.beginPath();for(const k of nm.S){let m=0;for(let i=0;i<k.p.length;i++){const q=k.p[i],a=Math.min(1,seg-k.at-i+1);if(a<=0)break;const w=near(X0+q.x,Y0+q.y),X=X0+q.x+Math.sin(t*.9+q.f)*.7+(X0+q.x-px)*w*.10,Y=Y0+q.y+Math.cos(t*.8+q.f)*.7+(Y0+q.y-py)*w*.10;q.X=X;q.Y=Y;q.w=w;if(!i)x.moveTo(X,Y);else{const o=k.p[i-1];x.lineTo(o.X+(X-o.X)*a,o.Y+(Y-o.Y)*a)}q.a=a}}
  x.strokeStyle='rgb(190,205,255)';x.globalAlpha=.13*al;x.lineWidth=nm.u*.85;x.stroke();x.strokeStyle='rgb(255,246,232)';x.globalAlpha=.8*al;x.lineWidth=Math.max(1.100,nm.u*.17);x.stroke();
@@ -978,10 +981,11 @@ $('n-ds').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;co
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was&&!still)requestAnimationFrame(loop)}).observe(c);
  const loop=t=>{paint(t);if(on&&!still)requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 // hai trang: trang chủ và trang câu chuyện, chuyển bằng #cau-chuyen nên nút quay lại của trình duyệt vẫn dùng được
-const bar=()=>{const c=window.trang==='chuyen';$('nav').classList.toggle('on',scrollY>(c?20:innerHeight*.6));if(!c){const a=document.querySelector('#nav a[href="#gioi-thieu"]');scrollY>innerHeight*.5?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}};
-let ys=scrollY;const hideNav=()=>{const y=Math.max(0,scrollY),d=y-ys;if(y<70)$('nav').classList.remove('an');else if(d>6)$('nav').classList.add('an');else if(d<-6)$('nav').classList.remove('an');if(Math.abs(d)>6||y<70)ys=y};
+const bar=()=>{const c=window.trang==='chuyen';$('nav').classList.toggle('on',scrollY>(c?20:innerHeight*.6));$('nav').classList.toggle('ngam',!c&&scrollY<innerHeight*.26);if(!c){const a=document.querySelector('#nav a[href="#gioi-thieu"]');scrollY>innerHeight*.5?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('nav').classList.toggle('ro',e.clientY<96)},{passive:true});document.documentElement.addEventListener('mouseleave',()=>$('nav').classList.remove('ro'));
+let ys=scrollY;const hideNav=()=>{const y=Math.max(0,scrollY),d=y-ys;if(y<70||window.trang==='chu')$('nav').classList.remove('an');else if(d>6)$('nav').classList.add('an');else if(d<-6)$('nav').classList.remove('an');if(Math.abs(d)>6||y<70)ys=y};
 addEventListener('scroll',bar,{passive:true});addEventListener('scroll',hideNav,{passive:true});
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const h=document.querySelector('.hero .in'),k=Math.min(1,scrollY/innerHeight);if(window.trang==='chu'&&scrollY<innerHeight*1.2){h.style.transform=`translateY(${scrollY*.32}px)`;h.style.opacity=1-k*1.35}},{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const h=document.querySelector('.hero .in'),k=Math.min(1,scrollY/innerHeight);if(window.trang==='chu'&&scrollY<innerHeight*1.2){h.style.transform=`translateY(${scrollY*.32}px)`;h.style.opacity=Math.max(0,1-k*3.6);h.style.visibility=k*3.6<1?'':'hidden'}},{passive:true});
 function route(){
  hideR();
  const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';if(log&&was&&was!=='chuyen')hien(true);
