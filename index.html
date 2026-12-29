@@ -612,7 +612,7 @@ function go(key,url){
  play=!!key;if(!key)return;
  if(PC[key]){now={key,p:PC[key],bus:ac.createGain(),dry:ac.createGain(),src:[]};now.bus.gain.value=now.dry.gain.value=0;now.bus.connect(initN.in);now.dry.connect(mg);fade(now.bus,PC[key].v||1.2,.5);fade(now.dry,1,.9);now.p.s?.();stp=0;nx=t+.1;timer=setInterval(sched,60);return}
  const me=now={key,file:true};el.volume=1;
- Promise.all([url,old?.file?new Promise(a=>setTimeout(a,600)):0]).then(([u])=>{if(now!==me)return;if(!u)throw Error('không có tệp');el.src=u;el.loop=true;if(key==='nen')el.currentTime=nenT;return el.play()}).then(()=>{if(now===me){me.ok=true;fg2.gain.cancelScheduledValues(ac.currentTime);fg2.gain.setTargetAtTime(key==='nen'?.3:.5,ac.currentTime,.5)}})
+ Promise.all([url,old?.file?new Promise(a=>setTimeout(a,600)):0]).then(([u])=>{if(now!==me)return;if(!u)throw Error('không có tệp');el.src=u;el.loop=true;if(key==='nen')el.currentTime=nenT;return el.play()}).then(()=>{if(now===me){me.ok=true;fg2.gain.cancelScheduledValues(ac.currentTime);fg2.gain.setTargetAtTime(key==='nen'?.3:.5,ac.currentTime,key==='nen'?1.2:.5)}})
  .catch(e=>{if(now===me&&e.name!=='AbortError'){now=null;play=false;window.nhac.hong?.(key,e)}})}
 window.nhac={go,PC,init:initN,get key(){return now?.key||null}};
 // rời tab thì nhạc tạm ngừng, quay lại thì phát tiếp
@@ -760,7 +760,11 @@ nhac.hong=(k,e)=>{urls.delete(k);if(e.name==='NotAllowedError'){pick=null;nOn=fa
  if($('cd').open){nTry=null;bad.delete(k);$('c-msg').textContent='Chưa phát được bản nhạc này. Hãy thử lại hoặc chọn bản khác.';drawC()}
  else document.querySelectorAll('.song').forEach(b=>{const p=posts.find(v=>v.id===b.closest('article').dataset.id);if(p?.song?.id===k&&bad.has(k))b.querySelector('span').textContent='Chưa mở được, thử lại'});
  tune()};
-$('mus').onclick=()=>{nhac.init();nOn=!nOn;pick=null;if(nOn){offs.clear();bad.clear()}tune()};
+$('mus').onclick=()=>{nhac.init();nOn=!nOn;pick=null;if(nOn){offs.clear();bad.clear()}try{nOn?localStorage.removeItem('tat-nhac'):localStorage.setItem('tat-nhac',1)}catch{}tune()};
+// trình duyệt không cho tự phát tiếng lúc mở trang, nên nhạc nổi lên ở lần bấm đầu tiên; ai đã tắt thì thôi
+addEventListener('click',function dau(e){if(!e.isTrusted||$('cd').open||$('ld').open||e.target.closest?.('#login,#adm,dialog:not(#rd)'))return;
+ removeEventListener('click',dau);let tat=null;try{tat=localStorage.getItem('tat-nhac')}catch{}
+ if(tat||nOn||pick||nhac.key||e.target.closest?.('#mus,.song,[data-yt],.yt,video'))return;nhac.init();nOn=true;tune()});
 let tT=0;const later=()=>{clearTimeout(tT);tT=setTimeout(tune,280)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);
 const usedS=id=>posts.some(p=>p.song?.id===id)||draft?.song?.id===id;
 const sweep=()=>{ups=ups.filter(s=>{if(s.id.startsWith('nhac:'))return false;if(!usedS(s.id)){drop([s.id]);return false}return true})};
