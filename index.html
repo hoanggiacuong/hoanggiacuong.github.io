@@ -742,7 +742,7 @@ const urlS=id=>{if(!urls.has(id))urls.set(id,store.picUrl(id));return urls.get(i
 let nOn=false,pick=null,nTry=null,offs=new Set,bad=new Set,ups=[],nowP=null;
 const seen=id=>$('rd').open?$('rd').dataset.id===id:[...$('posts').querySelectorAll('article')].some(a=>{if(a.dataset.id!==id)return false;const r=a.getBoundingClientRect();return r.bottom>70&&r.top<innerHeight-40});
 // nhạc nền mặc định là tệp nhac-nen.mp3, không mở được thì dùng bản trình duyệt tự chơi
-const NEN='https://hoanggiacuong.github.io/nhac-nen.mp3?v=3',nen=()=>bad.has('nen')?'nen0':'nen';
+const NEN='https://hoanggiacuong.github.io/nhac-nen.mp3?v=4',nen=()=>bad.has('nen')?'nen0':'nen';
 function tune(){
  const S=id=>{const s=posts.find(p=>p.id===id)?.song;return s&&!bad.has(s.id)?s:null};let id=null,s=null,k=null;
  if(pick&&(window.trang!=='chuyen'||!seen(pick)))pick=null;const rd=$('rd').open?$('rd').dataset.id:null;
