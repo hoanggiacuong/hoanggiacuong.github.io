@@ -233,7 +233,7 @@ html:has(#rd[open],#view[open]){overflow:hidden;scrollbar-gutter:stable}
 .rh{flex:none;display:flex;align-items:center;justify-content:center;min-height:62px;padding:8px 64px;border-bottom:1px solid #ffffff1f;position:relative}
 #rt{font-size:clamp(19px,1.8vw,21px);text-align:center;text-wrap:balance}
 #r-x{position:absolute;right:10px;top:9px;width:44px;height:44px;border-radius:50%;background:var(--field);display:grid;place-items:center}#r-x:hover{background:#35295a}#r-x svg{width:22px}
-.rb{min-height:0;display:flex;flex-direction:column}
+.rb{min-height:0;display:flex;flex-direction:column;position:relative}.rh>div,.rb header>div:not(.act){text-shadow:0 0 3px #100c2c,0 1px 6px #100c2c,0 0 14px #100c2c}#rd header time{color:#e9e0ef}#rq{position:absolute;left:0;top:0;width:100%;height:137px;pointer-events:none;filter:blur(3px);opacity:.72;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
 .rs{overflow-y:auto;overscroll-behavior:contain;min-height:0;outline:0;padding:14px 0 env(safe-area-inset-bottom)}
 #posts article{cursor:pointer}#posts article video{cursor:auto}
 .rb article{display:flex;flex-direction:column;min-height:0;margin:0;border-radius:0;background:none;animation:none}.rb article::after{content:none}.rb header{flex:none;padding:10px 20px 12px;border-bottom:1px solid #ffffff1f}.rh{border:0!important}.rb header>svg,.rb .ava{width:46px;height:46px}
@@ -316,7 +316,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 </form></dialog>
 <dialog id="dd" aria-labelledby="dt"><form method="dialog"><h2 id="dt">Xoá bài này?</h2><p>Bài viết cùng ảnh, video trong bài sẽ mất hẳn, không lấy lại được.</p><p class="msg" id="d-msg" role="alert"></p><div class="end"><button class="btn line">Giữ lại</button><button type="button" class="btn" id="d-ok">Xoá bài</button></div></form></dialog>
 <dialog id="nd" aria-labelledby="nt"><form method="dialog"><h2 id="nt">Lời nhắn chờ duyệt</h2><p class="who">Duyệt rồi thì mọi người mới thấy.</p><div id="n-ds"></div><p class="msg" id="n-msg" role="alert"></p><div class="end"><button class="btn line">Đóng</button></div></form></dialog>
-<dialog id="rd" aria-labelledby="rt"><div class="rh"><div><h2 id="rt"></h2><p class="note" id="rn"></p></div><button id="r-x" aria-label="Đóng bài viết" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="rb" id="rb"></div></dialog>
+<dialog id="rd" aria-labelledby="rt"><canvas id="rq" width="240" height="60" aria-hidden="true"></canvas><div class="rh"><div><h2 id="rt"></h2><p class="note" id="rn"></p></div><button id="r-x" aria-label="Đóng bài viết" title="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="rb" id="rb"></div></dialog>
 <dialog id="view" aria-label="Xem ảnh"><button aria-label="Đóng ảnh"><img alt="Ảnh trong bài viết"><p></p></button><button id="v-x" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></dialog>
 
 <script id="fs" type="x-shader/x-fragment">
@@ -1006,6 +1006,15 @@ $('n-ds').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;co
  for(let i=0;i<120;i++){const a=i/120*Math.PI*2+t*.00006,w=Math.cos(a)**2,b=B[Math.round(Math.abs((i/120*4)%2-1)*15)]||0,l=R*(.025+.30*b*(.55+.45*Math.sin(i*2.3+t*.0012)));g.strokeStyle=G[Math.round(w*8)];g.beginPath();g.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.lineTo(R+Math.cos(a)*(r+l),R+Math.sin(a)*(r+l));g.stroke()}};
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was&&!still)requestAnimationFrame(loop)}).observe(c);
  const loop=t=>{paint(t);if(on&&!still)requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+// cực quang ở phần đầu trang đọc bài (tiêu đề và tên), không lan xuống chữ để dễ tập trung: mỗi dải nghe một phần âm thanh như cực quang ngoài trời; chỉ vẽ khi trang đang mở
+{const c=$('rq'),g=c.getContext('2d'),W=240,H=60,still=matchMedia('(prefers-reduced-motion:reduce)').matches,tia=document.createElement('canvas');tia.width=1;tia.height=64;
+ {const k=tia.getContext('2d'),m=k.createLinearGradient(0,0,0,64);m.addColorStop(0,'rgba(184,72,242,0)');m.addColorStop(.45,'rgba(150,96,236,.42)');m.addColorStop(.85,'rgba(48,226,176,.85)');m.addColorStop(.97,'rgba(120,255,214,1)');m.addColorStop(1,'rgba(48,226,176,0)');k.fillStyle=m;k.fillRect(0,0,1,64)}
+ const ve=t=>{const B=scene.bands;g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(let k=0;k<3;k++)for(let i=0;i<W;i++){const x=i/W,f=Math.abs((x*.9+k*.31)%1*2-1)*14.99,b=B[f|0]+(B[Math.min(15,(f|0)+1)]-B[f|0])*(f%1),y=H*(.62+.15*k)+H*.07*Math.sin(x*5.2+t*.32+k*2.1)+H*.03*Math.sin(x*14-t*.45+k),
+   v=.5+.28*Math.sin(x*43+t*.7+k*4)+.22*Math.sin(x*91-t*1.1+k*2),h=H*(.26+.62*b)*(.75+.25*v);g.globalAlpha=Math.min(.42,(.12+.26*b+.3*b*b)*(.5+.5*v));g.drawImage(tia,i,y-h,1,h)}
+  g.globalCompositeOperation='source-over';g.globalAlpha=1};
+ let chay=0,l=0;const cao=()=>{const h=$('rb').querySelector('header');if(h)c.style.height=h.getBoundingClientRect().bottom-$('rd').getBoundingClientRect().top+'px'},vong=n=>{if(!$('rd').open){chay=0;return}if(n-l>30){l=n;cao();ve(n/1000)}requestAnimationFrame(vong)};
+ new MutationObserver(()=>{if(!$('rd').open||chay)return;if(still){cao();return ve(12)}chay=1;requestAnimationFrame(vong)}).observe($('rd'),{attributes:true,attributeFilter:['open']})}
 // hai trang: trang chủ và trang câu chuyện, chuyển bằng #cau-chuyen nên nút quay lại của trình duyệt vẫn dùng được
 const bar=()=>{const c=window.trang==='chuyen';$('nav').classList.toggle('on',scrollY>(c?20:innerHeight*.6));$('nav').classList.toggle('ngam',!c&&scrollY<innerHeight*.26);if(!c){const a=document.querySelector('#nav a[href="#gioi-thieu"]');scrollY>innerHeight*.5?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('nav').classList.toggle('ro',e.clientY<96)},{passive:true});document.documentElement.addEventListener('mouseleave',()=>$('nav').classList.remove('ro'));
