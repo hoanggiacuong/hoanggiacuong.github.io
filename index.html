@@ -123,7 +123,7 @@ article header{display:flex;gap:12px;align-items:center;padding:18px 20px 12px;f
 article header>svg{width:46px;height:46px;flex:none}
 article header>div:not(.act){flex:1 1 170px;line-height:1.4}
 article time,.who{font-size:14px;color:var(--dim)}article header strong{font-size:16.5px}
-.act{display:flex}
+.act{display:flex}.ghim{display:flex;align-items:center;gap:6px;padding:14px 22px 0;margin-bottom:-6px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--fire)}.ghim svg{width:15px;height:15px;transform:rotate(35deg)}
 .act button{min-height:44px;padding:0 11px;font-size:16px;font-weight:500;color:var(--dim);border-radius:10px}
 .act button:hover{background:var(--field);color:var(--ink)}
 .song{display:flex;align-items:center;gap:9px;flex:none;min-width:46px;min-height:46px;padding:6px;border-radius:99px;background:linear-gradient(100deg,#2a2358,#4a2b5c);box-shadow:inset 0 0 0 1px #dfe4ff40;font-size:16px;text-align:left;transition:box-shadow .4s,background .4s}
@@ -696,8 +696,8 @@ const cloudStore=()=>{
   async owner(){return(await lay()).chu},
   async login(matkhau){const d=await gui('/dang-nhap','POST',{matkhau});phien=d.phien;try{localStorage.setItem('phien',phien)}catch{}return true},
   async logout(){quen()},
-  async posts(){return(await lay()).bai.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:')),caps={};a.forEach(i=>{const m=/^cap:([^|]+)\|([^]*)$/.exec(i);if(m)caps[m[1]]=m[2]});return{...p,text:body,caps,mute:a.includes('tat:nhan'),note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:|cap:|tat:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
-  async savePost({text,song,note,caps,mute,...p}){await gui('/bai','PUT',{...p,body:text,pics:[...p.pics,...p.pics.filter(i=>caps?.[i]).map(i=>'cap:'+i+'|'+caps[i]),...(note?['ta:'+note]:[]),...(mute?['tat:nhan']:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]})},
+  async posts(){return(await lay()).bai.map(({body,...p})=>{const a=p.pics||[],id=a.find(i=>/^(nhac:|s)/.test(i)),n=a.find(i=>i.startsWith('ten:')),t=a.find(i=>i.startsWith('ta:')),caps={};a.forEach(i=>{const m=/^cap:([^|]+)\|([^]*)$/.exec(i);if(m)caps[m[1]]=m[2]});return{...p,text:body,caps,mute:a.includes('tat:nhan'),pin:+(a.find(i=>i.startsWith('ghim:'))||'').slice(5)||0,note:t?t.slice(3):'',pics:a.filter(i=>!/^(nhac:|s|ten:|ta:|cap:|tat:|ghim:)/.test(i)),song:id?{id,name:n?n.slice(4):''}:null}})},
+  async savePost({text,song,note,caps,mute,pin,...p}){await gui('/bai','PUT',{...p,body:text,pics:[...p.pics,...p.pics.filter(i=>caps?.[i]).map(i=>'cap:'+i+'|'+caps[i]),...(note?['ta:'+note]:[]),...(mute?['tat:nhan']:[]),...(pin?['ghim:'+pin]:[]),...(song?[song.id,...(song.name?['ten:'+song.name]:[])]:[])]})},
   async delPost(id){await goi('/bai/'+encodeURIComponent(id),'DELETE')},
   async profile(){return(await lay()).gioithieu},
   async saveProfile(d){await gui('/gioi-thieu','PUT',d)},
@@ -796,13 +796,14 @@ const rich=t=>t.split(/(https?:\/\/[^\s<>"']+)/).map((v,i)=>i%2?`<a href="${esc(
 const DAU=/(\[(?:ảnh|video) \d+\])/,soD=d=>+/\d+/.exec(d)[0];
 // chỗ bỏ ảnh hay link ra (đánh dấu bằng \x01) thì chỉ giữ khoảng trống dài hơn ở hai bên, còn lại giữ đúng số dòng đã gõ
 const rut=s=>s.replace(/\n*(?:\x01\n*)+/g,m=>(m.match(/\n+/g)||['']).reduce((a,b)=>b.length>a.length?b:a)).trim();
+const GHIM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4v2h-5v6l-1 1-1-1v-6H6v-2l4-4z" fill="currentColor"/></svg>';
 function card(p,o){
  const k=M[p.mood]?p.mood:'',m=M[k]||['','','',0,'#17153f,#5b4391'],raw=p.text||'',yt=[...new Set([...raw.matchAll(YT)].map(v=>v[1]))],pics=p.pics||[],t0=rut(raw.replace(YT,'\x01')),giua=new Set,t=rut(t0.split(DAU).map((v,i)=>{const f=i%2&&pics[soD(v)-1];if(f)giua.add(f);return f?'\x01':v}).join('')),smp=SAMPLE.includes(p),cap=i=>p.caps?.[i]?`<figcaption>${esc(p.caps[i])}</figcaption>`:'',nt=p.note&&!o?`<p class="note">${esc(p.note)}</p>`:'';
  const big=!pics.length&&!yt.length&&!/https?:/.test(t)&&!p.title&&t.length<=130&&t.split('\n').length<5,long=!big&&(t.length>260||t.split('\n').length>4),ph=pics.filter(i=>!isV(i)&&!(o&&giua.has(i))),shown=o||ph.length<5?ph:ph.slice(0,4),rest=ph.length-shown.length;
  // trang đọc thì đặt ảnh, video vào đúng chỗ; ngoài danh sách thì gom xuống dưới như cũ
  const phim=(i,g)=>`<figure class="${g===true?'giua':'vf'}"><video class="vid" data-i="${esc(i)}" controls playsinline preload="metadata"></video>${cap(i)}</figure>`;let than='';
  if(o&&giua.size){let gom='';const xa=()=>{const v=gom.replace(/^\n{1,2}/,'').replace(/\n{1,2}$/,'');gom='';if(v)than+=`<p class="body">${rich(v.endsWith('\n')?v+'\u200b':v)}</p>`};t0.split(DAU).forEach((v,k)=>{const i=k%2&&pics[soD(v)-1];if(!i){gom+=v;return}xa();than+=isV(i)?phim(i,true):`<figure class="giua"><button data-pic="${esc(i)}" aria-label="Xem ảnh lớn"><img data-i="${esc(i)}" alt="${esc(p.caps?.[i]||'')}"></button>${cap(i)}</figure>`});xa()}
- return `<article data-id="${esc(p.id)}"${o?'':' tabindex="0"'}><header>${k||!prof?.pic?orb(k||'nho'):`<img class="ava" data-i="${esc(prof.pic)}" alt="">`}<div>${p.title&&!o?`<h3>${esc(p.title)}</h3>${nt}<span class="who">${esc(prof?.name||DEF.name)}, </span>`:`<strong>${esc(prof?.name||DEF.name)}</strong>${k?` <span class="who">đang thấy ${m[0].toLowerCase()}</span>`:''}${nt||'<br>'}`}<time>${smp?'bài mẫu':esc(p.title&&!o?when(p.at).toLowerCase():when(p.at))}${p.title&&!o&&k?', đang thấy '+m[0].toLowerCase():''}${p.priv?', chỉ mình tôi':''}</time></div>${p.song?`<button class="song" data-do="song" aria-label="Nhạc của bài này" aria-pressed="${nowP===p.id}">${NOT}<span></span><i></i><i></i><i></i></button>`:''}${edit&&!smp&&p.id!=='xem'?'<div class="act"><button data-do="edit">Sửa</button><button data-do="del">Xoá</button></div>':''}</header>${
+ return `<article data-id="${esc(p.id)}"${o?'':' tabindex="0"'}>${p.pin&&!o?`<p class="ghim">${GHIM}Đã ghim</p>`:''}<header>${k||!prof?.pic?orb(k||'nho'):`<img class="ava" data-i="${esc(prof.pic)}" alt="">`}<div>${p.title&&!o?`<h3>${esc(p.title)}</h3>${nt}<span class="who">${esc(prof?.name||DEF.name)}, </span>`:`<strong>${esc(prof?.name||DEF.name)}</strong>${k?` <span class="who">đang thấy ${m[0].toLowerCase()}</span>`:''}${nt||'<br>'}`}<time>${smp?'bài mẫu':esc(p.title&&!o?when(p.at).toLowerCase():when(p.at))}${p.title&&!o&&k?', đang thấy '+m[0].toLowerCase():''}${p.priv?', chỉ mình tôi':''}</time></div>${p.song?`<button class="song" data-do="song" aria-label="Nhạc của bài này" aria-pressed="${nowP===p.id}">${NOT}<span></span><i></i><i></i><i></i></button>`:''}${edit&&!smp&&p.id!=='xem'?`<div class="act"><button data-do="ghim" aria-pressed="${!!p.pin}">${p.pin?'Bỏ ghim':'Ghim'}</button><button data-do="edit">Sửa</button><button data-do="del">Xoá</button></div>`:''}</header>${
  than?than:big?`<p class="big" style="background:linear-gradient(150deg,${m[4]})">${esc(t)}</p>`:t?`<p class="body${long&&!o?' cut':''}">${rich(t)}</p>`:''}${
  long&&!o?`<button class="more" data-do="more">Xem thêm</button>`:''}${
  yt.map(i=>`<button class="yt" data-yt="${i}" aria-label="Phát video YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${i}/hqdefault.jpg" alt=""><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#ffb27a"/><path d="M29 22l24 14-24 14z" fill="#1c0b18"/></svg></button>`).join('')}${
@@ -814,7 +815,7 @@ const itDong=matchMedia('(prefers-reduced-motion:reduce)').matches,daHien=new Se
 const hien=lai=>{if(itDong)return;hienIO.disconnect();const L=[...$('posts').querySelectorAll('article')],co=new Set(L.map(a=>a.dataset.id));daHien.forEach(i=>{if(lai||!co.has(i))daHien.delete(i)});L.forEach(a=>{if(!daHien.has(a.dataset.id)){a.classList.add('cho');hienIO.observe(a)}})};
 function draw(){draw0();tune()}
 function draw0(){
- const mine=posts.filter(p=>edit||!p.priv).sort((a,b)=>b.at-a.at),A=mine.length||CLOUD?mine:SAMPLE,n={};A.forEach(p=>n[p.mood]=(n[p.mood]||0)+1);
+ const mine=posts.filter(p=>edit||!p.priv).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.at-a.at),A=mine.length||CLOUD?mine:SAMPLE,n={};A.forEach(p=>n[p.mood]=(n[p.mood]||0)+1);
  if(mood&&!n[mood])mood='';
  $('moods').innerHTML=Object.keys(M).filter(k=>n[k]).map(k=>`<button data-m="${k}" aria-pressed="${mood===k}">${orb(k)}${M[k][0]} (${n[k]})</button>`).join('');
  $('write').hidden=!edit||state!=='ok';$('write').innerHTML=orb('biet')+`<span>${draft?'Viết tiếp bản nháp đang dở':'Hôm nay bạn thấy thế nào?'}</span>`;
@@ -891,7 +892,7 @@ $('cf').oninput=e=>{grow();keep();if(e.target===$('c-text'))nutDat()};$('c-x').o
 $('cf').onsubmit=async e=>{e.preventDefault();if(upN)return;read();
  if(!cur.text.trim()&&!cur.title.trim()&&!cur.pics.length){$('c-msg').textContent='Viết vài chữ hoặc thêm ảnh, video đã nhé.';return}
  const at=orig&&(orig.date||'')===cur.date?orig.at:cur.date?new Date(cur.date+'T12:00').getTime():Date.now();
- const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),note:cur.note.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,mute:!!cur.mute,date:cur.date,pics:[...cur.pics],caps:Object.fromEntries(cur.pics.map(i=>[i,(cur.caps[i]||'').trim()]).filter(c=>c[1])),song:cur.song,at};
+ const d={id:orig?.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cur.title.trim(),note:cur.note.trim(),text:cur.text.trim(),mood:cur.mood,priv:!!cur.priv,mute:!!cur.mute,pin:orig?.pin||0,date:cur.date,pics:[...cur.pics],caps:Object.fromEntries(cur.pics.map(i=>[i,(cur.caps[i]||'').trim()]).filter(c=>c[1])),song:cur.song,at};
  $('c-ok').disabled=true;$('c-msg').textContent='';
  try{await store.savePost(d);posts=[...posts.filter(p=>p.id!==d.id),d];if(orig)drop([...new Set([...(orig.pics||[]),...extra])].filter(i=>!d.pics.includes(i)));else{draft=null;try{localStorage.removeItem('nhap')}catch{}}
   if(!orig)page=1;orig=null;cur=blank();nTry=null;sweep();$('cd').close();mood='';q=$('q').value='';draw()}
@@ -920,6 +921,7 @@ $('posts').onclick=$('rb').onclick=e=>{const y=e.target.closest('[data-yt]');if(
  if(a==='viet')return shutR();
  if(a==='song'&&id==='xem'){nhac.init();nTry=nTry?null:cur.song;tune();b.setAttribute('aria-pressed',!!nTry);return}
  if(a==='song'){if(!p?.song)return;nhac.init();if(nowP===id){offs.add(id);pick=null}else{if(bad.delete(p.song.id))b.querySelector('span').textContent='';offs.delete(id);pick=id}tune();return}
+ if(a==='ghim'&&p){b.disabled=true;const m={...p,pin:p.pin?0:Date.now()};store.savePost(m).then(()=>{posts=posts.map(v=>v.id===m.id?m:v);page=1;draw();document.querySelectorAll('.rb [data-do=ghim]').forEach(g=>{g.disabled=false;g.textContent=m.pin?'Bỏ ghim':'Ghim';g.setAttribute('aria-pressed',!!m.pin)})}).catch(()=>{b.disabled=false;b.textContent='Chưa được, thử lại'});return}
  if(a==='new')compose();if(a==='retry')load();if(a==='clear'){mood='';q=$('q').value='';draw()}if(a==='more')readP(id);
  if((a==='edit'||a==='del')&&p)shutR();if(a==='edit'&&p)compose(p);if(a==='del'&&p){delP=p;$('d-msg').textContent='';$('dd').showModal()}};
 document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;quiet();document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause())},true);
