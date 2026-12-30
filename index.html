@@ -56,12 +56,12 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .logo .gal{position:relative;width:50px;height:50px;flex:none;overflow:visible;padding:0;animation:gmo 1.6s cubic-bezier(.2,1.2,.35,1) both}
 /* đĩa thiên hà nghiêng trong không gian: cánh tay quay, sóng sáng loang ra từ lõi, hai ngôi sao bay quanh; rê chuột thì quay mặt về phía người xem */
 .gal .dia{position:absolute;inset:0;transform:rotate(-20deg) scaleY(.58);transition:transform .9s cubic-bezier(.3,1.3,.4,1)}.logo:is(:hover,:focus-visible) .dia{transform:rotate(0deg) scaleY(1)}
-.gal img{display:block;width:100%;height:100%;animation:gq 9s linear infinite;filter:saturate(1.15) brightness(1.12)}
-.gal b{position:absolute;inset:6%;border-radius:50%;border:1.5px solid #ffd9a8;box-shadow:0 0 6px #ff9ad5;animation:gs 4.5s ease-out infinite}
+.gal img{display:block;width:100%;height:100%;animation:gq 9s linear infinite;filter:brightness(1.12)}
+.gal b{position:absolute;inset:6%;border-radius:50%;border:1px solid #d9c3e6;box-shadow:0 0 5px #8f7cc4;animation:gs 4.5s ease-out infinite}
 .gal u{position:absolute;inset:-7%;animation:gq 3.6s linear infinite}.gal u+u{inset:9%;animation-duration:2.4s;animation-delay:-1.1s}
-.gal u::before{content:'';position:absolute;left:50%;top:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1.5px #9fd0ff}.gal u+u::before{width:3px;height:3px;box-shadow:0 0 5px 1.5px #ffc38a}
-.gal em{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(#fff,#ffdf9e 35%,#ff9f5a66 60%,#ff9f5a00 72%);animation:gl 2.2s ease-in-out infinite alternate}
-@keyframes gq{to{transform:rotate(-360deg)}}@keyframes gs{0%{transform:scale(.1);opacity:0}12%{opacity:.9}55%,100%{transform:scale(1.15);opacity:0}}@keyframes gl{from{transform:scale(.72);opacity:.75}to{transform:scale(1.15);opacity:1}}@keyframes gmo{from{transform:scale(0) rotate(300deg);opacity:0}}
+.gal u::before{content:'';position:absolute;left:50%;top:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #a9b4e0}.gal u+u::before{width:3px;height:3px;box-shadow:0 0 4px 1px #dcb898}
+.gal em{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(#fff6e6,#f3d3a6 32%,#c98f7a55 60%,#c98f7a00 72%);animation:gl 2.2s ease-in-out infinite alternate}
+@keyframes gq{to{transform:rotate(-360deg)}}@keyframes gs{0%{transform:scale(.1);opacity:0}12%{opacity:.5}55%,100%{transform:scale(1.15);opacity:0}}@keyframes gl{from{transform:scale(.72);opacity:.75}to{transform:scale(1.15);opacity:1}}@keyframes gmo{from{transform:scale(0) rotate(300deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gal,.gal *{animation:none!important}.gal b{display:none}}
 #mus{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,box-shadow .3s,opacity .6s}
 #mus:hover{background:#35295a}
@@ -94,13 +94,13 @@ h1 span{display:inline-block;animation:in 1.6s cubic-bezier(.2,.7,.2,1) backward
 .me .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
 .port{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto}
 .port canvas{position:absolute;inset:0;width:100%;height:100%}
-#face{position:absolute;inset:20%;border-radius:50%;overflow:hidden;background:#1b1436}
+#face{position:absolute;inset:17.6%;border-radius:50%;overflow:hidden;background:#1b1436}
 #face>*{width:100%;height:100%;object-fit:cover;display:block}
-/* bong bóng vũ trụ: trôi bồng bềnh, một vệt sáng lướt qua mặt */
-#face:has(.bb){background:none;box-shadow:0 0 38px 2px #b77bff55;animation:troi 7s ease-in-out infinite alternate}#face .bb{animation:lac 11s ease-in-out infinite alternate}
-#face:has(.bb)::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,#fff0 42%,#ffffff4d 50%,#fff0 58%) 0/300% 100%;animation:luot 6.5s ease-in-out infinite;pointer-events:none}
-@keyframes troi{from{transform:translateY(-2.2%) scale(1.01,.99)}to{transform:translateY(2.2%) scale(.99,1.01)}}@keyframes lac{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@keyframes luot{0%,35%{background-position:120% 0}100%{background-position:-20% 0}}
-@media(prefers-reduced-motion:reduce){#face:has(.bb),#face .bb,#face:has(.bb)::after{animation:none}}
+/* phi hành gia: trôi bồng bềnh, đầu nghiêng nhẹ theo nhạc, một vệt sáng lướt qua */
+#face:has(.bb){background:none;box-shadow:0 0 34px 0 #9a78c838,0 0 2px #b9a2d880}.port:has(.bb){animation:troi 7s ease-in-out infinite alternate}#face .bb{animation:lac 11s ease-in-out infinite alternate}
+#face:has(.bb)::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,#fff0 42%,#dfe8ff24 50%,#fff0 58%) 0/300% 100%;animation:luot 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes troi{from{transform:translateY(-2.2%) scale(1.01,.99)}to{transform:translateY(2.2%) scale(.99,1.01)}}@keyframes lac{from{transform:scale(1.04) rotate(-3deg)}to{transform:scale(1.04) rotate(3deg)}}@keyframes luot{0%,35%{background-position:120% 0}100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.port:has(.bb),#face .bb,#face:has(.bb)::after{animation:none}}
 .bio{white-space:pre-line;margin:18px 0 28px;font-size:18px;max-width:34em;overflow-wrap:anywhere}
 dl{margin:0 0 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 dt{color:var(--fire);font-size:16px}dd{margin:0;font-weight:600;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
@@ -248,7 +248,7 @@ html:has(#rd[open],#view[open]){overflow:hidden;scrollbar-gutter:stable}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>
-<nav id="nav" class="ngam" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><span class="gal" aria-hidden="true"><i class="dia"><img src="thien-ha.webp" alt="" width="50" height="50"><b></b><u></u><u></u></i><em></em></span><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
+<nav id="nav" class="ngam" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><span class="gal" aria-hidden="true"><i class="dia"><img src="thien-ha-tram.webp" alt="" width="50" height="50"><b></b><u></u><u></u></i><em></em></span><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
 <main>
 <section class="hero" id="dau-trang"><div class="in">
 <h1 id="h1">Cường xin chào!</h1>
@@ -802,7 +802,7 @@ function drawP(){
  document.querySelectorAll('[data-p]:not(#pager *)').forEach(e=>e.textContent=p[e.dataset.p]||(e.dataset.p==='go'?DEF.go:''));
  const chao=(p.name.trim().split(/\s+/).pop()||'Mình')+' xin chào!';
  if($('h1').dataset.n!==chao){$('h1').dataset.n=chao;$('h1').setAttribute('aria-label',chao);let n=0;$('h1').innerHTML=chao.split(' ').map(w=>`<span aria-hidden="true" style="animation:none">${[...w].map(c=>`<span style="animation-delay:${n++*.09}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}
- $('face').innerHTML=p.pic?`<img data-i="${esc(p.pic)}" alt="Ảnh chân dung">`:`<img class="bb" src="bong-bong.webp" alt="Bong bóng chứa cả một dải thiên hà">`;
+ $('face').innerHTML=p.pic?`<img data-i="${esc(p.pic)}" alt="Ảnh chân dung">`:`<img class="bb" src="phi-hanh-gia.webp?v=3" alt="Phi hành gia đeo tai nghe">`;
  hyd($('face'));
  $('facts').innerHTML=FACTS.filter(f=>p[f[0]]||edit).map(f=>`<div><dt>${f[1]}</dt><dd class="${p[f[0]]?'':'none'}">${esc(p[f[0]]||'Chưa điền')}</dd></div>`).join('');
  $('links').innerHTML=[['fb','Facebook'],['web','Trang khác']].filter(l=>/^https?:\/\//.test(p[l[0]]||'')).map(l=>`<a class="btn" href="${esc(p[l[0]])}" target="_blank" rel="noopener">${l[1]}</a>`).join('');
@@ -999,8 +999,11 @@ $('a-nhan').onclick=async()=>{$('n-msg').textContent='';$('n-ds').innerHTML='<p 
 $('n-ds').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;const x=hang.find(i=>i.id===b.closest('.ln').dataset.n),ok=b.dataset.v==='ok';if(!x||!ok&&!chac(b))return;b.disabled=true;$('n-msg').textContent='';
  try{ok?await store.okNote(x.id):await store.delNote(x.id);hang=hang.filter(i=>i!==x);veHang();doiSo(x.bai,ok?1:0,-1)}catch(e){b.disabled=false;$('n-msg').textContent=why(e,'Chưa làm được, hãy thử lại.')}};
 // vòng sóng nhạc quanh ảnh chân dung
-{const c=$('eq'),g=c.getContext('2d');let on=true;const paint=t=>{const s=c.clientWidth*Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(s))c.width=c.height=Math.round(s);const B=scene.bands,R=s/2;g.clearRect(0,0,s,s);g.lineCap='round';g.lineWidth=s*.008;
- for(let i=0;i<120;i++){const a=i/120*Math.PI*2+t*.00006,b=B[Math.round(Math.abs((i/120*4)%2-1)*15)]||0,l=R*(.025+.30*b*(.55+.45*Math.sin(i*2.3+t*.0012))),r=R*.655;g.strokeStyle=`hsl(${28-(i<60?i:120-i)*1.7} 95% 72% / .9)`;g.beginPath();g.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.lineTo(R+Math.cos(a)*(r+l),R+Math.sin(a)*(r+l));g.stroke()}};
+{const c=$('eq'),g=c.getContext('2d');let on=true,G=[],Gs=0;
+ // tia nhạc lấy màu ánh sáng trên mũ phi hành gia: cam đào dịu ở hai bên, tím nhạt dần về trên dưới
+ const paint=t=>{const s=c.clientWidth*Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(s))c.width=c.height=Math.round(s);const B=scene.bands,R=s/2,r=R*.67;if(Gs!==s){Gs=s;G=Array.from({length:9},(_,k)=>{const w=k/8,m=(p,q)=>Math.round(p+(q-p)*w),v=`${m(158,238)},${m(136,164)},${m(210,132)}`,q=g.createRadialGradient(R,R,r,R,R,R*.985);q.addColorStop(0,`rgba(${v},.9)`);q.addColorStop(1,`rgba(${v},.55)`);return q})}
+ g.clearRect(0,0,s,s);g.lineCap='round';g.lineWidth=s*.008;
+ for(let i=0;i<120;i++){const a=i/120*Math.PI*2+t*.00006,w=Math.cos(a)**2,b=B[Math.round(Math.abs((i/120*4)%2-1)*15)]||0,l=R*(.025+.30*b*(.55+.45*Math.sin(i*2.3+t*.0012)));g.strokeStyle=G[Math.round(w*8)];g.beginPath();g.moveTo(R+Math.cos(a)*r,R+Math.sin(a)*r);g.lineTo(R+Math.cos(a)*(r+l),R+Math.sin(a)*(r+l));g.stroke()}};
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;new IntersectionObserver(e=>{const was=on;on=e[0].isIntersecting;if(on&&!was&&!still)requestAnimationFrame(loop)}).observe(c);
  const loop=t=>{paint(t);if(on&&!still)requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 // hai trang: trang chủ và trang câu chuyện, chuyển bằng #cau-chuyen nên nút quay lại của trình duyệt vẫn dùng được
