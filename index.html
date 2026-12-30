@@ -48,12 +48,21 @@ button{cursor:pointer;border:0;background:none;padding:0}
 #nav a[aria-current]::after{transform:scale(1)!important}
 #nav a:hover,#nav a[aria-current]{color:var(--fire)}
 #nav .logo{margin-right:auto;gap:11px;font:600 25px/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
-.logo span{overflow:hidden;text-overflow:ellipsis;padding-block:3px}
+.logo [data-p]{overflow:hidden;text-overflow:ellipsis;padding-block:3px}
 #nav .logo .an2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #nav .logo .tsao{height:42px;width:calc(42px*var(--w));flex:0 1 auto;max-width:46vw;display:block;transform:none;filter:drop-shadow(0 0 2.5px #a9bcff80)}
 .tsao path{fill:none;stroke:#e9edff;stroke-width:.4;stroke-linecap:round;stroke-linejoin:round}.tsao circle{fill:#fffaf0}
 .tsao .nh{animation:nh 3.2s ease-in-out infinite}@keyframes nh{50%{r:.95px}}
-.logo svg{width:38px;height:38px;flex:none;overflow:visible;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}.logo:hover svg{transform:rotate(-160deg)}
+.logo .gal{position:relative;width:50px;height:50px;flex:none;overflow:visible;padding:0;animation:gmo 1.6s cubic-bezier(.2,1.2,.35,1) both}
+/* đĩa thiên hà nghiêng trong không gian: cánh tay quay, sóng sáng loang ra từ lõi, hai ngôi sao bay quanh; rê chuột thì quay mặt về phía người xem */
+.gal .dia{position:absolute;inset:0;transform:rotate(-20deg) scaleY(.58);transition:transform .9s cubic-bezier(.3,1.3,.4,1)}.logo:is(:hover,:focus-visible) .dia{transform:rotate(0deg) scaleY(1)}
+.gal img{display:block;width:100%;height:100%;animation:gq 9s linear infinite;filter:saturate(1.15) brightness(1.12)}
+.gal b{position:absolute;inset:6%;border-radius:50%;border:1.5px solid #ffd9a8;box-shadow:0 0 6px #ff9ad5;animation:gs 4.5s ease-out infinite}
+.gal u{position:absolute;inset:-7%;animation:gq 3.6s linear infinite}.gal u+u{inset:9%;animation-duration:2.4s;animation-delay:-1.1s}
+.gal u::before{content:'';position:absolute;left:50%;top:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1.5px #9fd0ff}.gal u+u::before{width:3px;height:3px;box-shadow:0 0 5px 1.5px #ffc38a}
+.gal em{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(#fff,#ffdf9e 35%,#ff9f5a66 60%,#ff9f5a00 72%);animation:gl 2.2s ease-in-out infinite alternate}
+@keyframes gq{to{transform:rotate(-360deg)}}@keyframes gs{0%{transform:scale(.1);opacity:0}12%{opacity:.9}55%,100%{transform:scale(1.15);opacity:0}}@keyframes gl{from{transform:scale(.72);opacity:.75}to{transform:scale(1.15);opacity:1}}@keyframes gmo{from{transform:scale(0) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gal,.gal *{animation:none!important}.gal b{display:none}}
 #mus{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:3px;background:#1a1433b3;box-shadow:inset 0 0 0 1px #f7ecdf40;transition:background .3s,box-shadow .3s,opacity .6s}
 #mus:hover{background:#35295a}
 #mus i{width:3px;height:18px;border-radius:3px;background:var(--ink);transform:scaleY(.3)}
@@ -63,7 +72,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 #mus[aria-pressed=true] i:nth-child(2){animation-duration:.6s}#mus[aria-pressed=true] i:nth-child(3){animation-duration:.75s}#mus[aria-pressed=true] i:nth-child(4){animation-duration:.5s}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){#mus i{animation:none!important}}
-@media(max-width:560px){#nav .in{min-height:70px;gap:15px}#nav a{font-size:16px}#nav .logo{font-size:20px}.logo svg:not(.tsao){display:none}#nav .logo .tsao{height:32px;width:calc(32px*var(--w));max-width:29vw}#mus{width:44px;height:44px}}
+@media(max-width:560px){#nav .in{min-height:70px;gap:15px}#nav a{font-size:16px}#nav .logo{font-size:20px}.logo .gal{display:none}#nav .logo .tsao{height:32px;width:calc(32px*var(--w));max-width:29vw}#mus{width:44px;height:44px}}
 @media(max-width:374px){#nav .in{gap:10px;padding-inline:14px}#nav a{font-size:15px}#nav .logo{font-size:18px}}
 
 main{position:relative;z-index:1}
@@ -87,6 +96,11 @@ h1 span{display:inline-block;animation:in 1.6s cubic-bezier(.2,.7,.2,1) backward
 .port canvas{position:absolute;inset:0;width:100%;height:100%}
 #face{position:absolute;inset:20%;border-radius:50%;overflow:hidden;background:#1b1436}
 #face>*{width:100%;height:100%;object-fit:cover;display:block}
+/* bong bóng vũ trụ: trôi bồng bềnh, một vệt sáng lướt qua mặt */
+#face:has(.bb){background:none;box-shadow:0 0 38px 2px #b77bff55;animation:troi 7s ease-in-out infinite alternate}#face .bb{animation:lac 11s ease-in-out infinite alternate}
+#face:has(.bb)::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,#fff0 42%,#ffffff4d 50%,#fff0 58%) 0/300% 100%;animation:luot 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes troi{from{transform:translateY(-2.2%) scale(1.01,.99)}to{transform:translateY(2.2%) scale(.99,1.01)}}@keyframes lac{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@keyframes luot{0%,35%{background-position:120% 0}100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){#face:has(.bb),#face .bb,#face:has(.bb)::after{animation:none}}
 .bio{white-space:pre-line;margin:18px 0 28px;font-size:18px;max-width:34em;overflow-wrap:anywhere}
 dl{margin:0 0 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 dt{color:var(--fire);font-size:16px}dd{margin:0;font-weight:600;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
@@ -234,12 +248,12 @@ html:has(#rd[open],#view[open]){overflow:hidden;scrollbar-gutter:stable}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="fg" aria-hidden="true"></canvas>
-<nav id="nav" class="ngam" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="lg"><stop stop-color="#fff3d6"/><stop offset=".45" stop-color="#ffb27a"/><stop offset="1" stop-color="#ffb27a00"/></radialGradient></defs><g transform="translate(20 20) rotate(-22) scale(1 .62)" fill="none" stroke-linecap="round"><path d="M3-2C10-6 15 2 9 9 3 15-9 14-15 6" stroke="#ffc08c" stroke-width="2.4"/><path d="M-3 2C-10 6-15-2-9-9-3-15 9-14 15-6" stroke="#c9b6ff" stroke-width="2.4"/><circle r="8" fill="url(#lg)"/></g><g fill="#fff"><circle cx="4" cy="12" r="1"/><circle cx="36" cy="27" r="1.200"/><circle cx="31" cy="6" r=".8"/></g></svg><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
+<nav id="nav" class="ngam" aria-label="Điều hướng"><div class="in"><a class="logo" href="#dau-trang"><span class="gal" aria-hidden="true"><i class="dia"><img src="thien-ha.webp" alt="" width="50" height="50"><b></b><u></u><u></u></i><em></em></span><span data-p="name">Gia Cường</span></a><a href="#gioi-thieu">Về mình</a><a href="#cau-chuyen">Câu chuyện</a><button id="mus" aria-pressed="false" aria-label="Nhạc nền" title="Bật nhạc"><i></i><i></i><i></i><i></i></button></div></nav>
 <main>
 <section class="hero" id="dau-trang"><div class="in">
 <h1 id="h1">Cường xin chào!</h1>
 <p class="tag" data-p="tag">Tổng hợp chuyện tản mạn về cuộc sống của mình khi làm người</p>
-<p class="go"><a class="btn sky" href="#cau-chuyen"><i></i><i></i><i></i>Zô đọc luôn</a></p>
+<p class="go"><a class="btn sky" href="#cau-chuyen"><i></i><i></i><i></i><span data-p="go">Zô đọc luôn</span></a></p>
 </div></section>
 
 <section class="me" id="gioi-thieu"><div class="in">
@@ -284,6 +298,7 @@ Mình thích thiên nhiên, thích âm nhạc, và thích ngước nhìn trời 
 <dialog id="pd" aria-labelledby="pt"><form id="pf">
 <h2 id="pt">Sửa giới thiệu</h2>
 <div class="two"><label>Tên hiển thị<input class="f" id="p-name" maxlength="40" required></label><label>Câu dưới tên<input class="f" id="p-tag" maxlength="140"></label></div>
+<label>Chữ trên nút đọc câu chuyện<input class="f" id="p-go" maxlength="28" placeholder="Zô đọc luôn"></label>
 <label>Về mình<textarea class="f" id="p-bio" maxlength="3000"></textarea></label>
 <div class="two" id="p-facts"></div>
 <div class="two"><label>Link Facebook<input class="f" id="p-fb" type="url" placeholder="https://"></label><label>Link trang khác<input class="f" id="p-web" type="url" placeholder="https://"></label></div>
@@ -457,7 +472,7 @@ function letters(word){const L=[];let X=0;for(const ch of word.normalize('NFD').
 function saoSvg(s){const L=s.trim().split(/\s+/).filter(Boolean).map(letters);if(!L.length||!L.every(Boolean))return'';
  let X=0,d='',c='',n=0;L.forEach(w=>{w.L.forEach(st=>{d+=st.map((p,i)=>(i?'L':'M')+(p[0]+X).toFixed(1)+' '+(-p[1]).toFixed(1)).join('');st.forEach((p,i)=>{const end=!i||i===st.length-1;if(end||(i%3===0&&i<st.length-2))c+=`<circle cx="${(p[0]+X).toFixed(1)}" cy="${(-p[1]).toFixed(1)}" r="${end?.62:.5}"${n++%4?'':` class="nh" style="animation-delay:-${n%7*.5}s"`}/>`})});X+=w.w+3.6});
  X-=3.6;return`<svg class="tsao" aria-hidden="true" viewBox="-1.5 -11.6 ${(X+3).toFixed(1)} 15.6" style="--w:${((X+3)/15.6).toFixed(3)}"><path d="${d}"/>${c}</svg>`}
-const lgt=document.querySelector('.logo span');function logoName(){const v=saoSvg(lgt.textContent);document.querySelector('.logo .tsao')?.remove();lgt.classList.toggle('an2',!!v);lgt.insertAdjacentHTML('afterend',v)}
+const lgt=document.querySelector('.logo [data-p]');function logoName(){const v=saoSvg(lgt.textContent);document.querySelector('.logo .tsao')?.remove();lgt.classList.toggle('an2',!!v);lgt.insertAdjacentHTML('afterend',v)}
 {const h=document.querySelector('.dau h2'),[a,...b]=h.textContent.split(' '),V=[a,b.join(' ')].map(saoSvg);if(V.every(Boolean))h.innerHTML=`<span class="an2">${h.textContent}</span>${V.join('')}`}
 new MutationObserver(logoName).observe(lgt,{childList:true,characterData:true,subtree:true});logoName();
 let nm={s:null},n0=0;const h1e=document.querySelector('.hero h1'),tge=document.querySelector('.hero .tag');
@@ -735,7 +750,7 @@ let gid=0;
 // bộ hành tinh vẽ sẵn, xếp một hàng đúng thứ tự cảm xúc trong M
 const orb=k=>`<svg viewBox="0 0 48 48" aria-hidden="true"><image href="hanh-tinh.webp" x="${-48*Object.keys(M).indexOf(M[k]?k:'yen')}" width="384" height="48"/></svg>`;
 const FACTS=[['live','Đang sống ở'],['music','Hay nghe'],['love','Đang mê']];
-const DEF={name:'Gia Cường',tag:document.querySelector('.tag').textContent,bio:document.querySelector('.bio').textContent};
+const DEF={name:'Gia Cường',go:'Zô đọc luôn',tag:document.querySelector('.tag').textContent,bio:document.querySelector('.bio').textContent};
 const SAMPLE=[{id:'m1',mood:'yen',title:'',text:'Có những đêm chẳng cần làm gì cả, chỉ cần ngồi yên và nghe hết một bài hát.',at:1},{id:'m2',mood:'nho',title:'Chuyện kể bên lửa trại',text:'Đây là bài mẫu để bạn xem một bài dài trông thế nào. Bài thật đầu tiên bạn đăng sẽ thay chỗ những bài mẫu này.\n\nBài viết có thể có tiêu đề, xuống dòng thoải mái, kèm nhiều ảnh và chọn ngày xảy ra để kể lại chuyện cũ.',at:0}];
 let nh={};
 const PER=6;let page=1,own=!CLOUD,edit=own,state=CLOUD?'load':'ok',prof=null,posts=[],mood='',q='',orig=null,delP=null,upN=0,pPic=null,extra=[],draft=null;
@@ -784,14 +799,14 @@ const drop=ids=>{Promise.all(ids.map(i=>{urls.delete(i);return store.delPic(i).c
 
 function drawP(){
  const p={...DEF,...prof};document.title=(window.trang==='chuyen'?'Câu chuyện của ':'')+p.name;
- document.querySelectorAll('[data-p]:not(#pager *)').forEach(e=>e.textContent=p[e.dataset.p]||'');
+ document.querySelectorAll('[data-p]:not(#pager *)').forEach(e=>e.textContent=p[e.dataset.p]||(e.dataset.p==='go'?DEF.go:''));
  const chao=(p.name.trim().split(/\s+/).pop()||'Mình')+' xin chào!';
  if($('h1').dataset.n!==chao){$('h1').dataset.n=chao;$('h1').setAttribute('aria-label',chao);let n=0;$('h1').innerHTML=chao.split(' ').map(w=>`<span aria-hidden="true" style="animation:none">${[...w].map(c=>`<span style="animation-delay:${n++*.09}s">${esc(c)}</span>`).join('')}</span>`).join(' ')}
- $('face').innerHTML=p.pic?`<img data-i="${esc(p.pic)}" alt="Ảnh chân dung">`:`<svg viewBox="0 0 100 100" role="img" aria-label="Phi hành gia đeo tai nghe"><rect width="100" height="100" fill="#1b1436"/><g fill="#fff"><circle cx="16" cy="26" r="1"/><circle cx="82" cy="18" r="1.300"/><circle cx="88" cy="46" r=".8"/><circle cx="30" cy="12" r=".8"/></g><path d="M14 104Q16 74 50 74T86 104z" fill="#d9d3e6"/><path d="M58 75q26 3 28 29H64z" fill="#9b8fb8"/><circle cx="50" cy="48" r="30" fill="#efeaf5"/><path d="M58 19a30 30 0 0 1 0 58q14-28 0-58z" fill="#b3a8cc"/><rect x="27" y="33" width="46" height="33" rx="16" fill="#17254f"/><path d="M27 55q12-14 24-6t22-4v5a16 16 0 0 1-16 16H43a16 16 0 0 1-16-11z" fill="#d85f78"/><circle cx="60" cy="42" r="4.500" fill="#ffd9a0"/><path d="M33 45q2-7 9-8" stroke="#fff" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M18 48C16 6 84 6 82 48" fill="none" stroke="#ffb27a" stroke-width="5"/><rect x="12" y="40" width="11" height="21" rx="5" fill="#ff8a5c"/><rect x="77" y="40" width="11" height="21" rx="5" fill="#ff8a5c"/></svg>`;
+ $('face').innerHTML=p.pic?`<img data-i="${esc(p.pic)}" alt="Ảnh chân dung">`:`<img class="bb" src="bong-bong.webp" alt="Bong bóng chứa cả một dải thiên hà">`;
  hyd($('face'));
  $('facts').innerHTML=FACTS.filter(f=>p[f[0]]||edit).map(f=>`<div><dt>${f[1]}</dt><dd class="${p[f[0]]?'':'none'}">${esc(p[f[0]]||'Chưa điền')}</dd></div>`).join('');
  $('links').innerHTML=[['fb','Facebook'],['web','Trang khác']].filter(l=>/^https?:\/\//.test(p[l[0]]||'')).map(l=>`<a class="btn" href="${esc(p[l[0]])}" target="_blank" rel="noopener">${l[1]}</a>`).join('');
- $('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);chuong();$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Admin';
+ if(window.trang!=='chuyen')$('fgo').innerHTML='<i></i><i></i><i></i>'+esc(p.go||DEF.go);$('pedit').hidden=!edit;$('try').hidden=CLOUD;$('adm').hidden=!own;$('a-post').hidden=$('a-prof').hidden=!edit;$('face').classList.toggle('ed',edit);chuong();$('guest').textContent=edit?'Xem như khách':'Đang xem như khách, bấm để quay lại';$('login').hidden=!CLOUD;$('login').textContent=own?'Đăng xuất':'Admin';
 }
 const when=t=>{const d=new Date(+t),s=(Date.now()-d)/6e4;return s>=0&&s<1?'Vừa xong':s>0&&s<60?Math.floor(s)+' phút trước':s>0&&s<1440&&d.getDate()===new Date().getDate()?Math.floor(s/60)+' giờ trước':d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const YT=/https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})\S*/g;
@@ -906,7 +921,7 @@ $('cf').onsubmit=async e=>{e.preventDefault();if(upN)return;read();
  $('c-ok').disabled=false};
 // giới thiệu
 $('p-facts').innerHTML=FACTS.map(f=>`<label>${f[1]}<input class="f" id="p-${f[0]}" maxlength="120"></label>`).join('');
-const PK=['name','tag','bio','fb','web',...FACTS.map(f=>f[0])];
+const PK=['go','name','tag','bio','fb','web',...FACTS.map(f=>f[0])];
 $('a-prof').onclick=()=>$('pedit').click();$('a-post').onclick=()=>compose();$('face').onclick=()=>{if(edit)$('pedit').click()};
 $('pedit').onclick=()=>{const p={...DEF,...prof};pPic=null;PK.forEach(k=>$('p-'+k).value=p[k]||'');$('p-msg').textContent='';$('p-add').textContent='Đổi ảnh chân dung';$('pd').showModal()};
 $('p-x').onclick=()=>$('pd').close();$('p-add').onclick=()=>$('p-file').click();$('pd').onclose=()=>{if(pPic)drop([pPic]);pPic=null};
@@ -999,7 +1014,7 @@ function route(){
  const h=location.hash.slice(1),log=h==='cau-chuyen'||h==='nhat-ky',was=window.trang;window.trang=log?'chuyen':'chu';if(log&&was&&was!=='chuyen')hien(true);
  $('trang-chuyen').hidden=!log;$('dau-trang').hidden=$('gioi-thieu').hidden=log;
  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#cau-chuyen'&&log?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':'Zô đọc luôn');
+ $('fgo').hash=log?'#dau-trang':'#cau-chuyen';$('fgo').innerHTML='<i></i><i></i><i></i>'+(log?'Về trang chủ':esc(prof?.go||DEF.go));
  if(was||h)scrollTo({top:h==='gioi-thieu'?$('gioi-thieu').offsetTop:0,behavior:was===window.trang&&!log?'auto':'instant'});
  drawP();bar();tune();ys=scrollY;$('nav').classList.remove('an')}
 history.scrollRestoration='manual';addEventListener('hashchange',route);
